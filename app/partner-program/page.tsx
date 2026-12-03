@@ -59,6 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = getLocale((await headers()).get('x-he-locale'));
   const page = copy[locale];
   const path = locale === 'en' ? '/partner-program' : `/${locale}/partner-program`;
+  const image = `${SITE_URL}/brand/alharamainelite-logo.png`;
   return {
     title: page.title,
     description: page.description,
@@ -76,6 +77,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description: page.description,
       url: `${SITE_URL}${path}`,
       type: 'website',
+      images: [{url:image,width:1200,height:1200,alt:'ALHARAMAIN ELITE'}],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: page.title,
+      description: page.description,
+      images: [image],
     },
   };
 }
