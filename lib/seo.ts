@@ -4,7 +4,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alharam
 
 export const SEO_PAGES: Record<string, { title: string; description: string }> = {
   '/': { title: 'Umrah Packages for Somali Muslims Abroad | ALHARAMAIN ELITE', description: 'Plan a 10-day, 9-night Umrah. SIGNATURE is $2,000 and ELITE is $2,500 per guest, with personal support. International flights are not included.' },
-  '/packages': { title: 'Umrah Packages for Somali Muslims Abroad | ALHARAMAIN ELITE', description: 'Compare SIGNATURE and ELITE Umrah journeys for Somali Muslims abroad: 10 days / 9 nights, clear per-guest prices and personal support.' },
+  '/packages': { title: 'Compare Umrah Packages for Somali Muslims | ALHARAMAIN ELITE', description: 'Compare SIGNATURE and ELITE Umrah journeys for Somali Muslims abroad: 10 days / 9 nights, clear per-guest prices and personal support.' },
   '/family-friends': { title: 'Private Family & Friends Umrah for Somali Families | AlHaramain Elite', description: 'Plan a private 10-day, 9-night Umrah journey for your family or friends. Designed with Somali families abroad in mind, with personal coordination and a tailored quote.' },
   '/packages/signature': { title: 'SIGNATURE Umrah Journey — $2,000 per Guest', description: 'A 10-day / 9-night SIGNATURE Umrah journey at $2,000 per guest, with premium accommodation, breakfast, private transportation, ziyarat, Jeddah experience and journey support.' },
   '/packages/elite': { title: 'ELITE Umrah Journey — $2,500 per Guest', description: 'A 10-day / 9-night ELITE Umrah journey at $2,500 per guest, adding Haramain Train where applicable to the confirmed journey plan.' },
@@ -54,7 +54,7 @@ export function hreflangAlternates(path: string) {
 const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; description: string }>> = {
   so: {
     '/': { title: 'Cumro loogu talagalay Soomaalida Dibadda | ALHARAMAIN ELITE', description: 'Qorshee Cumro 10 maalmood iyo 9 habeen ah. SIGNATURE $2,000 iyo ELITE $2,500 qofkiiba, oo leh taageero gaar ah. Duulimaadyadu kuma jiraan.' },
-    '/packages': { title: 'Xirmooyinka Cumrada ee Soomaalida Dibadda | ALHARAMAIN ELITE', description: 'Isbarbar dhig SIGNATURE iyo ELITE: 10 maalmood iyo 9 habeen, qiime qofkiiba oo cad iyo taageero gaar ah.' },
+    '/packages': { title: 'Isbarbar dhig Xirmooyinka Cumrada | ALHARAMAIN ELITE', description: 'Isbarbar dhig SIGNATURE iyo ELITE ee Soomaalida dibadda: 10 maalmood iyo 9 habeen, qiime cad qofkiiba iyo taageero gaar ah.' },
     '/family-friends': { title: 'Cumro Gaar ah oo Qoyska iyo Saaxiibbada ah | AlHaramain Elite', description: 'Qorshee safar Cumro oo gaar ah oo 10 maalmood iyo 9 habeen ah, adiga, qoyskaaga ama saaxiibbadaa. Waxaa loo habeeyey qoysaska Soomaaliyeed ee dibadda ku nool, iyadoo la helayo qorsheyn iyo qiime kuu gaar ah.' },
     '/packages/signature': { title: 'SIGNATURE Cumro — $2,000 Marti Kasta', description: 'Safar Cumro oo 10 maalmood iyo 9 habeen ah, $2,000 marti kasta, oo leh hoy tayo leh, quraac, gaadiid gaar ah, ziyaraat iyo taageero.' },
     '/packages/elite': { title: 'ELITE Cumro — $2,500 Marti Kasta', description: 'Safar Cumro oo 10 maalmood iyo 9 habeen ah, $2,500 marti kasta, oo Haramain Train lagu daro marka uu ku habboon yahay qorshaha.' },
@@ -82,7 +82,7 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
   },
   ar: {
     '/': { title: 'باقات عمرة للمسلمين الصوماليين في الخارج | ALHARAMAIN ELITE', description: 'خطط لعمرة 10 أيام و9 ليالٍ. SIGNATURE بسعر 2,000 دولار وELITE بسعر 2,500 دولار للضيف، مع متابعة شخصية. الطيران غير مشمول.' },
-    '/packages': { title: 'باقات العمرة للصوماليين في الخارج | ALHARAMAIN ELITE', description: 'قارن بين SIGNATURE وELITE لمدة 10 أيام و9 ليالٍ، بأسعار واضحة لكل ضيف ومتابعة شخصية.' },
+    '/packages': { title: 'قارن باقات العمرة للصوماليين | ALHARAMAIN ELITE', description: 'قارن بين SIGNATURE وELITE للمسلمين الصوماليين في الخارج لمدة 10 أيام و9 ليالٍ، بأسعار واضحة ومتابعة شخصية.' },
     '/family-friends': { title: 'عمرة خاصة للعائلة والأصدقاء الصوماليين | AlHaramain Elite', description: 'خططوا لرحلة عمرة خاصة لمدة 10 أيام و9 ليالٍ للعائلة أو الأصدقاء، مع مراعاة احتياجات العائلات الصومالية في الخارج وتنسيق شخصي وعرض سعر مخصص.' },
     '/packages/signature': { title: 'عمرة SIGNATURE — 2,000 دولار لكل ضيف', description: 'رحلة عمرة لمدة 10 أيام و9 ليالٍ بسعر 2,000 دولار لكل ضيف، مع إقامة راقية وإفطار وتنقلات وزيارات ودعم.' },
     '/packages/elite': { title: 'عمرة ELITE — 2,500 دولار لكل ضيف', description: 'رحلة عمرة لمدة 10 أيام و9 ليالٍ بسعر 2,500 دولار لكل ضيف، مع قطار الحرمين حيث يناسب البرنامج المؤكد.' },
