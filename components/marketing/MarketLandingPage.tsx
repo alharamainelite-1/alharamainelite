@@ -67,7 +67,8 @@ export async function MarketLandingPage({market}:{market:Market}){
   const marketIntro = locale === 'so' ? market.localized.so.intro : locale === 'ar' ? market.localized.ar.intro : market.intro;
   const marketPath = localizedPath(`/umrah-from-${market.slug}`, locale);
   const countryCode = market.countryCode === 'USA' ? 'USA' : market.countryCode === 'UK' ? 'UK' : market.countryCode;
-  const cityPages = CITY_SEO.filter(city => city.countryCode === countryCode).slice(0, 12);
+  const europeCountryCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway'];
+  const cityPages = (market.slug === 'europe' ? CITY_SEO.filter(city => europeCountryCodes.includes(city.countryCode)) : CITY_SEO.filter(city => city.countryCode === countryCode)).slice(0, 16);
   const pageUrl = `${SITE_URL}${marketPath}`;
   const breadcrumbHome = `${SITE_URL}${localizedPath('/', locale)}`;
   return <>
@@ -152,7 +153,7 @@ export async function MarketLandingPage({market}:{market:Market}){
 
     <Script id="market-webpage-schema" type="application/ld+json">{JSON.stringify({
       '@context':'https://schema.org','@type':'WebPage','name':marketTitle,'description':marketIntro,'url':pageUrl,'inLanguage':locale,
-      'about':{'@type':'Service','name':locale==='ar'?'تخطيط رحلة العمرة':locale==='so'?'Qorshaynta Safarka Cumrada':'Umrah Journey Planning','areaServed':{'@type':'Country','name':market.country}},
+      'about':{'@type':'Service','name':locale==='ar'?'تخطيط رحلة العمرة':locale==='so'?'Qorshaynta Safarka Cumrada':'Umrah Journey Planning','areaServed':market.slug === 'europe' ? {'@type':'Place','name':'Europe'} : {'@type':'Country','name':market.country}},
       'isPartOf':{'@type':'WebSite','name':'ALHARAMAIN ELITE','url':SITE_URL}
     })}</Script>
     <Script id="market-breadcrumb-schema" type="application/ld+json">{JSON.stringify({
