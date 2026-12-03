@@ -67,6 +67,7 @@ export async function MarketLandingPage({market}:{market:Market}){
   const marketIntro = locale === 'so' ? market.localized.so.intro : locale === 'ar' ? market.localized.ar.intro : market.intro;
   const durationText = locale === 'so' ? '10 maalmood / 9 habeen' : locale === 'ar' ? '10 أيام / 9 ليالٍ' : '10 days / 9 nights';
   const marketPath = localizedPath(`/umrah-from-${market.slug}`, locale);
+  const requestHref = `${localizedPath('/request-journey', locale)}?source=market-${market.slug}`;
   const countryCode = market.countryCode === 'USA' ? 'USA' : market.countryCode === 'UK' ? 'UK' : market.countryCode;
   const europeCountryCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway'];
   const cityPages = (market.slug === 'europe' ? CITY_SEO.filter(city => europeCountryCodes.includes(city.countryCode)) : CITY_SEO.filter(city => city.countryCode === countryCode)).slice(0, 16);
@@ -82,7 +83,7 @@ export async function MarketLandingPage({market}:{market:Market}){
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/75">{marketIntro}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href={localizedPath('/packages',locale)} className="btn bg-gold text-forest">{t.explore}</Link>
-              <Link href={localizedPath('/request-journey',locale)} className="btn border border-white/35 text-white">{t.request}</Link>
+              <Link href={requestHref} className="btn border border-white/35 text-white">{t.request}</Link>
             </div>
           </div>
         </div>
@@ -147,7 +148,7 @@ export async function MarketLandingPage({market}:{market:Market}){
             <div className="card p-6"><h3 className="font-semibold text-forest">{t.price}</h3><p className="mt-2 text-sm leading-6 text-forest/60">{t.priceAnswer}</p></div>
             <div className="card p-6"><h3 className="font-semibold text-forest">{t.start}</h3><p className="mt-2 text-sm leading-6 text-forest/60">{t.startAnswer}</p></div>
           </div>
-          <div className="mt-10 rounded-[28px] bg-forest p-8 text-white md:p-10"><div className="eyebrow">{t.ready}</div><h2 className="serif mt-3 text-4xl">{t.readyTitle}</h2><p className="mt-4 max-w-2xl leading-7 text-white/70">{t.readyText}</p><Link href={localizedPath('/request-journey',locale)} className="btn mt-7 bg-gold text-forest">{t.request}</Link></div>
+          <div className="mt-10 rounded-[28px] bg-forest p-8 text-white md:p-10"><div className="eyebrow">{t.ready}</div><h2 className="serif mt-3 text-4xl">{t.readyTitle}</h2><p className="mt-4 max-w-2xl leading-7 text-white/70">{t.readyText}</p><Link href={requestHref} className="btn mt-7 bg-gold text-forest">{t.request}</Link></div>
         </div>
       </section>
     </div>
