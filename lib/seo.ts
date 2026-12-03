@@ -26,6 +26,7 @@ export const SEO_PAGES: Record<string, { title: string; description: string }> =
   '/umrah-from-usa': { title: 'Umrah from the USA for Somali Muslims | AlHaramain Elite', description: 'Plan a premium small-group Umrah journey from the United States for Somali Muslims, with transparent packages and personal support.' },
   '/umrah-from-uk': { title: 'Umrah from the UK for Somali Muslims | AlHaramain Elite', description: 'Plan a premium small-group Umrah journey from the United Kingdom for Somali Muslims, with transparent packages and personal support.' },
   '/umrah-from-canada': { title: 'Umrah from Canada for Somali Muslims | AlHaramain Elite', description: 'Plan a premium small-group Umrah journey from Canada for Somali Muslims, with transparent packages and personal support.' },
+  '/umrah-from-australia': { title: 'Umrah from Australia for Somali Muslims | ALHARAMAIN ELITE', description: 'Plan a 10-day / 9-night Umrah journey for Somali Muslims in Australia. Compare SIGNATURE and ELITE, coordinate your group and share an expected travel period.' },
   '/umrah-from-europe': { title: 'Umrah Planning in Europe for Somali Muslims | ALHARAMAIN ELITE', description: 'Plan a premium 10-day / 9-night Umrah journey for Somali Muslims across Europe. Compare SIGNATURE and ELITE, coordinate a 5–8 guest group and request personal guidance.' },
   '/umrah-from-city': { title: 'Umrah from Cities for Somali Muslims | AlHaramain Elite', description: 'Explore city-specific Umrah planning guides for Somali Muslims in the USA, UK, Canada, Australia and Europe, with transparent packages and personal support.' },
 };
@@ -76,6 +77,7 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
     '/umrah-from-uk': { title: 'Cumro ka Tagaysa UK ee Muslimiinta Soomaalida | AlHaramain Elite', description: 'Qorshee safar Cumro oo koox yar ah oo ka imanaya Boqortooyada Midowday, leh qiime cad iyo taageero gaar ah.' },
     '/umrah-from-city': { title: 'Hagaha Cumrada ee Magaalooyinka Muslimiinta Soomaalida | AlHaramain Elite', description: 'Sahami hagayaasha magaalooyinka ee qorshaynta Cumrada Muslimiinta Soomaalida ee UK, USA, Canada, Australia iyo Yurub.' },
     '/umrah-from-canada': { title: 'Cumro ka Tagaysa Canada ee Muslimiinta Soomaalida | AlHaramain Elite', description: 'Qorshee safar Cumro oo koox yar ah oo ka imanaya Canada, leh qiime cad iyo taageero gaar ah.' },
+    '/umrah-from-australia': { title: 'Cumro ka Tagaysa Australia ee Muslimiinta Soomaalida | ALHARAMAIN ELITE', description: 'Qorshee safar Cumro oo 10 maalmood iyo 9 habeen ah oo loogu talagalay Soomaalida Australia. Isbarbar dhig SIGNATURE iyo ELITE, isku dubbarid kooxdaada, lana wadaag muddada safarka.' },
     '/umrah-from-europe': { title: 'Qorshaynta Cumrada ee Soomaalida Yurub | ALHARAMAIN ELITE', description: 'Qorshee safar Cumro oo 10 maalmood iyo 9 habeen ah oo loogu talagalay Soomaalida Yurub. Isbarbar dhig SIGNATURE iyo ELITE, isku dubbarid 5–8 marti, helna taageero gaar ah.' },
   },
   ar: {
@@ -103,6 +105,7 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
     '/umrah-from-uk': { title: 'العمرة من المملكة المتحدة للمسلمين الصوماليين | AlHaramain Elite', description: 'خطط لرحلة عمرة راقية ضمن مجموعة صغيرة من المملكة المتحدة مع أسعار واضحة ودعم شخصي.' },
     '/umrah-from-city': { title: 'العمرة من المدن للمسلمين الصوماليين | AlHaramain Elite', description: 'استكشف أدلة تخطيط العمرة حسب المدينة للمسلمين الصوماليين في المملكة المتحدة والولايات المتحدة وكندا وأستراليا وأوروبا.' },
     '/umrah-from-canada': { title: 'العمرة من كندا للمسلمين الصوماليين | AlHaramain Elite', description: 'خطط لرحلة عمرة راقية ضمن مجموعة صغيرة من كندا مع أسعار واضحة ودعم شخصي.' },
+    '/umrah-from-australia': { title: 'العمرة من أستراليا للمسلمين الصوماليين | ALHARAMAIN ELITE', description: 'خطط لرحلة عمرة لمدة 10 أيام و9 ليالٍ للصوماليين في أستراليا. قارن بين SIGNATURE وELITE ونسّق مجموعتك وشارك الفترة المتوقعة للسفر.' },
     '/umrah-from-europe': { title: 'تخطيط العمرة للمسلمين الصوماليين في أوروبا | ALHARAMAIN ELITE', description: 'خطط لرحلة عمرة راقية لمدة 10 أيام و9 ليالٍ للصوماليين في أوروبا. قارن بين SIGNATURE وELITE ونسّق مجموعة صغيرة واحصل على متابعة شخصية.' },
   },
 };
