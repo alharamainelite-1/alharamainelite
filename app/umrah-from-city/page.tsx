@@ -19,10 +19,23 @@ export default async function CityHub(){
     ar:{eyebrow:'عمرة للصوماليين · أدلة المدن',title:'خطط للعمرة من مدينتك.',intro:'استكشف أدلة تخطيط حسب المدينة للمسلمين الصوماليين المقيمين في الخارج. يوضح كل دليل هيكل الرحلة وعدد الضيوف والفترة المتوقعة وسياق المغادرة المحلي.',request:'اطلب رحلتك',groups:'أدلة المدن'}
   }[locale];
   const countries=[...new Set(CITY_SEO.map(x=>x.country))];
+  const marketLabels = locale==='so'
+    ? {title:'Hagayaasha suuqyada',text:'Ka bilow hagaha dalka ama gobolka, kadib dooro magaalada ay kooxdaadu ku nooshahay.',uk:'Boqortooyada Midowday',usa:'Mareykanka',canada:'Canada',europe:'Yurub'}
+    : locale==='ar'
+      ? {title:'أدلة الأسواق',text:'ابدأ بدليل البلد أو المنطقة، ثم اختر المدينة التي تقيم فيها مجموعتك.',uk:'المملكة المتحدة',usa:'الولايات المتحدة',canada:'كندا',europe:'أوروبا'}
+      : {title:'Explore by market',text:'Start with the country or regional guide, then choose the city where your group lives.',uk:'United Kingdom',usa:'United States',canada:'Canada',europe:'Europe'};
+  const markets=[
+    {href:'/umrah-from-uk',label:marketLabels.uk},
+    {href:'/umrah-from-usa',label:marketLabels.usa},
+    {href:'/umrah-from-canada',label:marketLabels.canada},
+    {href:'/umrah-from-europe',label:marketLabels.europe},
+  ];
   return <div>
     <section className="bg-forest text-white"><div className="container py-24 md:py-32"><div className="max-w-4xl"><div className="eyebrow">{labels.eyebrow}</div><h1 className="serif mt-5 text-5xl md:text-7xl">{labels.title}</h1><p className="mt-7 max-w-3xl text-lg leading-8 text-white/75">{labels.intro}</p><Link href={localizedPath("/request-journey",locale)} className="btn mt-8 bg-gold text-forest">{labels.request}</Link></div></div></section>
     <section className="section"><div className="container">
-      <div className="eyebrow">{labels.groups}</div>
+      <div className="max-w-3xl"><div className="eyebrow">{marketLabels.title}</div><p className="mt-3 leading-7 text-forest/60">{marketLabels.text}</p></div>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{markets.map(m=><Link key={m.href} href={localizedPath(m.href,locale)} className="card p-5 font-semibold text-forest transition hover:border-gold">{m.label}<span className="mt-2 block text-sm font-normal text-forest/55">{labels.groups} →</span></Link>)}</div>
+      <div className="mt-14 eyebrow">{labels.groups}</div>
       <div className="mt-8 space-y-12">
         {countries.map(country=><div key={country}><h2 className="serif text-3xl text-forest md:text-4xl">{country}</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{CITY_SEO.filter(x=>x.country===country).map(city=><Link key={city.slug} href={localizedPath(`/umrah-from-city/${city.slug}`,locale)} className="card p-5 hover:border-gold"><div className="eyebrow">{city.countryCode}</div><h3 className="mt-2 font-semibold text-forest">{city.city}</h3><p className="mt-2 text-sm leading-6 text-forest/55">{city.description}</p></Link>)}</div></div>)}
       </div>
