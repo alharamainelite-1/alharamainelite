@@ -1,0 +1,17 @@
+{
+  "name": "ALHARAMAIN ELITE",
+  "short_name": "ALHARAMAIN",
+  "description": "Premium Umrah Journeys",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#063F35",
+  "icons": [
+    {
+      "src": "/brand/alharamainelite-icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

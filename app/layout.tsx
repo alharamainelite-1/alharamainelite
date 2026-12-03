@@ -21,12 +21,18 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: true, follow: true },
     verification: { google: 'I8fq5FxZOgeBrw6JZfWTaS7GNpChbxA36iNidqaP5VM' },
     icons: {
-      icon: [{ url: '/brand/alharamainelite-icon.png', sizes: '256x256', type: 'image/png' }],
-      shortcut: '/brand/alharamainelite-icon.png',
-      apple: [{ url: '/brand/alharamainelite-icon.png', sizes: '256x256', type: 'image/png' }],
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/brand/alharamainelite-icon.png', sizes: '256x256', type: 'image/png' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     },
+    manifest: '/site.webmanifest',
   };
 }
+
+export const viewport = { themeColor: '#063F35', colorScheme: 'light' };
 
 const structuredData = {
   '@context': 'https://schema.org',
