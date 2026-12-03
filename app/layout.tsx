@@ -21,9 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: true, follow: true },
     verification: { google: 'I8fq5FxZOgeBrw6JZfWTaS7GNpChbxA36iNidqaP5VM' },
     icons: {
-      icon: [{ url: '/brand/alharamainelite-icon.png', sizes: '512x512', type: 'image/png' }],
+      icon: [{ url: '/brand/alharamainelite-icon.png', sizes: '256x256', type: 'image/png' }],
       shortcut: '/brand/alharamainelite-icon.png',
-      apple: [{ url: '/brand/alharamainelite-icon.png', sizes: '512x512', type: 'image/png' }],
+      apple: [{ url: '/brand/alharamainelite-icon.png', sizes: '256x256', type: 'image/png' }],
     },
   };
 }
