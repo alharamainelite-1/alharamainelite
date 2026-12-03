@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
-import { getSupabaseAdmin, getSupabasePublicServer } from '@/lib/supabase/server';
+import { getSupabaseAdmin } from '@/lib/supabase/server';
 
 export async function GET(req: Request) {
   const token = new URL(req.url).searchParams.get('token') || '';
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   } | null;
   if (!body?.token || typeof body.reviewText!=='string' || !body.ratings)
     return NextResponse.json({error:'Invalid submission.'},{status:400});
-  const {data,error}=await getSupabasePublicServer().rpc('submit_guest_review',{
+  const {data,error}=await getSupabaseAdmin().rpc('submit_guest_review',{
     p_token:body.token,p_review_text:body.reviewText,p_service_ratings:body.ratings,
     p_display_name:body.displayName||null,p_image_path:body.imagePath||null,
     p_image_consent:body.imageConsent===true
