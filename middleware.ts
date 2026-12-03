@@ -41,6 +41,15 @@ function applySecurityHeaders(res:NextResponse,nonce:string){
 }
 
 export async function middleware(req: NextRequest){
+  // Permanently consolidate the legacy Vercel hostname onto the verified custom domain.
+  const requestHost = (req.headers.get('host') || '').split(':')[0].toLowerCase();
+  if (requestHost === 'alharamainelite.vercel.app') {
+    const destination = new URL(req.url);
+    destination.protocol = 'https:';
+    destination.hostname = 'www.alharamainelite.com';
+    destination.port = '';
+    return NextResponse.redirect(destination, 308);
+  }
   const originalPath = req.nextUrl.pathname;
   const localeMatch = originalPath.match(/^\/(so|ar)(?=\/|$)/);
   const locale = localeMatch?.[1] === 'so' || localeMatch?.[1] === 'ar' ? localeMatch[1] : 'en';
