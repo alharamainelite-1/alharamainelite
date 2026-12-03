@@ -71,7 +71,7 @@ export async function MarketLandingPage({market}:{market:Market}){
   const countryCode = market.countryCode === 'USA' ? 'USA' : market.countryCode === 'UK' ? 'UK' : market.countryCode;
   const europeCountryCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway', 'Germany', 'Italy'];
   const cityPages = (market.slug === 'europe' ? CITY_SEO.filter(city => europeCountryCodes.includes(city.countryCode)) : CITY_SEO.filter(city => city.countryCode === countryCode)).slice(0, 16);
-  const marketGuideSlug = market.slug === 'uk' ? 'umrah-from-uk-for-somali-muslims' : market.slug === 'usa' ? 'umrah-from-usa-for-somali-muslims' : market.slug === 'canada' ? 'umrah-from-canada-for-somali-muslims' : 'umrah-from-europe-for-somali-muslims';
+  const marketGuideSlug = market.slug === 'uk' ? 'umrah-from-uk-for-somali-muslims' : market.slug === 'usa' ? 'umrah-from-usa-for-somali-muslims' : market.slug === 'canada' ? 'umrah-from-canada-for-somali-muslims' : market.slug === 'australia' ? 'umrah-from-australia-for-somali-muslims' : 'umrah-from-europe-for-somali-muslims';
   const pageUrl = `${SITE_URL}${marketPath}`;
   const breadcrumbHome = `${SITE_URL}${localizedPath('/', locale)}`;
   return <>
