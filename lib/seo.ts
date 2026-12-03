@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://alharamainelite.vercel.app';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alharamainelite.com';
 
 export const SEO_PAGES: Record<string, { title: string; description: string }> = {
   '/': { title: 'Premium Umrah Journeys for Somali Muslims Abroad', description: 'AlHaramain Elite offers premium 10-day, 9-night Umrah journeys for Somali Muslims living abroad, with clear pricing, small groups and personal support.' },
