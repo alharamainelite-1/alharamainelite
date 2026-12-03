@@ -63,6 +63,8 @@ export async function MarketLandingPage({market}:{market:Market}){
   const rawLocale = h.get('x-he-locale');
   const locale: Locale = isLocale(rawLocale ?? undefined) ? (rawLocale as Locale) : defaultLocale;
   const t = copy[locale];
+  const marketTitle = locale === 'so' ? market.localized.so.title : locale === 'ar' ? market.localized.ar.title : market.title;
+  const marketIntro = locale === 'so' ? market.localized.so.intro : locale === 'ar' ? market.localized.ar.intro : market.intro;
   const marketPath = localizedPath(`/umrah-from-${market.slug}`, locale);
   const countryCode = market.countryCode === 'USA' ? 'USA' : market.countryCode === 'UK' ? 'UK' : market.countryCode;
   const cityPages = CITY_SEO.filter(city => city.countryCode === countryCode).slice(0, 12);
@@ -74,11 +76,11 @@ export async function MarketLandingPage({market}:{market:Market}){
         <div className="container py-24 md:py-32">
           <div className="max-w-4xl">
             <div className="eyebrow">ALHARAMAIN ELITE · {market.countryCode}</div>
-            <h1 className="serif mt-5 text-5xl leading-[.98] md:text-7xl">{market.title}</h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-white/75">{market.intro}</p>
+            <h1 className="serif mt-5 text-5xl leading-[.98] md:text-7xl">{marketTitle}</h1>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-white/75">{marketIntro}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/packages" className="btn bg-gold text-forest">{t.explore}</Link>
-              <Link href="/request-journey" className="btn border border-white/35 text-white">{t.request}</Link>
+              <Link href={localizedPath('/packages',locale)} className="btn bg-gold text-forest">{t.explore}</Link>
+              <Link href={localizedPath('/request-journey',locale)} className="btn border border-white/35 text-white">{t.request}</Link>
             </div>
           </div>
         </div>
@@ -92,8 +94,8 @@ export async function MarketLandingPage({market}:{market:Market}){
               <h2 className="serif mt-3 text-4xl text-forest md:text-5xl">{t.planningTitle}</h2>
               <p className="mt-5 max-w-3xl leading-8 text-forest/65">{t.planningText(market.country)}</p>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <Link href="/packages/signature" className="card p-6 hover:border-gold"><div className="eyebrow">SIGNATURE</div><div className="serif mt-2 text-3xl text-forest">$2,000</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · 10 days / 9 nights</p></Link>
-                <Link href="/packages/elite" className="card p-6 hover:border-gold"><div className="eyebrow">ELITE</div><div className="serif mt-2 text-3xl text-forest">$2,500</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · 10 days / 9 nights</p></Link>
+                <Link href={localizedPath('/packages/signature',locale)} className="card p-6 hover:border-gold"><div className="eyebrow">SIGNATURE</div><div className="serif mt-2 text-3xl text-forest">$2,000</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · 10 days / 9 nights</p></Link>
+                <Link href={localizedPath('/packages/elite',locale)} className="card p-6 hover:border-gold"><div className="eyebrow">ELITE</div><div className="serif mt-2 text-3xl text-forest">$2,500</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · 10 days / 9 nights</p></Link>
               </div>
             </div>
             <aside className="card h-fit bg-[#f7f3ea] p-7">
@@ -143,13 +145,13 @@ export async function MarketLandingPage({market}:{market:Market}){
             <div className="card p-6"><h3 className="font-semibold text-forest">{t.price}</h3><p className="mt-2 text-sm leading-6 text-forest/60">{t.priceAnswer}</p></div>
             <div className="card p-6"><h3 className="font-semibold text-forest">{t.start}</h3><p className="mt-2 text-sm leading-6 text-forest/60">{t.startAnswer}</p></div>
           </div>
-          <div className="mt-10 rounded-[28px] bg-forest p-8 text-white md:p-10"><div className="eyebrow">{t.ready}</div><h2 className="serif mt-3 text-4xl">{t.readyTitle}</h2><p className="mt-4 max-w-2xl leading-7 text-white/70">{t.readyText}</p><Link href="/request-journey" className="btn mt-7 bg-gold text-forest">{t.request}</Link></div>
+          <div className="mt-10 rounded-[28px] bg-forest p-8 text-white md:p-10"><div className="eyebrow">{t.ready}</div><h2 className="serif mt-3 text-4xl">{t.readyTitle}</h2><p className="mt-4 max-w-2xl leading-7 text-white/70">{t.readyText}</p><Link href={localizedPath('/request-journey',locale)} className="btn mt-7 bg-gold text-forest">{t.request}</Link></div>
         </div>
       </section>
     </div>
 
     <Script id="market-webpage-schema" type="application/ld+json">{JSON.stringify({
-      '@context':'https://schema.org','@type':'WebPage','name':market.metaTitle,'description':market.metaDescription,'url':pageUrl,'inLanguage':locale,
+      '@context':'https://schema.org','@type':'WebPage','name':marketTitle,'description':marketIntro,'url':pageUrl,'inLanguage':locale,
       'about':{'@type':'Service','name':locale==='ar'?'تخطيط رحلة العمرة':locale==='so'?'Qorshaynta Safarka Cumrada':'Umrah Journey Planning','areaServed':{'@type':'Country','name':market.country}},
       'isPartOf':{'@type':'WebSite','name':'ALHARAMAIN ELITE','url':SITE_URL}
     })}</Script>
