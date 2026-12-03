@@ -19,7 +19,7 @@ export const messages = {
       eyebrow: 'A JOURNEY WORTH REMEMBERING.',
       title: 'PREMIUM UMRAH JOURNEYS FOR SOMALI MUSLIMS ABROAD.',
       intro: 'Thoughtfully arranged 10-day / 9-night Umrah journeys for Somali individuals, families and friends living in the UK, USA, Canada, Europe and Australia.',
-      sub: 'Choose SIGNATURE from $2,000 or ELITE from $2,500 per guest. International flights are not included. Share your expected travel period and our team will guide your next steps.',
+      sub: 'SIGNATURE is $2,000 and ELITE is $2,500 per guest. International flights are not included. Share your expected travel period and our team will guide your next steps.',
       explore: 'Explore your journey',
       packages: 'View packages',
       made: 'A journey that feels personal',
