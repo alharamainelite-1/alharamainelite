@@ -93,7 +93,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   else if (slug.includes('-canada-')) cityCodes = ['Canada'];
   else if (slug.includes('sweden-and-denmark')) cityCodes = ['Sweden', 'Denmark'];
   else if (slug.includes('netherlands')) cityCodes = ['Netherlands'];
-  else if (slug.includes('europe')) cityCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway'];
+  else if (slug.includes('europe')) cityCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway', 'Germany', 'Italy'];
   const cityLinks = (cityCodes.length ? CITY_SEO.filter((city) => cityCodes.includes(city.countryCode)) : CITY_SEO).slice(0, 8);
   const pageUrl = `${SITE_URL}${localizedPath('/guides/' + slug, locale)}`;
   const packagesUrl = `${SITE_URL}${localizedPath('/packages', locale)}`;
