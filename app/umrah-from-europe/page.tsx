@@ -19,7 +19,7 @@ export default function EuropePage() {
       slug: 'europe',
       title: 'Umrah Planning for Somali Muslims in Europe',
       intro: 'A premium, small-group Umrah planning experience for Somali Muslims living across Europe. Explore two transparent journeys, coordinate relatives across countries and share your expected travel period in English or Somali.',
-      cities: ['Stockholm', 'Gothenburg', 'Malmö', 'Copenhagen', 'Amsterdam', 'Rotterdam', 'Oslo', 'Helsinki'],
+      cities: ['Stockholm', 'Gothenburg', 'Malmö', 'Copenhagen', 'Amsterdam', 'Rotterdam', 'The Hague', 'Tilburg', 'Frankfurt', 'Rome', 'Milan', 'Turin', 'Oslo', 'Helsinki'],
       metaTitle: 'Umrah Planning for Somali Muslims in Europe | ALHARAMAIN ELITE',
       metaDescription: 'Plan a premium 10-day / 9-night Umrah journey for Somali Muslims in Europe. Compare SIGNATURE and ELITE, coordinate a 5–8 guest group and request a personal review.',
       localized: {
