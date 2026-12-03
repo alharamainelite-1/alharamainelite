@@ -69,7 +69,7 @@ export async function MarketLandingPage({market}:{market:Market}){
   const marketPath = localizedPath(`/umrah-from-${market.slug}`, locale);
   const requestHref = `${localizedPath('/request-journey', locale)}?source=market-${market.slug}`;
   const countryCode = market.countryCode === 'USA' ? 'USA' : market.countryCode === 'UK' ? 'UK' : market.countryCode;
-  const europeCountryCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway'];
+  const europeCountryCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway', 'Germany', 'Italy'];
   const cityPages = (market.slug === 'europe' ? CITY_SEO.filter(city => europeCountryCodes.includes(city.countryCode)) : CITY_SEO.filter(city => city.countryCode === countryCode)).slice(0, 16);
   const pageUrl = `${SITE_URL}${marketPath}`;
   const breadcrumbHome = `${SITE_URL}${localizedPath('/', locale)}`;
