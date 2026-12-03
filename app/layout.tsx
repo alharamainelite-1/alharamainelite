@@ -20,7 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: siteConfig.name,
     robots: { index: true, follow: true },
     verification: { google: 'I8fq5FxZOgeBrw6JZfWTaS7GNpChbxA36iNidqaP5VM' },
-    icons: { icon: '/brand/alharamainelite-logo.png', apple: '/brand/alharamainelite-logo.png' },
+    icons: {
+      icon: [{ url: '/brand/alharamainelite-icon.png', sizes: '512x512', type: 'image/png' }],
+      shortcut: '/brand/alharamainelite-icon.png',
+      apple: [{ url: '/brand/alharamainelite-icon.png', sizes: '512x512', type: 'image/png' }],
+    },
   };
 }
 
