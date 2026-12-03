@@ -291,6 +291,49 @@ export const GUIDES: GuideEntry[] = [
         { question: 'Bogga magaalada ma damaanad qaadayaa bixitaan Amsterdam ka baxaya?', answer: 'Maya. Bogagga magaalooyinku waxay sharxayaan qorshaynta dadka halkaas deggan; bixitaanka iyo helitaanka waa in si gaar ah loo xaqiijiyaa.' }
       ]
     }
+  },
+
+  {
+    slug: 'umrah-from-australia-for-somali-muslims',
+    category: 'country',
+    en: {
+      title: 'Planning Umrah from Australia for Somali Muslims',
+      description: 'A practical Umrah planning guide for Somali families in Sydney, Melbourne, Brisbane and other Australian communities.',
+      intro: 'Somali families in Australia may be coordinating relatives across long distances, different work schedules and school calendars. Start with a realistic guest list and an expected travel period, then compare the two published journeys before requesting a personal review.',
+      sections: [
+        { title: 'Coordinate your group across Australian cities', body: 'Decide who is travelling and choose one main contact person for the group. Your family may include people in Sydney, Melbourne, Brisbane or other cities. List the home city of each traveller so the team can understand the group arrangement; do not assume everyone must use the same airport.' },
+        { title: 'Compare the two published journeys', body: 'SIGNATURE is $2,000 per guest and ELITE is $2,500 per guest. Both are 10 days / 9 nights. Review the package pages for their current inclusions and the final itinerary before making a decision.' },
+        { title: 'Share an expected travel period', body: 'Work leave, school terms and family commitments can affect when everyone is available. An expected month or approximate travel window is enough to begin a request. You do not need to purchase an international flight before the team reviews your enquiry.' },
+        { title: 'Understand the flight and departure arrangements', body: 'International flights from Australia are not included in the published package prices unless they are expressly confirmed in your final itinerary. A city page or airport reference does not promise a local office, airline, route, fare or scheduled departure. All departure details must be reviewed separately.' },
+        { title: 'Check each traveller’s documents', body: 'A family may include people travelling on different passports or holding different residency statuses. Visa eligibility and entry requirements depend on each traveller’s circumstances and current official rules. Check each passport separately before making non-refundable arrangements.' },
+        { title: 'Send one clear journey request', body: 'Include the number of adults, children and infants, each traveller’s city, your package preference and an expected travel period. Tell the team about important group needs in the notes so the final arrangements can be reviewed with you.' }
+      ],
+      faqs: [
+        { question: 'Are flights from Australia included in SIGNATURE or ELITE?', answer: 'No. International flights are not included unless they are expressly confirmed in the final itinerary.' },
+        { question: 'Can family members from Sydney, Melbourne and Brisbane request one journey?', answer: 'Yes. Submit one request and list the home city of each traveller. The team will review the practical arrangements before confirming the itinerary.' },
+        { question: 'Do I need to have bought flights before contacting the team?', answer: 'No. An expected date or approximate travel period is enough to start the conversation.' },
+        { question: 'Does an Australian city page mean you have a local office or fixed departure there?', answer: 'No. City pages are planning guides only. Offices, routes and scheduled departures are not implied.' }
+      ]
+    },
+    so: {
+      title: 'Qorshaynta Cumrada ee Soomaalida Australia',
+      description: 'Hage qorshaynta Cumrada oo loogu talagalay qoysaska Soomaaliyeed ee Sydney, Melbourne, Brisbane iyo magaalooyinka kale ee Australia.',
+      intro: 'Qoysaska Soomaaliyeed ee Australia waxay qaraabo ku yeelan karaan magaalooyin aad u kala fog, jadwal shaqo iyo fasaxyo dugsi oo kala duwan. Ku bilow liis marti oo macquul ah iyo muddada safarka ee aad filayso, kadibna isbarbar dhig labada safar ka hor intaadan dirin codsi dib loo eegayo.',
+      sections: [
+        { title: 'Isku dubbarid kooxda ku kala nool magaalooyinka Australia', body: 'Go’aami cidda safreysa, una dooro hal qof oo xiriirka kooxda hormuud ka noqda. Qoyskaagu wuxuu yeelan karaa dad jooga Sydney, Melbourne, Brisbane ama magaalooyin kale. Qor magaalada qof kasta si kooxdu u fahanto habaynta; ha u qaadan in qof walba uu isticmaalayo hal garoon.' },
+        { title: 'Isbarbar dhig labada safar ee la daabacay', body: 'SIGNATURE waa $2,000 marti kasta, ELITE-na waa $2,500 marti kasta. Labaduba waa 10 maalmood iyo 9 habeen. Ka eeg bogagga baakadaha adeegyada hadda ku jira iyo barnaamijka kama dambaysta ah ka hor go’aanka.' },
+        { title: 'Nala wadaag muddada safarka ee aad filayso', body: 'Fasaxa shaqada, jadwalka dugsiga iyo masuuliyadaha qoyska waxay saameyn karaan waqtiga safarka. Bil ama muddo qiyaas ah ayaa ku filan in codsiga la bilaabo. Uma baahnid inaad tigidh diyaaradeed oo caalami ah iibsato ka hor inta kooxdu dib u eegin codsigaaga.' },
+        { title: 'Faham duulimaadyada iyo habaynta bixitaanka', body: 'Duulimaadyada caalamiga ah ee Australia ka imanaya kuma jiraan qiimaha baakadaha la daabacay ilaa si cad loogu xaqiijiyo barnaamijkaaga kama dambaysta ah. Bogga magaalada ama tixraaca garoonku ma ballanqaadayo xafiis maxalli ah, shirkad diyaaradeed, marin, qiime ama bixitaan jadwalaysan. Faahfaahinta bixitaanka si gaar ah ayaa loo eegaa.' },
+        { title: 'Hubi dukumentiyada qof kasta', body: 'Qoyska waxaa ku jiri kara dad wata baasaboorro kala duwan ama leh xaalado deggenaansho oo kala duwan. U-qalmitaanka fiisaha iyo shuruudaha gelitaanka waxay ku xiran yihiin xaaladda qof kasta iyo xeerarka rasmiga ah ee hadda jira. Baasaboorka qof kasta si gooni ah u hubi ka hor kharash aan la soo celin karin.' },
+        { title: 'Dir hal codsi safar oo cad', body: 'Ku dar tirada dadka waaweyn, carruurta iyo dhallaanka, magaalada qof kasta, baakadka aad rabtaan iyo muddada safarka ee aad filaysaan. Baahiyaha kooxda ee muhiimka ah ku qor faallooyinka si qorshaha ugu dambeeya idinla eego.' }
+      ],
+      faqs: [
+        { question: 'Duulimaadyada Australia ma ku jiraan SIGNATURE ama ELITE?', answer: 'Maya. Duulimaadyada caalamiga ahi kuma jiraan ilaa si cad loogu xaqiijiyo barnaamijka kama dambaysta ah.' },
+        { question: 'Qoys ka kala socda Sydney, Melbourne iyo Brisbane ma codsan karaa hal safar?', answer: 'Haa. Hal codsi dir oo qor magaalada qof kasta. Kooxdu waxay dib u eegaysaa habaynta ka hor xaqiijinta barnaamijka.' },
+        { question: 'Ma khasab baa inaan tigidh iibsado ka hor inta aan kooxda la xiriirin?', answer: 'Maya. Taariikh la filayo ama muddo qiyaas ah ayaa ku filan in wada-hadalku bilowdo.' },
+        { question: 'Bogga magaalada Australia ma ka dhigan yahay inaad xafiis ama bixitaan go’an halkaas ku leedihiin?', answer: 'Maya. Bogagga magaalooyinku waa hagayaal qorshayn oo keliya. Ma muujinayaan xafiis, marin diyaaradeed ama bixitaan jadwalaysan.' }
+      ]
+    }
   }
 ];
 
