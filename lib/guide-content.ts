@@ -212,7 +212,7 @@ export const GUIDES: GuideEntry[] = [
         { question: 'Ma leedahay bixitaanno jadwalaysan oo ka socda magaalo kasta oo Yurub ah?', answer: 'Maya. Bogagga magaalooyinku waxay sharxayaan habka qorshaynta; ma ballanqaadaan xafiis maxalli ah ama bixitaan jadwalaysan. Habaynta gaarka ah si gooni ah ayaa loo hubiyaa.' },
         { question: 'Duulimaadyada Yurub ma ku jiraan SIGNATURE ama ELITE?', answer: 'Duulimaadyada caalamiga ahi kuma jiraan ilaa si cad loogu sheego barnaamijka kama dambaysta ah ee la xaqiijiyey.' },
         { question: 'Qoys ku kala nool laba dal oo Yurub ah ma wada safri karaa?', answer: 'Waxaad diri kartaan hal codsi, adigoo sharxaya magaalada qof kasta iyo waqtiga uu safri karo. Kooxdu waxay dib u eegaysaa habaynta ka hor xaqiijinta.' },
-        { question: 'Luqadee ayaan ku isticmaali karaa?', answer: 'Website-ku wuxuu ku shaqeeyaa English, Soomaali iyo Carabi. Waxaan mudnaanta siinaynaa English iyo Soomaali marka la horumarinayo nuxurka الموجه للقُرّاء والجالية.' }
+        { question: 'Luqadee ayaan ku isticmaali karaa?', answer: 'Website-ku wuxuu ku shaqeeyaa English, Soomaali iyo Carabi. Waxaan mudnaanta siinaynaa English iyo Soomaali marka la horumarinayo nuxurka loogu talagalay akhristayaasha iyo qurbajoogta.' }
       ]
     }
   },
