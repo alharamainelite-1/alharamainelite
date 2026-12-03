@@ -13,7 +13,7 @@ const copy = {
     planningText: (country:string) => `ALHARAMAIN ELITE offers two clearly priced small-group Umrah journeys for Somali Muslims living in ${country}: SIGNATURE at $2,000 per guest and ELITE at $2,500 per guest. Both are 10 days / 9 nights. International flights and personal expenses are not included unless expressly confirmed in the final itinerary.`,
     diasporaEyebrow:'Somali diaspora', diasporaTitle:'A service shaped around language, culture and small groups.',
     diasporaText:'English, Somali and Arabic support is built into the experience. You can choose your preferred language, tell us your group size and share an expected travel period before your final itinerary is confirmed.',
-    questions:'Questions before you request?', essentials:'Start with the essentials.',
+    readGuide:'Read the diaspora planning guide', questions:'Questions before you request?', essentials:'Start with the essentials.',
     flight:'Do I need confirmed flights?', flightAnswer:'No. You can provide an expected date or approximate travel period when you begin your request.',
     price:'What are the package prices?', priceAnswer:'SIGNATURE is $2,000 per guest and ELITE is $2,500 per guest.',
     start:'How do I start?', startAnswer:'Choose a journey, select 5–8 guests and submit a journey request. Our team then follows up with you directly.',
@@ -29,7 +29,7 @@ const copy = {
     planningText: (country:string) => `ALHARAMAIN ELITE waxay siisaa Muslimiinta Soomaalida ku nool ${country} laba safar Cumro oo qiimahoodu cad yahay: SIGNATURE $2,000 qofkiiba iyo ELITE $2,500 qofkiiba. Labaduba waa 10 maalmood / 9 habeen. Duulimaadyada caalamiga ah iyo kharashaadka gaarka ah kuma jiraan haddii aan si cad loogu xaqiijin barnaamijka ugu dambeeya.`,
     diasporaEyebrow:'Qurba-joogta Soomaaliyeed', diasporaTitle:'Adeeg fahmaya luqadda, dhaqanka iyo kooxaha yaryar.',
     diasporaText:'Waxaan taageernaa English, Soomaali iyo Carabi. Waxaad dooran kartaa luqadda aad rabto, sheegtaa tirada kooxdaada, oo nala wadaagtaa muddada aad filayso ka hor inta aan la xaqiijin qorshaha ugu dambeeya.',
-    questions:'Su’aalo ka hor codsiga?', essentials:'Ka bilow waxyaabaha muhiimka ah.',
+    readGuide:'Akhri hagaha qorshaynta qurbajoogta', questions:'Su’aalo ka hor codsiga?', essentials:'Ka bilow waxyaabaha muhiimka ah.',
     flight:'Ma u baahanahay duulimaad la xaqiijiyey?', flightAnswer:'Maya. Waxaad bixin kartaa taariikh la filayo ama muddo qiyaas ah markaad bilowdo codsiga.',
     price:'Waa maxay qiimaha safarradu?', priceAnswer:'SIGNATURE waa $2,000 qofkiiba, ELITE-na waa $2,500 qofkiiba.',
     start:'Sideen ku bilaabaa?', startAnswer:'Dooro safar, sheeg 5–8 marti, kadibna dir codsiga. Kooxdayadu si toos ah ayay kula soo xiriiri doontaa.',
@@ -45,7 +45,7 @@ const copy = {
     planningText: (country:string) => `تقدم ALHARAMAIN ELITE للمسلمين الصوماليين المقيمين في ${country} رحلتي عمرة ضمن مجموعات صغيرة وبأسعار واضحة: SIGNATURE بسعر 2,000 دولار للضيف وELITE بسعر 2,500 دولار للضيف. مدة كل رحلة 10 أيام و9 ليالٍ. الرحلات الدولية والمصاريف الشخصية غير مشمولة ما لم يتم تأكيدها صراحة في البرنامج النهائي.`,
     diasporaEyebrow:'الجالية الصومالية', diasporaTitle:'خدمة تراعي اللغة والثقافة والمجموعات الصغيرة.',
     diasporaText:'ندعم الإنجليزية والصومالية والعربية ضمن تجربة الرحلة. يمكنك اختيار لغتك المفضلة وتحديد عدد الضيوف ومشاركة الفترة المتوقعة للسفر قبل تأكيد البرنامج النهائي.',
-    questions:'أسئلة قبل طلب الرحلة؟', essentials:'ابدأ بالأساسيات.',
+    readGuide:'اقرأ دليل تخطيط العمرة للمغتربين', questions:'أسئلة قبل طلب الرحلة؟', essentials:'ابدأ بالأساسيات.',
     flight:'هل أحتاج إلى رحلة طيران مؤكدة؟', flightAnswer:'لا. يمكنك إدخال تاريخ متوقع أو فترة تقريبية عند بدء الطلب.',
     price:'ما أسعار الرحلات؟', priceAnswer:'SIGNATURE بسعر 2,000 دولار للضيف وELITE بسعر 2,500 دولار للضيف.',
     start:'كيف أبدأ؟', startAnswer:'اختر الرحلة وحدد 5–8 ضيوف وأرسل طلب الرحلة، ثم يتواصل معك فريقنا مباشرة.',
@@ -71,6 +71,7 @@ export async function MarketLandingPage({market}:{market:Market}){
   const countryCode = market.countryCode === 'USA' ? 'USA' : market.countryCode === 'UK' ? 'UK' : market.countryCode;
   const europeCountryCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway', 'Germany', 'Italy'];
   const cityPages = (market.slug === 'europe' ? CITY_SEO.filter(city => europeCountryCodes.includes(city.countryCode)) : CITY_SEO.filter(city => city.countryCode === countryCode)).slice(0, 16);
+  const marketGuideSlug = market.slug === 'uk' ? 'umrah-from-uk-for-somali-muslims' : market.slug === 'usa' ? 'umrah-from-usa-for-somali-muslims' : market.slug === 'canada' ? 'umrah-from-canada-for-somali-muslims' : 'umrah-from-europe-for-somali-muslims';
   const pageUrl = `${SITE_URL}${marketPath}`;
   const breadcrumbHome = `${SITE_URL}${localizedPath('/', locale)}`;
   return <>
@@ -137,6 +138,7 @@ export async function MarketLandingPage({market}:{market:Market}){
         <div className="container">
           <div className="max-w-3xl"><div className="eyebrow">{t.diasporaEyebrow}</div><h2 className="serif mt-3 text-4xl text-forest md:text-5xl">{t.diasporaTitle}</h2><p className="mt-5 leading-8 text-forest/65">{t.diasporaText}</p></div>
           <div className="mt-8 flex flex-wrap gap-3">{market.cities.map(c=><span key={c} className="rounded-full border border-forest/15 bg-white px-4 py-2 text-sm text-forest/70">{c}</span>)}</div>
+          <Link href={localizedPath('/guides/'+marketGuideSlug,locale)} className="mt-7 inline-flex font-semibold text-gold">{t.readGuide} →</Link>
         </div>
       </section>
 
