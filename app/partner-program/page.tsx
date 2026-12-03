@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import {PartnerRegistrationForm} from '@/components/partner/PartnerRegistrationForm';
+import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'ALHARAMAIN ELITE Partner Program | Referral Partners',
   description: 'Join the ALHARAMAIN ELITE Partner Program. Share meaningful Umrah journeys with your Somali community and earn commission on eligible, fully paid bookings.',
   alternates: {
-    canonical: 'https://alharamainelite.vercel.app/partner-program',
+    canonical: `${SITE_URL}/partner-program`,
   },
   openGraph: {
     title: 'ALHARAMAIN ELITE Partner Program',
     description: 'Turn your influence into meaningful Umrah journeys.',
-    url: 'https://alharamainelite.vercel.app/partner-program',
+    url: `${SITE_URL}/partner-program`,
     type: 'website',
   },
 };
