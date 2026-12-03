@@ -65,6 +65,7 @@ export async function MarketLandingPage({market}:{market:Market}){
   const t = copy[locale];
   const marketTitle = locale === 'so' ? market.localized.so.title : locale === 'ar' ? market.localized.ar.title : market.title;
   const marketIntro = locale === 'so' ? market.localized.so.intro : locale === 'ar' ? market.localized.ar.intro : market.intro;
+  const durationText = locale === 'so' ? '10 maalmood / 9 habeen' : locale === 'ar' ? '10 أيام / 9 ليالٍ' : '10 days / 9 nights';
   const marketPath = localizedPath(`/umrah-from-${market.slug}`, locale);
   const countryCode = market.countryCode === 'USA' ? 'USA' : market.countryCode === 'UK' ? 'UK' : market.countryCode;
   const europeCountryCodes = ['Sweden', 'Denmark', 'Netherlands', 'Finland', 'Norway'];
@@ -95,8 +96,8 @@ export async function MarketLandingPage({market}:{market:Market}){
               <h2 className="serif mt-3 text-4xl text-forest md:text-5xl">{t.planningTitle}</h2>
               <p className="mt-5 max-w-3xl leading-8 text-forest/65">{t.planningText(market.country)}</p>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <Link href={localizedPath('/packages/signature',locale)} className="card p-6 hover:border-gold"><div className="eyebrow">SIGNATURE</div><div className="serif mt-2 text-3xl text-forest">$2,000</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · 10 days / 9 nights</p></Link>
-                <Link href={localizedPath('/packages/elite',locale)} className="card p-6 hover:border-gold"><div className="eyebrow">ELITE</div><div className="serif mt-2 text-3xl text-forest">$2,500</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · 10 days / 9 nights</p></Link>
+                <Link href={localizedPath('/packages/signature',locale)} className="card p-6 hover:border-gold"><div className="eyebrow">SIGNATURE</div><div className="serif mt-2 text-3xl text-forest">$2,000</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · {durationText}</p></Link>
+                <Link href={localizedPath('/packages/elite',locale)} className="card p-6 hover:border-gold"><div className="eyebrow">ELITE</div><div className="serif mt-2 text-3xl text-forest">$2,500</div><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'للضيف':locale==='so'?'qofkiiba':'per guest'} · {durationText}</p></Link>
               </div>
             </div>
             <aside className="card h-fit bg-[#f7f3ea] p-7">
