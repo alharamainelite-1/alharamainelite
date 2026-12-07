@@ -16,7 +16,7 @@ function monthLabel(date:string,locale:string){return new Intl.DateTimeFormat(lo
 function dayLabel(date:string,locale:string){return new Intl.DateTimeFormat(locale==='ar'?'ar-SA':locale==='so'?'so-SO':'en-US',{day:'numeric',month:'short'}).format(new Date(date+'T12:00:00Z'))}
 
 export function JourneyRequestForm(){
- const params=useSearchParams();const router=useRouter();const idempotencyKey=useRef<string>('');
+ const params=useSearchParams();const router=useRouter();const idempotencyKey=useRef<string>('');const startedTracked=useRef(false);
  const sourceParam=params.get('source')||'public';const leadSource=sourceParam==='womens-umrah'?'WOMENS_UMRAH':'PUBLIC';const initial=params.get('package')==='elite'?'elite':'signature';
  const[locale,setLocale]=useState<'en'|'so'|'ar'>('en');const[pkg,setPkg]=useState<'signature'|'elite'>(initial);
  const rawGuests=Number(params.get('guests')||siteConfig.groupMin);const[guests,setGuests]=useState(Math.min(8,Math.max(1,Number.isFinite(rawGuests)?rawGuests:siteConfig.groupMin)));
@@ -27,6 +27,7 @@ export function JourneyRequestForm(){
  useEffect(()=>{const m=document.cookie.match(/(?:^|; )he_locale=([^;]+)/);if(m?.[1]==='so'||m?.[1]==='ar')setLocale(m[1] as 'so'|'ar');},[]);
  useEffect(()=>{let active=true;fetch('/api/departures',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error('Departure API returned '+r.status);const payload=await r.json();if(!payload||!Array.isArray(payload.departures))throw new Error('Invalid departure API response');return payload.departures as Departure[];}).then(list=>{if(!active)return;setDepartures(list);setSelectedDeparture(requestedDeparture&&list.some(x=>x.id===requestedDeparture)?requestedDeparture:(list[0]?.id||''));if(list.length>0)setTravelMode('published');}).catch(err=>{console.error('journey_departures_load_failed',err);if(active)setError(copy[locale].loadError);}).finally(()=>{if(active)setLoadingDates(false);});return()=>{active=false};},[requestedDeparture,locale]);
  const t=copy[locale];const total=packages[pkg].price*guests;const journeyPreference=guests<5?'PRIVATE':'SHARED';
+ const markStarted=()=>{if(startedTracked.current)return;startedTracked.current=true;trackEvent('request_started',{package:pkg,guests,source:sourceParam,language:locale});};
  const update=(key:string,value:string)=>{idempotencyKey.current='';setForm(f=>({...f,[key]:value}));};
  const grouped=departures.reduce<Record<string,Departure[]>>((a,d)=>{const k=d.departure_date.slice(0,7);(a[k]??=[]).push(d);return a},{});
  function changeMode(mode:'published'|'exact'|'range'){idempotencyKey.current='';setTravelMode(mode);}
@@ -41,7 +42,6 @@ export function JourneyRequestForm(){
   const expectedPeriodStart=travelMode==='range'?periodStart:'';
   const expectedPeriodEnd=travelMode==='range'?periodEnd:'';
   const expectedPeriodLabel=travelMode==='exact'?'Specific preferred date — '+exactDate:travelMode==='range'?'Approximate period — '+periodStart+' to '+periodEnd:'';
-  trackEvent('request_started',{package:pkg,guests,source:sourceParam,language:locale,country:form.country,city:form.city,departure_id:departureId||'',travel_mode:travelMode,journey_preference:journeyPreference});
   try{
    const res=await fetch('/api/journey-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...form,idempotencyKey:idempotencyKey.current,leadSource,packageSlug:pkg,guestCount:guests,departureId,expectedTravelDate,expectedPeriodStart,expectedPeriodEnd,expectedPeriodLabel,journeyPreference})});
    const data=await res.json();if(!res.ok){setError(res.status===503?t.serviceError:t.validationError);return}
@@ -51,7 +51,7 @@ export function JourneyRequestForm(){
   }catch{setError(t.submitError)}finally{setLoading(false)}
  }
  const wa=whatsappUrl('Hello ALHARAMAIN ELITE, I would like to discuss my preferred Umrah travel dates.');
- return <form onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_360px]">
+ return <form onSubmit={submit} onFocusCapture={markStarted} className="grid gap-8 lg:grid-cols-[1fr_360px]">
   <div className="card p-6 md:p-8">
    <div className="mb-8"><div className="eyebrow">01 · {leadSource==='WOMENS_UMRAH'?(locale==='ar'?'عمرة النساء':locale==='so'?'Cumrada Haweenka':'Women’s Umrah'):t.journey}</div><h2 className="serif mt-2 text-3xl text-forest">{t.timing}</h2><p className="mt-2 text-sm leading-6 text-forest/55">{t.timingIntro}</p></div>
    {loadingDates?<div className="rounded-2xl bg-[#f7f3ea] p-5 text-sm text-forest/55" role="status">{t.loadingDates}</div>:departures.length===0?<div className="mb-5 rounded-2xl bg-[#f7f3ea] p-5 text-sm leading-6 text-forest/65"><p>{t.noDates}</p><a className="mt-3 inline-flex font-semibold text-forest underline underline-offset-4" href={wa} target="_blank" rel="noreferrer" onClick={()=>trackEvent('whatsapp_click',{source:'journey-form-no-dates'})}>{t.whatsappCta}</a></div>:null}
@@ -66,7 +66,7 @@ export function JourneyRequestForm(){
     {travelMode==='range'&&<div className="mt-5 grid gap-4 sm:grid-cols-2"><label>{t.start}<input required type="date" min={new Date().toISOString().slice(0,10)} value={periodStart} onChange={e=>{idempotencyKey.current='';setPeriodStart(e.target.value)}}/></label><label>{t.end}<input required type="date" min={periodStart||new Date().toISOString().slice(0,10)} value={periodEnd} onChange={e=>{idempotencyKey.current='';setPeriodEnd(e.target.value)}}/></label></div>}
    </fieldset>
    <div className="mt-8 grid gap-6 md:grid-cols-2">
-    <label>{t.journey}<select value={pkg} onChange={e=>{idempotencyKey.current='';setPkg(e.target.value as 'signature'|'elite')}}><option value="signature">{t.signatureOption}</option><option value="elite">{t.eliteOption}</option></select></label>
+    <label>{t.journey}<select value={pkg} onChange={e=>{idempotencyKey.current='';const nextPackage=e.target.value as 'signature'|'elite';setPkg(nextPackage);trackEvent('package_selection',{package:nextPackage,source:sourceParam,language:locale,guests})}}><option value="signature">{t.signatureOption}</option><option value="elite">{t.eliteOption}</option></select></label>
     <label>{t.guests}<input required type="number" min={1} max={8} step={1} value={guests} onChange={e=>{idempotencyKey.current='';setGuests(Math.min(8,Math.max(1,Number(e.target.value)||1)))}}/><span className="mt-2 block text-xs leading-5 text-forest/55">{guests<5?t.groupNote:t.sharedLabel}</span></label>
     <label>{t.name}<input required value={form.fullName} onChange={e=>update('fullName',e.target.value)} autoComplete="name"/></label>
     <label>{t.whatsapp}<input required value={form.whatsapp} onChange={e=>update('whatsapp',e.target.value)} placeholder="+44…" autoComplete="tel"/></label>
