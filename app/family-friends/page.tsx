@@ -7,7 +7,7 @@ import {FamilyFriendsForm} from '@/components/forms/FamilyFriendsForm';
 export async function generateMetadata():Promise<Metadata>{
  const h=await headers();
  const raw=h.get('x-he-locale');
- const locale:Locale=isLocale(raw??undefined)?raw as Locale:defaultLocale;
+ const locale:Locale=isLocale(raw ?? undefined)?raw as Locale:defaultLocale;
  return localizedMetadata('/family-friends',locale,SEO_PAGES['/family-friends']);
 }
 
@@ -97,7 +97,7 @@ const copy={
 
 export default async function FamilyFriendsPage(){
  const raw=(await headers()).get('x-he-locale');
- const locale=isLocale(raw)?raw:defaultLocale;
+ const locale=isLocale(raw ?? undefined)?raw:defaultLocale;
  const t=copy[locale];
  const ar=locale==='ar';
  return <main dir={ar?'rtl':'ltr'} className="overflow-hidden bg-[#f7f3ea] text-[#063f35]">
