@@ -4,7 +4,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/marketing/SiteHeader';
 import { SiteFooter } from '@/components/marketing/SiteFooter';
 import { siteConfig } from '@/lib/site';
-import { cookies, headers } from 'next/headers';
+import { headers } from 'next/headers';
 import { isLocale, defaultLocale, type Locale } from '@/lib/i18n';
 import { SEO_PAGES, SITE_URL, localizedMetadata } from '@/lib/seo';
 
@@ -88,9 +88,9 @@ const websiteSchema = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const rawLocale = (await cookies()).get('he_locale')?.value;
-  const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const h = await headers();
+  const localeHeader = h.get('x-he-locale');
+  const locale: Locale = isLocale(localeHeader ?? undefined) ? localeHeader as Locale : defaultLocale;
   const currentPath = h.get('x-he-path') || '/';
   const nonce = h.get('x-nonce') || undefined;
   const isAdmin = currentPath === '/admin' || currentPath.startsWith('/admin/');
