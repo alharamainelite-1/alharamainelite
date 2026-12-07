@@ -40,7 +40,7 @@ export function JourneyRequestForm(){
   const expectedTravelDate=travelMode==='exact'?exactDate:'';
   const expectedPeriodStart=travelMode==='range'?periodStart:'';
   const expectedPeriodEnd=travelMode==='range'?periodEnd:'';
-  const expectedPeriodLabel=travelMode==='exact'?'Specific preferred date':travelMode==='range'?'Approximate period — '+periodStart+' to '+periodEnd:'';
+  const expectedPeriodLabel=travelMode==='exact'?'Specific preferred date — '+exactDate:travelMode==='range'?'Approximate period — '+periodStart+' to '+periodEnd:'';
   trackEvent('request_started',{package:pkg,guests,source:sourceParam,language:locale,country:form.country,city:form.city,departure_id:departureId||'',travel_mode:travelMode,journey_preference:journeyPreference});
   try{
    const res=await fetch('/api/journey-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...form,idempotencyKey:idempotencyKey.current,leadSource,packageSlug:pkg,guestCount:guests,departureId,expectedTravelDate,expectedPeriodStart,expectedPeriodEnd,expectedPeriodLabel,journeyPreference})});
