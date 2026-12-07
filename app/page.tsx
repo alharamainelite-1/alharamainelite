@@ -5,7 +5,8 @@ import {defaultLocale,isLocale,messages} from '@/lib/i18n';
 import {getSupabaseAdmin,getSupabasePublicServer} from '@/lib/supabase/server';
 import {ArrowRight,ShieldCheck,Users,HeartHandshake,Hotel,TrainFront,Car,MapPinned,Star} from 'lucide-react';
 import {SectionHeading} from '@/components/ui/SectionHeading';
-import {SITE_URL} from '@/lib/seo';
+import {SITE_URL,localizedPath} from '@/lib/seo';
+import TrackedLink from '@/components/marketing/TrackedLink';
 
 const hero='https://images.pexels.com/photos/32839113/pexels-photo-32839113.jpeg?auto=compress&cs=tinysrgb&w=2200';
 const madinahImage='https://images.pexels.com/photos/18360295/pexels-photo-18360295.jpeg?auto=compress&cs=tinysrgb&w=1800';
@@ -82,6 +83,8 @@ export default async function Home(){
   const locale=isLocale(raw)?raw:defaultLocale;
   const t=messages[locale].home;
   const nav=messages[locale].nav;
+  const localPath=(path:string)=>localizedPath(path,locale);
+  const durationLabel=locale==='ar'?'10 أيام / 9 ليالٍ':locale==='so'?'10 maalmood / 9 habeen':'10 days / 9 nights';
   const c=copy[locale];
   let reviews:any[]=[];
   try{
@@ -110,7 +113,7 @@ export default async function Home(){
       const groupsFilled=Math.floor(reservedGuests/capacityPerGroup);
       return {
         id:d.id,
-        monthLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':'en-US',{month:'long',year:'numeric'}).format(new Date(d.departure_date+'T12:00:00Z')),
+        monthLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':locale==='so'?'so-SO':'en-US',{month:'long',year:'numeric'}).format(new Date(d.departure_date+'T12:00:00Z')),
         dayLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':locale==='so'?'so-SO':'en-US',{day:'numeric',month:'short'}).format(new Date(d.departure_date+'T12:00:00Z')),
         fullLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':locale==='so'?'so-SO':'en-US',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d.departure_date+'T12:00:00Z')),
         availableSeats:maxGroups!=null&&groupsFilled>=maxGroups?0:availableSeats
@@ -144,7 +147,7 @@ export default async function Home(){
               <h2 className="font-serif text-2xl leading-tight text-white sm:text-3xl">{locale==='ar'?'ابدأ التخطيط لرحلة عمرتك القادمة':locale==='so'?'Qorshee safarkaaga Cumrada ee xiga':'Plan your next Umrah journey'}</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75">{locale==='ar'?'يسعدنا مساعدتكم في التخطيط لرحلة العمرة. أرسلوا طلبكم وسيتواصل معكم فريقنا لمتابعة التفاصيل.':locale==='so'?'Waxaan ku farxi doonnaa inaan kaa caawinno qorsheynta Cumradaada. Dir codsigaaga, kooxdayaduna way kula soo xiriiri doontaa.':'We would be delighted to help you plan your Umrah journey. Send a request and our team will follow up with you.'}</p>
             </div>
-            <Link href={`/request-journey?departure=${encodeURIComponent(upcomingDepartures[0].id)}`} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#C9A227] px-5 py-3 text-xs font-bold tracking-wide text-[#063F35] transition hover:bg-[#D8B94B]">{locale==='ar'?'اطلب رحلتك القادمة':locale==='so'?'Codso safarkaaga xiga':'BEGIN YOUR JOURNEY'} <ArrowRight size={15}/></Link>
+            <Link href={localPath(`/request-journey?departure=${encodeURIComponent(upcomingDepartures[0].id)}`)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#C9A227] px-5 py-3 text-xs font-bold tracking-wide text-[#063F35] transition hover:bg-[#D8B94B]">{locale==='ar'?'اطلب رحلتك القادمة':locale==='so'?'Codso safarkaaga xiga':'BEGIN YOUR JOURNEY'} <ArrowRight size={15}/></Link>
           </div>
           <p className="relative mt-5 border-t border-white/10 pt-3 text-[9px] tracking-[0.18em] text-white/45">A JOURNEY WORTH REMEMBERING.</p>
         </div>
@@ -162,8 +165,8 @@ export default async function Home(){
           <p className="mt-7 max-w-2xl text-lg leading-8 text-white/85">{t.intro}</p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65">{t.sub}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/packages" className="btn bg-gold text-forest">{t.explore}<ArrowRight size={16} className="ml-2"/></Link>
-            <Link href="/request-journey" className="btn border border-white/40 text-white">{nav.plan}</Link>
+            <Link href={localPath("/packages")} className="btn bg-gold text-forest">{t.explore}<ArrowRight size={16} className="ml-2"/></Link>
+            <Link href={localPath("/request-journey")} className="btn border border-white/40 text-white">{nav.plan}</Link>
           </div>
         </div>
       </div>
@@ -181,7 +184,7 @@ export default async function Home(){
             </div>
             <div className="p-7 md:p-8">
               <div className="eyebrow">{p.name}</div><h2 className="serif mt-2 text-3xl text-forest">{p.title}</h2>
-              <div className="serif mt-3 text-5xl text-forest">{p.price}</div><div className="mt-1 text-sm text-forest/45">{c.perGuest} · 10 days / 9 nights</div>
+              <div className="serif mt-3 text-5xl text-forest">{p.price}</div><div className="mt-1 text-sm text-forest/45">{c.perGuest} · {durationLabel}</div>
               <p className="mt-5 text-sm leading-6 text-forest/65">{p.desc}</p>
               <div className="mt-6 rounded-2xl border border-forest/10 bg-[#f7f3ea] p-4">
                 <div className="text-[11px] font-bold uppercase tracking-[.18em] text-forest">{c.limitedJourneys}</div>
@@ -189,12 +192,12 @@ export default async function Home(){
                 {packageDepartures.length>0&&<div className="mt-4">
                   <div className="mb-2 text-[9px] font-bold uppercase tracking-[.16em] text-forest/45">{c.upcoming}</div>
                   <div className="flex flex-wrap gap-2">
-                    {packageDepartures.map((d:any)=><Link key={d.id} href={'/request-journey?departure='+encodeURIComponent(d.id)} className="rounded-full border border-forest/15 bg-white px-3 py-2 text-[11px] font-bold tracking-wide text-forest transition hover:border-gold hover:bg-gold">{d.dayLabel}</Link>)}
+                    {packageDepartures.map((d:any)=><Link key={d.id} href={localPath('/request-journey?departure='+encodeURIComponent(d.id))} className="rounded-full border border-forest/15 bg-white px-3 py-2 text-[11px] font-bold tracking-wide text-forest transition hover:border-gold hover:bg-gold">{d.dayLabel}</Link>)}
                   </div>
-                  <Link href="/request-journey" className="mt-3 inline-flex items-center text-[10px] font-bold uppercase tracking-[.14em] text-forest/65 hover:text-forest">{c.viewAllDates}<ArrowRight size={13} className="ml-1"/></Link>
+                  <Link href={localPath("/request-journey")} className="mt-3 inline-flex items-center text-[10px] font-bold uppercase tracking-[.14em] text-forest/65 hover:text-forest">{c.viewAllDates}<ArrowRight size={13} className="ml-1"/></Link>
                 </div>}
               </div>
-              <Link href={p.href} className="btn btn-primary mt-5 w-full">{c.view}<ArrowRight size={16} className="ml-2"/></Link>
+              <TrackedLink href={localPath(p.href)} eventName="package_selection" eventParams={{package:p.name.toLowerCase(),source:"home-page"}} className="btn btn-primary mt-5 w-full">{c.view}<ArrowRight size={16} className="ml-2"/></TrackedLink>
             </div>
           </article>)}
         </div>
@@ -208,7 +211,7 @@ export default async function Home(){
               <div className="text-[10px] font-bold uppercase tracking-[.22em] text-[#DCC27E]">{c.familyFriendsLabel}</div>
               <h2 className="serif mt-3 text-3xl leading-tight sm:text-4xl">{c.familyFriendsTitle}</h2>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75">{c.familyFriendsDesc}</p>
-              <Link href="/family-friends" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#C9A227] px-5 py-3 text-sm font-bold text-[#063F35] transition hover:bg-[#D8B94B] sm:w-auto">{c.familyFriendsCta}<ArrowRight size={16}/></Link>
+              <Link href={localPath("/family-friends")} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#C9A227] px-5 py-3 text-sm font-bold text-[#063F35] transition hover:bg-[#D8B94B] sm:w-auto">{c.familyFriendsCta}<ArrowRight size={16}/></Link>
             </div>
           </div>
         </article>
@@ -239,7 +242,7 @@ export default async function Home(){
       <div className="container">
         <SectionHeading eyebrow={c.details} title={c.detailsText}/>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {serviceCards.map((card)=>{const Icon=card.Icon;return <Link href={card.href} key={card.label} className="group overflow-hidden rounded-[24px] border border-forest/10 bg-white shadow-[0_18px_60px_rgba(6,63,53,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_70px_rgba(6,63,53,.12)]">
+          {serviceCards.map((card)=>{const Icon=card.Icon;return <Link href={localPath(card.href)} key={card.label} className="group overflow-hidden rounded-[24px] border border-forest/10 bg-white shadow-[0_18px_60px_rgba(6,63,53,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_70px_rgba(6,63,53,.12)]">
             <div className="relative h-52 overflow-hidden md:h-56">
               <Image src={card.image} alt={`${card.label} for the Umrah journey`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105"/>
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"/>
@@ -265,7 +268,7 @@ export default async function Home(){
           <div className="eyebrow">{c.reviews}</div>
           <h3 className="serif mt-3 text-3xl text-forest">{c.empty}</h3>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-forest/60">{c.emptyText}</p>
-          <Link href="/request-journey" className="btn btn-primary mt-6">{c.request}</Link>
+          <Link href={localPath("/request-journey")} className="btn btn-primary mt-6">{c.request}</Link>
         </div>
         </div>}
       </div>
@@ -275,16 +278,16 @@ export default async function Home(){
       <div className="container">
         <SectionHeading eyebrow={c.destinations} title={c.destTitle}>{c.destText}</SectionHeading>
         <div className="mt-9 grid gap-5 md:grid-cols-3">
-          <Destination href="/makkah" image={hero} title={c.makkah} label="Makkah" explore={c.explore}/>
-          <Destination href="/madinah" image={madinahImage} title={c.madinah} label="Madinah" explore={c.explore}/>
-          <Destination href="/jeddah" image={jeddahImage} title={c.jeddah} label="Jeddah" explore={c.explore}/>
+          <Destination href={localPath("/makkah")} image={hero} title={c.makkah} label="Makkah" explore={c.explore}/>
+          <Destination href={localPath("/madinah")} image={madinahImage} title={c.madinah} label="Madinah" explore={c.explore}/>
+          <Destination href={localPath("/jeddah")} image={jeddahImage} title={c.jeddah} label="Jeddah" explore={c.explore}/>
         </div>
       </div>
     </section>
 
     <section className="section bg-forest text-white">
       <div className="container grid gap-8 md:grid-cols-[1.2fr_.8fr] md:items-center">
-        <div><div className="eyebrow">{c.process}</div><h2 className="serif mt-4 text-5xl">{t.finalTitle}</h2><p className="mt-4 max-w-2xl leading-8 text-white/70">{t.finalText}</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/request-journey" className="btn bg-gold text-forest">{c.request}</Link><a href="https://wa.me/966579120989" className="btn border border-white/30 text-white">{c.chat}</a></div></div>
+        <div><div className="eyebrow">{c.process}</div><h2 className="serif mt-4 text-5xl">{t.finalTitle}</h2><p className="mt-4 max-w-2xl leading-8 text-white/70">{t.finalText}</p><div className="mt-7 flex flex-wrap gap-3"><Link href={localPath("/request-journey")} className="btn bg-gold text-forest">{c.request}</Link><TrackedLink href="https://wa.me/966579120989" eventName="whatsapp_click" eventParams={{source:"home-final-cta"}} className="btn border border-white/30 text-white" target="_blank" rel="noreferrer">{c.chat}</TrackedLink></div></div>
         <div className="grid gap-3 sm:grid-cols-2">{c.steps.map(([n,title,text])=><div className="rounded-2xl border border-white/10 bg-white/5 p-5" key={n}><div className="eyebrow">{n}</div><h3 className="serif mt-2 text-2xl">{title}</h3><p className="mt-2 text-sm leading-6 text-white/60">{text}</p></div>)}</div>
       </div>
     </section>

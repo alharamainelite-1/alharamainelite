@@ -5,6 +5,7 @@ import {packages} from '@/lib/site';
 import PackageItineraryPreview from '@/components/PackageItineraryPreview';
 import {getSupabaseAdmin} from '@/lib/supabase/server';
 import {localizedPath} from '@/lib/seo';
+import TrackedLink from '@/components/marketing/TrackedLink';
 
 export const dynamic='force-dynamic';
 export const revalidate=0;
@@ -75,8 +76,8 @@ export default async function Packages(){
           <div className="p-7 md:p-9"><div className="flex flex-wrap items-end justify-between gap-4"><div><div className="eyebrow">{t.best}</div><p className="mt-2 max-w-xl text-base leading-7 text-forest/65">{best}</p></div><div className="text-right"><div className="serif text-5xl text-forest">{'$'+p.price.toLocaleString()}</div><div className="text-sm text-forest/45">{t.perGuest}</div></div></div>
             <div className="mt-7 grid gap-3 border-t border-forest/10 pt-7 sm:grid-cols-2">{extra.map(f=><div key={f} className="flex gap-3 text-sm leading-6 text-forest/75"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"/>{f}</div>)}</div>
             <PackageItineraryPreview locale={l} slug={p.slug as 'signature'|'elite'}/>
-            <div className="mt-7 rounded-2xl border border-gold/25 bg-[#f7f3ea] p-5"><div className="text-xs font-bold uppercase tracking-[.12em] text-[#9b6a10]">{t.availableDepartures}</div>{departures.length?<div className="mt-3 flex flex-wrap gap-2">{departures.map(d=><Link key={d.id} href={localizedPath('/request-journey',l)+'?package='+p.slug+'&departure='+encodeURIComponent(d.id)} className="rounded-xl border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-gold">{departureLabel(d.departure_date,l)}</Link>)}</div>:<p className="mt-2 text-sm leading-6 text-forest/60">{t.noDepartures}</p>}</div>
-            <Link href={localizedPath('/packages/'+p.slug,l)} className="btn btn-primary mt-8 w-full">{t.request}</Link>
+            <div className="mt-7 rounded-2xl border border-gold/25 bg-[#f7f3ea] p-5"><div className="text-xs font-bold uppercase tracking-[.12em] text-[#9b6a10]">{t.availableDepartures}</div>{departures.length?<div className="mt-3 flex flex-wrap gap-2">{departures.map(d=><TrackedLink key={d.id} href={localizedPath('/request-journey',l)+'?package='+p.slug+'&departure='+encodeURIComponent(d.id)} eventName="package_selection" eventParams={{package:p.slug,source:"packages-departure-date"}} className="rounded-xl border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-gold">{departureLabel(d.departure_date,l)}</TrackedLink>)}</div>:<p className="mt-2 text-sm leading-6 text-forest/60">{t.noDepartures}</p>}</div>
+            <TrackedLink href={localizedPath('/packages/'+p.slug,l)} eventName="package_selection" eventParams={{package:p.slug,source:"packages-page"}} className="btn btn-primary mt-8 w-full">{t.request}</TrackedLink>
           </div>
         </article>)}
         <article className="overflow-hidden rounded-[28px] border border-gold/50 bg-white shadow-[0_28px_90px_rgba(6,63,53,.09)]">
