@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import {cookies} from 'next/headers';
+import {headers} from 'next/headers';
 import {defaultLocale,isLocale,messages} from '@/lib/i18n';
 import {getSupabaseAdmin,getSupabasePublicServer} from '@/lib/supabase/server';
 import {ArrowRight,ShieldCheck,Users,HeartHandshake,Hotel,TrainFront,Car,MapPinned,Star} from 'lucide-react';
@@ -79,7 +79,7 @@ const copy={
 } as const;
 
 export default async function Home(){
-  const raw=(await cookies()).get('he_locale')?.value;
+  const raw=(await headers()).get('x-he-locale');
   const locale=isLocale(raw)?raw:defaultLocale;
   const t=messages[locale].home;
   const nav=messages[locale].nav;
