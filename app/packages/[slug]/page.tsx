@@ -8,7 +8,6 @@ import type {Metadata} from 'next';
 import { SEO_PAGES, SITE_URL, localizedMetadata, localizedPath } from '@/lib/seo';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import ItineraryAccordion from '@/components/ItineraryAccordion';
-import { headers } from 'next/headers';
 import {Check, Hotel, Utensils, Car, MapPinned, Smartphone, Headphones, Train, Plane, Globe2, ShieldCheck} from 'lucide-react';
 
 export const dynamic='force-dynamic';
