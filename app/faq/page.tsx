@@ -1,8 +1,8 @@
-import {cookies} from 'next/headers';
+import {headers} from 'next/headers';
 import {defaultLocale,isLocale,pageCopy} from '@/lib/i18n';
 
 export default async function FAQ(){
-  const raw=(await cookies()).get('he_locale')?.value;
+  const raw=(await headers()).get('x-he-locale');
   const l=isLocale(raw)?raw:defaultLocale;
   const t=pageCopy[l].faq;
   return <section className="section">
