@@ -11,7 +11,7 @@ export default async function JourneyFile({params}:{params:Promise<{id:string}>}
   const locale=await getAdminLocale();
   const {id}=await params;
   const s=getSupabaseAdmin();
-  const {data:row,error}=await s.from('bookings').select('id,booking_id,customer_id,guest_count,group_matching_status,journey_preference,expected_period_label,total_amount,currency,status,payment_status,lead_source,expected_travel_date,expected_period_start,expected_period_end,notes,created_at,customers(full_name,country,city,whatsapp,email,preferred_language),packages(name,slug,positioning)').eq('id',id).single();
+  const {data:row,error}=await s.from('bookings').select('id,booking_id,customer_id,guest_count,group_matching_status,journey_preference,total_amount,currency,status,payment_status,lead_source,expected_travel_date,expected_period_start,expected_period_end,notes,created_at,customers(full_name,country,city,whatsapp,email,preferred_language),packages(name,slug,positioning)').eq('id',id).single();
   if(error||!row)return <section className="pb-12"><div className="card p-10"><h1 className="serif text-3xl text-forest">لم يتم العثور على الرحلة</h1><Link className="btn btn-outline mt-6" href="/admin/journeys">العودة إلى الرحلات</Link></div></section>;
   const customer=(Array.isArray(row.customers)?row.customers[0]:row.customers) as {full_name?:string;country?:string;city?:string;whatsapp?:string;email?:string;preferred_language?:string}|null;
   const pkg=(Array.isArray(row.packages)?row.packages[0]:row.packages) as {name?:string;slug?:string;positioning?:string}|null;
@@ -20,7 +20,7 @@ export default async function JourneyFile({params}:{params:Promise<{id:string}>}
   const canEditJourneyCosts=['SUPER_ADMIN','FINANCE','OPERATIONS_MANAGER','OPERATIONS'].includes(role);
   const {data:journeyCosts}=canEditJourneyCosts||canViewFinancial?await s.from('journey_costs').select('id,category,description,quantity,amount,currency,amount_usd,cost_stage,date,supplier_id,notes').eq('booking_id',row.id).order('date',{ascending:false}):{data:[]};
   const canUpdateStatus=['SUPER_ADMIN','SALES','FINANCE','OPERATIONS_MANAGER','OPERATIONS'].includes(role);
-  const period=row.expected_period_label||row.expected_travel_date||row.expected_period_start||(row.expected_period_end?((locale==='ar'?'حتى ':'Until ')+row.expected_period_end):(locale==='ar'?'غير محدد':'Not set'));
+  const period=row.expected_travel_date||row.expected_period_start||(row.expected_period_end?((locale==='ar'?'حتى ':'Until ')+row.expected_period_end):(locale==='ar'?'غير محدد':'Not set'));
   const stage=['NEW_REQUEST','CONTACTED','DETAILS_PENDING','PAYMENT_PENDING','PAYMENT_RECEIVED','CONFIRMED','PREPARING','ACTIVE','COMPLETED'].indexOf(row.status);
   const stages=locale==='ar'?['طلب','المبيعات','التفاصيل','الدفع','تم التحقق','مؤكد','التجهيز','نشطة','مكتملة']:['Request','Sales','Details','Payment','Verified','Confirmed','Preparing','Active','Completed'];
   const needsMatching=Number(row.guest_count)<5 && row.group_matching_status!=='GROUPED' && row.group_matching_status!=='PRIVATE_JOURNEY' && row.journey_preference!=='PRIVATE';
