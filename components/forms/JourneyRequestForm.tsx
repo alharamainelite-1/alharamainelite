@@ -41,11 +41,11 @@ export function JourneyRequestForm(){
   const expectedPeriodStart=travelMode==='range'?periodStart:'';
   const expectedPeriodEnd=travelMode==='range'?periodEnd:'';
   const expectedPeriodLabel=travelMode==='exact'?'Specific preferred date':travelMode==='range'?'Approximate period — '+periodStart+' to '+periodEnd:'';
-  trackEvent('request_started',{package:pkg,guests,source:sourceParam,language:locale,country:form.country,city:form.city,departure_id:departureId,travel_mode:travelMode,journey_preference:journeyPreference});
+  trackEvent('request_started',{package:pkg,guests,source:sourceParam,language:locale,country:form.country,city:form.city,departure_id:departureId||'',travel_mode:travelMode,journey_preference:journeyPreference});
   try{
    const res=await fetch('/api/journey-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...form,idempotencyKey:idempotencyKey.current,leadSource,packageSlug:pkg,guestCount:guests,departureId,expectedTravelDate,expectedPeriodStart,expectedPeriodEnd,expectedPeriodLabel,journeyPreference})});
    const data=await res.json();if(!res.ok){setError(res.status===503?t.serviceError:t.validationError);return}
-   trackEvent('request_submitted',{package:pkg,guests,total:data.total,source:sourceParam,language:locale,country:form.country,city:form.city,departure_id:departureId,travel_mode:travelMode,journey_preference:journeyPreference});
+   trackEvent('request_submitted',{package:pkg,guests,total:data.total,source:sourceParam,language:locale,country:form.country,city:form.city,departure_id:departureId||'',travel_mode:travelMode,journey_preference:journeyPreference});
    trackEvent('generate_lead',{currency:'USD',value:data.total,lead_source:sourceParam,language:locale,country:form.country,city:form.city});
    sessionStorage.setItem('he_request',JSON.stringify(data));router.push('/request-success?reference='+encodeURIComponent(data.reference)+'&total='+data.total);
   }catch{setError(t.submitError)}finally{setLoading(false)}
