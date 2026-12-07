@@ -36,12 +36,14 @@ const labels={
     coreTitle:'Included in both journeys',
     eliteTitle:'ELITE — additional experience',
     not:'Not included',
-    notIntro:'International flights are the only item outside the journey price.',
+    notIntro:'International flights, personal expenses and any service not expressly confirmed in your final itinerary are not included.',
     ready:'Ready when you are',
     request:'Request this journey',
     compare:'Compare journeys',
     duration:'10 days / 9 nights',
     flights:'International flights are not included',
+    eliteHotel:'Luxury hotels in Makkah & Madinah',
+    eliteHotelDesc:'A higher accommodation level in Makkah and Madinah, confirmed in your final itinerary.',
     features:[
       ['Premium hotels in Makkah & Madinah','Comfortable, carefully selected accommodation for your stay.'],
       ['Daily breakfast','Breakfast included throughout the journey according to the confirmed hotel arrangement.'],
@@ -54,7 +56,7 @@ const labels={
       ['Travel health insurance','Travel health insurance arranged for your journey, subject to the policy terms, limits and exclusions.']
     ],
     eliteExtra:[['Haramain Train — Makkah → Madinah','Included in ELITE on Day 7.'],['Haramain Train — Madinah → Jeddah Airport','Included in ELITE on Day 10.']],
-    notList:['International flights']
+    notList:['International flights','Personal expenses','Services not expressly confirmed in the final itinerary']
   },
   so:{
     included:'Waxa safarkaagu ku jiro',
@@ -62,12 +64,14 @@ const labels={
     coreTitle:'Labada safarba waxaa ku jira',
     eliteTitle:'ELITE — khibrad dheeraad ah',
     not:'Kuma jiraan',
-    notIntro:'Duulimaadyada caalamiga ah ayaa ah waxa keliya ee aan ku jirin qiimaha safarka.',
+    notIntro:'Duulimaadyada caalamiga ah, kharashaadka gaarka ah iyo adeeg kasta oo aan si cad loogu xaqiijin jadwalka ugu dambeeya kuma jiraan qiimaha safarka.',
     ready:'Markaad diyaar tahay',
     request:'Codso safarkan',
     compare:'Is barbar dhig safarrada',
     duration:'10 maalmood / 9 habeen',
     flights:'Duulimaadyada caalamiga ah kuma jiraan',
+    eliteHotel:'Hoteello luxury ah oo ku yaal Makkah iyo Madiinah',
+    eliteHotelDesc:'Hoy heer sare ah oo Makkah iyo Madiinah ah, sida lagu xaqiijiyo jadwalka ugu dambeeya.',
     features:[
       ['Hoteello heer sare ah oo Makkah iyo Madiinah ah','Hoy raaxo leh oo si taxaddar leh loo doortay muddada safarkaaga.'],
       ['Quraac maalinle ah','Quraac maalinle ah sida lagu xaqiijiyay qorshaha hoteelka.'],
@@ -80,7 +84,7 @@ const labels={
       ['Caymiska caafimaadka safarka','Caymis caafimaad oo safarkaaga loo diyaariyo, iyadoo la raacayo shuruudaha, xaddidaadaha iyo waxyaabaha ka reeban ee caymiska.']
     ],
     eliteExtra:[['Haramain Train — Makkah → Madiinah','Waxa ku jira ELITE maalinta 7.'],['Haramain Train — Madiinah → Madaarka Jeddah','Waxa ku jira ELITE maalinta 10.']],
-    notList:['Duulimaadyada caalamiga ah']
+    notList:['Duulimaadyada caalamiga ah','Kharashaadka gaarka ah','Adeegyada aan si cad loogu xaqiijin jadwalka ugu dambeeya']
   },
   ar:{
     included:'ما الذي تتضمنه رحلتك؟',
@@ -88,12 +92,14 @@ const labels={
     coreTitle:'مشمول في الرحلتين',
     eliteTitle:'ELITE — تجربة إضافية',
     not:'غير مشمول',
-    notIntro:'الرحلات الدولية هي العنصر الوحيد خارج سعر الرحلة.',
+    notIntro:'لا تشمل الأسعار الرحلات الدولية والمصاريف الشخصية وأي خدمة لم يتم تأكيدها صراحة في برنامج الرحلة النهائي.',
     ready:'عندما تكون مستعدًا',
     request:'اطلب هذه الرحلة',
     compare:'مقارنة الرحلات',
     duration:'10 أيام / 9 ليالٍ',
     flights:'الرحلات الدولية غير مشمولة',
+    eliteHotel:'فنادق فاخرة في مكة والمدينة',
+    eliteHotelDesc:'مستوى إقامة أعلى في مكة والمدينة، وفق ما يتم تأكيده في برنامج رحلتك النهائي.',
     features:[
       ['فنادق راقية في مكة والمدينة','إقامة مريحة يتم اختيارها بعناية طوال الرحلة.'],
       ['وجبة إفطار يومية','وجبة إفطار يومية وفق ترتيب الفندق المؤكد.'],
@@ -106,7 +112,7 @@ const labels={
       ['التأمين الصحي للسفر','نرتب التأمين الصحي للرحلة وفق شروط الوثيقة وحدود التغطية والاستثناءات.']
     ],
     eliteExtra:[['قطار الحرمين — مكة → المدينة','مشمول في ELITE في اليوم 7.'],['قطار الحرمين — المدينة → مطار جدة','مشمول في ELITE في اليوم 10.']],
-    notList:['الرحلات الدولية']
+    notList:['الرحلات الدولية','المصاريف الشخصية','الخدمات غير المؤكدة صراحة في البرنامج النهائي']
   }
 } as const;
 
@@ -194,6 +200,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   const raw=(await cookies()).get('he_locale')?.value;
   const l=isLocale(raw)?raw:defaultLocale;
   const t=labels[l];
+  const includedFeatures=slug==='elite'?[[t.eliteHotel,t.eliteHotelDesc] as const,...t.features.slice(1)]:t.features;
   const positioning=l==='ar'
     ? (slug==='elite'?'مستوى أعلى من الإقامة والتجربة، مع قطار الحرمين حيث يناسب البرنامج.':'راحة راقية وتجربة عمرة متكاملة، مرتبة بعناية للمجموعات الصغيرة.')
     : l==='so'
@@ -293,7 +300,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
               <div className='eyebrow'>{p.name}</div>
               <div className='mt-2 flex flex-wrap items-center gap-3'>
                 <h2 className='serif text-3xl text-forest md:text-4xl'>{t.included}</h2>
-                <span className='rounded-full bg-forest/5 px-3 py-1 text-xs font-semibold text-forest/60'>{t.features.length + (slug==='elite'?t.eliteExtra.length:0)} {l==='ar'?'مزايا رئيسية':l==='so'?'adeeg':'key inclusions'}</span>
+                <span className='rounded-full bg-forest/5 px-3 py-1 text-xs font-semibold text-forest/60'>{includedFeatures.length + (slug==='elite'?t.eliteExtra.length:0)} {l==='ar'?'مزايا رئيسية':l==='so'?'adeeg':'key inclusions'}</span>
               </div>
               <p className='mt-2 max-w-3xl text-sm leading-6 text-forest/55'>{t.includedIntro}</p>
             </div>
@@ -307,7 +314,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
                 <h3 className='serif text-3xl text-forest'>{t.coreTitle}</h3>
               </div>
               <div className='mt-6 grid gap-4 sm:grid-cols-2'>
-                {t.features.map(([title,desc],i)=>{
+                {includedFeatures.map(([title,desc],i)=>{
                   const Icon=icons[i];
                   return <div key={title} className='group rounded-2xl border border-forest/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg'>
                     <div className='flex items-start gap-4'>
@@ -333,7 +340,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
                   <div className='flex h-10 w-10 items-center justify-center rounded-full bg-forest text-gold'><Plane size={19}/></div>
                   <div><h3 className='font-semibold text-forest'>{t.not}</h3><p className='mt-1 text-sm text-forest/55'>{t.notIntro}</p></div>
                 </div>
-                <div className='mt-5 flex items-center gap-3 border-t border-forest/10 pt-4 text-forest/75'><Plane size={17} className='text-gold'/><span>{t.notList[0]}</span></div>
+                <div className='mt-5 grid gap-3 border-t border-forest/10 pt-4 sm:grid-cols-2'>{t.notList.map((item)=><div key={item} className='flex items-center gap-3 text-sm text-forest/75'><Plane size={17} className='shrink-0 text-gold'/><span>{item}</span></div>)}</div>
               </div>
             </div>
 
