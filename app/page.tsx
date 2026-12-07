@@ -80,7 +80,7 @@ const copy={
 
 export default async function Home(){
   const raw=(await headers()).get('x-he-locale');
-  const locale=isLocale(raw)?raw:defaultLocale;
+  const locale=isLocale(raw)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=messages[locale].home;
   const nav=messages[locale].nav;
   const localPath=(path:string)=>localizedPath(path,locale);
