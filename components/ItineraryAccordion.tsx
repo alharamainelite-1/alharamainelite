@@ -76,7 +76,7 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           </div>
           <div className='rounded-2xl bg-[#f7f3ea] p-4'>
             <div className='flex items-center gap-2 text-xs font-semibold text-forest'><Icon size={17} className='text-gold'/>{place}</div>
-            <div className='mt-3 text-xs leading-5 text-forest/55'>{train?trainTitle:vipTitle}</div>
+            <div className='mt-3 text-xs leading-5 text-forest/55'>{train?trainTitle:transportTitle}</div>
           </div>
         </article>;
       })}
