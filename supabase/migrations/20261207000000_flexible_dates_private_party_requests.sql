@@ -131,9 +131,9 @@ begin
     p_departure_id
   );
 
-  update public.journey_requests
+  update public.journey_requests as jr
   set journey_preference = p_journey_preference
-  where reference = v_result.reference;
+  where jr.reference = v_result.reference;
 
   update public.bookings
   set journey_preference = p_journey_preference,
