@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {cookies,headers} from 'next/headers';
+import {headers} from 'next/headers';
 import {defaultLocale,isLocale,type Locale} from '@/lib/i18n';
 import {SEO_PAGES,localizedMetadata} from '@/lib/seo';
 import {FamilyFriendsForm} from '@/components/forms/FamilyFriendsForm';
@@ -96,7 +96,7 @@ const copy={
 } as const;
 
 export default async function FamilyFriendsPage(){
- const raw=(await cookies()).get('he_locale')?.value;
+ const raw=(await headers()).get('x-he-locale');
  const locale=isLocale(raw)?raw:defaultLocale;
  const t=copy[locale];
  const ar=locale==='ar';
