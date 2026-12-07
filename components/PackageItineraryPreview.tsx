@@ -27,9 +27,9 @@ const days={
 export default function PackageItineraryPreview({locale,slug}:Props){
   const [open,setOpen]=useState(false);
   const t={
-    en:{button:'View 10-day itinerary',close:'Hide itinerary',summary:'5 days Makkah · 1 day Jeddah · 4 days Madinah',vip:'Private VIP transportation throughout the journey',elite:'Two Haramain Train journeys: Makkah → Madinah and Madinah → Jeddah Airport',details:'See full journey details'},
-    so:{button:'Eeg jadwalka 10-ka maalmood',close:'Qari jadwalka',summary:'5 maalmood Makkah · 1 maalin Jeddah · 4 maalmood Madiinah',vip:'Gaadiid VIP gaar ah inta safarku socdo',elite:'Laba safar Haramain Train: Makkah → Madiinah iyo Madiinah → Madaarka Jeddah',details:'Eeg faahfaahinta safarka'},
-    ar:{button:'عرض برنامج الرحلة لمدة 10 أيام',close:'إخفاء البرنامج',summary:'5 أيام مكة · يوم جدة · 4 أيام المدينة',vip:'سيارة VIP خاصة طوال الرحلة',elite:'رحلتا قطار الحرمين: مكة → المدينة والمدينة → مطار جدة',details:'عرض تفاصيل الرحلة'}
+    en:{button:'View 10-day itinerary',close:'Hide itinerary',summary:'5 days Makkah · 1 day Jeddah · 4 days Madinah',transport:'Private transport for included journey movements',elite:'Two Haramain Train journeys: Makkah → Madinah and Madinah → Jeddah Airport',details:'See full journey details'},
+    so:{button:'Eeg jadwalka 10-ka maalmood',close:'Qari jadwalka',summary:'5 maalmood Makkah · 1 maalin Jeddah · 4 maalmood Madiinah',transport:'Gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka',elite:'Laba safar Haramain Train: Makkah → Madiinah iyo Madiinah → Madaarka Jeddah',details:'Eeg faahfaahinta safarka'},
+    ar:{button:'عرض برنامج الرحلة لمدة 10 أيام',close:'إخفاء البرنامج',summary:'5 أيام مكة · يوم جدة · 4 أيام المدينة',transport:'تنقلات خاصة للأنشطة المدرجة ضمن الرحلة',elite:'رحلتا قطار الحرمين: مكة → المدينة والمدينة → مطار جدة',details:'عرض تفاصيل الرحلة'}
   }[locale];
 
   return <div className='mt-7 border-t border-forest/10 pt-6'>
@@ -39,7 +39,7 @@ export default function PackageItineraryPreview({locale,slug}:Props){
     </button>
     {open&&<div className='mt-3 rounded-2xl border border-forest/10 bg-white p-4'>
       <div className='grid gap-3 sm:grid-cols-2'>
-        <div className='rounded-xl bg-[#f7f3ea] p-4 text-sm font-semibold text-forest'><Check className='mr-2 inline text-gold' size={16}/>{t.vip}</div>
+        <div className='rounded-xl bg-[#f7f3ea] p-4 text-sm font-semibold text-forest'><Check className='mr-2 inline text-gold' size={16}/>{t.transport}</div>
         {slug==='elite'&&<div className='rounded-xl bg-forest p-4 text-sm font-semibold text-white'><Train className='mr-2 inline text-gold' size={16}/>{t.elite}</div>}
       </div>
       <div className='mt-4 grid gap-2'>

@@ -12,15 +12,15 @@ type Props={
   title:string;
   intro:string;
   summary:string[];
-  vipTitle:string;
-  vipText:string;
+  transportTitle:string;
+  transportText:string;
   trainTitle:string;
   trainText:string;
   days:Day[];
   clarity:string;
 };
 
-export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summary,vipTitle,vipText,trainTitle,trainText,days,clarity}:Props){
+export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summary,transportTitle,transportText,trainTitle,trainText,days,clarity}:Props){
   const [open,setOpen]=useState(false);
   const isAr=locale==='ar';
   const labels={
@@ -47,8 +47,8 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
     {open&&<div className='mt-4 overflow-hidden rounded-[28px] border border-forest/10 bg-white'>
       <div className='grid gap-5 border-b border-forest/10 p-6 md:grid-cols-2 md:p-7'>
         <div className='rounded-2xl border border-gold/35 bg-[#f7f3ea] p-5'>
-          <div className='eyebrow'>{vipTitle}</div>
-          <p className='mt-3 text-sm leading-7 text-forest/65'>{vipText}</p>
+          <div className='eyebrow'>{transportTitle}</div>
+          <p className='mt-3 text-sm leading-7 text-forest/65'>{transportText}</p>
         </div>
         {slug==='elite'&&<div className='rounded-2xl bg-forest p-5 text-white'>
           <div className='eyebrow text-gold'>{trainTitle}</div>
@@ -76,7 +76,7 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           </div>
           <div className='rounded-2xl bg-[#f7f3ea] p-4'>
             <div className='flex items-center gap-2 text-xs font-semibold text-forest'><Icon size={17} className='text-gold'/>{place}</div>
-            <div className='mt-3 text-xs leading-5 text-forest/55'>{train?trainTitle:vipTitle}</div>
+            <div className='mt-3 text-xs leading-5 text-forest/55'>{train?trainTitle:transportTitle}</div>
           </div>
         </article>;
       })}

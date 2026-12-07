@@ -45,7 +45,7 @@ const labels={
     features:[
       ['Premium hotels in Makkah & Madinah','Comfortable, carefully selected accommodation for your stay.'],
       ['Daily breakfast','Breakfast included throughout the journey according to the confirmed hotel arrangement.'],
-      ['Private VIP transportation','Private, air-conditioned VIP transportation for transfers, Ziyarat and included journey activities.'],
+      ['Private transport','Private transport is arranged for transfers, Ziyarat and journey activities listed in your confirmed itinerary.'],
       ['Makkah & Madinah ziyarat','Guided ziyarat to selected sites in the two Holy Cities as planned in your journey.'],
       ['Jeddah experience','A curated Jeddah experience, including cultural and shopping time where included in your itinerary.'],
       ['SIM card with internet','A SIM card with internet to help you stay connected during your journey.'],
@@ -71,7 +71,7 @@ const labels={
     features:[
       ['Hoteello heer sare ah oo Makkah iyo Madiinah ah','Hoy raaxo leh oo si taxaddar leh loo doortay muddada safarkaaga.'],
       ['Quraac maalinle ah','Quraac maalinle ah sida lagu xaqiijiyay qorshaha hoteelka.'],
-      ['Gaadiid VIP oo gaar ah','Gaadiid VIP gaar ah oo qaboojiye leh oo loogu talagalay wareejinta, Ziyaraat iyo hawlaha safarka ee ku jira.'],
+      ['Gaadiid gaar ah','Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta, Ziyaraat-ka iyo hawlaha ku jira jadwalka safarkaaga la xaqiijiyay.'],
       ['Ziyaraat Makkah iyo Madiinah','Ziyaraat hagitaan leh oo lagu booqdo goobaha la qorsheeyay ee labada magaalo ee barakeysan.'],
       ['Khibradda Jeddah','Khibrad Jeddah oo la qorsheeyay, oo ay ku jiraan dhaqan iyo dukaamaysi marka ay ku jiraan barnaamijka.'],
       ['SIM internet leh','SIM internet leh si aad ula xiriirto dadkaaga inta safarka lagu jiro.'],
@@ -97,7 +97,7 @@ const labels={
     features:[
       ['فنادق راقية في مكة والمدينة','إقامة مريحة يتم اختيارها بعناية طوال الرحلة.'],
       ['وجبة إفطار يومية','وجبة إفطار يومية وفق ترتيب الفندق المؤكد.'],
-      ['تنقلات VIP خاصة','سيارة VIP خاصة ومكيفة للانتقالات والزيارات وأنشطة الرحلة المدرجة.'],
+      ['تنقلات خاصة','تُرتَّب تنقلات خاصة للانتقالات والزيارات والأنشطة الواردة في برنامج رحلتك المؤكد.'],
       ['زيارات مكة والمدينة','زيارات بإرشاد إلى مواقع مختارة في المدينتين المقدستين وفق البرنامج.'],
       ['تجربة جدة','تجربة مختارة في جدة تشمل الثقافة والتسوق حيث يتم تضمينها في البرنامج.'],
       ['شريحة إنترنت','شريحة اتصال مع إنترنت لتبقى على تواصل خلال الرحلة.'],
@@ -112,28 +112,28 @@ const labels={
 
 
 type ItineraryDay=[string,string,string,string,string];
-type ItineraryCopy={available:string;eyebrow:string;title:string;intro:string;summary:string[];vipTitle:string;vipText:string;trainTitle:string;trainText:string;days:ItineraryDay[];clarity:string};
+type ItineraryCopy={available:string;eyebrow:string;title:string;intro:string;summary:string[];transportTitle:string;transportText:string;trainTitle:string;trainText:string;days:ItineraryDay[];clarity:string};
 
 const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
   en:{
     available:'Available departures',
     eyebrow:'YOUR 10-DAY JOURNEY',title:'From Makkah to Madinah',intro:'Five days in Makkah, one full Jeddah experience with an evening return to Makkah, then four days in Madinah.',
     summary:['5 DAYS · MAKKAH','1 DAY · JEDDAH EXPERIENCE','4 DAYS · MADINAH'],
-    vipTitle:'Private VIP transportation throughout the journey',
-    vipText:'A private VIP vehicle is arranged for included transfers, Ziyarat, local movements and the Jeddah Experience. ELITE keeps this private VIP service for local movements and visits even when the intercity leg uses the train.',
+    transportTitle:'Private transport for included journey movements',
+    transportText:'Private transport is arranged for the transfers, Ziyarat, local movements and Jeddah Experience listed in your confirmed itinerary. ELITE includes the two stated Haramain Train journeys; private transport remains arranged for included local movements and visits.',
     trainTitle:'ELITE · TWO HARAMAIN TRAIN JOURNEYS',
     trainText:'Day 7: Makkah → Madinah. Day 10: Madinah → Jeddah Airport.',
     days:[
-      ['Arrival in Makkah','Airport welcome and assistance','Private VIP transfer to Makkah','Hotel check-in and rest','Makkah'],
+      ['Arrival in Makkah','Airport welcome and assistance','Private transport to Makkah','Hotel check-in and rest','Makkah'],
       ['Umrah','Umrah arrangements and guidance','Time for worship and personal rest','Journey team support','Makkah'],
-      ['Makkah Programme','Planned Makkah visits and Ziyarat','Private VIP transportation for included movements','Time for worship and reflection','Makkah'],
-      ['Makkah Programme','Further Ziyarat and journey activities','Private VIP transportation','Personal worship and rest','Makkah'],
-      ['Makkah Programme','Final full day in Makkah','Private VIP transportation for included activities','Prepare for the Jeddah Experience','Makkah'],
+      ['Makkah Programme','Planned Makkah visits and Ziyarat','Private transport for included movements','Time for worship and reflection','Makkah'],
+      ['Makkah Programme','Further Ziyarat and journey activities','Private transport','Personal worship and rest','Makkah'],
+      ['Makkah Programme','Final full day in Makkah','Private transport for included activities','Prepare for the Jeddah Experience','Makkah'],
       ['Jeddah Experience','Travel from Makkah to Jeddah','Somali Market, shopping and selected cultural stops','Return to Makkah in the evening','Jeddah → Makkah'],
-      ['Makkah → Madinah','Prepare and depart from Makkah','Signature: private VIP vehicle · Elite: Haramain Train','Hotel check-in and rest in Madinah','Makkah → Madinah'],
-      ['Madinah Programme','Visit Masjid an-Nabawi and planned Ziyarat','Private VIP transportation for included movements','Time for worship and reflection','Madinah'],
-      ['Madinah Programme','Continue planned Madinah visits','Private VIP transportation for included movements','Personal worship and rest','Madinah'],
-      ['Departure','Hotel check-out','Signature: private VIP transfer · Elite: Haramain Train to Jeddah Airport','End of the journey','Madinah → Jeddah Airport']
+      ['Makkah → Madinah','Prepare and depart from Makkah','SIGNATURE: private transport · ELITE: Haramain Train','Hotel check-in and rest in Madinah','Makkah → Madinah'],
+      ['Madinah Programme','Visit Masjid an-Nabawi and planned Ziyarat','Private transport for included movements','Time for worship and reflection','Madinah'],
+      ['Madinah Programme','Continue planned Madinah visits','Private transport for included movements','Personal worship and rest','Madinah'],
+      ['Departure','Hotel check-out','SIGNATURE: private transport · ELITE: Haramain Train to Jeddah Airport','End of the journey','Madinah → Jeddah Airport']
     ],
     clarity:'Daily timings and activity order may be adjusted when needed for local or operational circumstances. The final confirmed itinerary takes priority.'
   },
@@ -141,21 +141,21 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
     available:'Taariikhaha la heli karo',
     eyebrow:'SAFARKA 10 MAALMOOD',title:'Makkah ilaa Madiinah',intro:'Shan maalmood Makkah, hal maalin Jeddah oo leh soo laabasho fiidkii, kadib afar maalmood Madiinah.',
     summary:['5 MAALMOOD · MAKKAH','1 MAALIN · KHIBRADDA JEDDAH','4 MAALMOOD · MADIINAH'],
-    vipTitle:'Gaadiid VIP oo gaar ah inta safarku socdo',
-    vipText:'Gaari VIP gaar ah ayaa loo diyaariyaa wareejinta, Ziyaraat, dhaqdhaqaaqyada gudaha iyo Khibradda Jeddah. ELITE xitaa marka tareenka la isticmaalo wuxuu sii hayaa gaadiidka VIP-ga ee dhaqdhaqaaqyada gudaha iyo booqashooyinka.',
+    transportTitle:'Gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka',
+    transportText:'Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta, Ziyaraat-ka, dhaqdhaqaaqyada gudaha iyo Khibradda Jeddah ee ku jira jadwalka safarkaaga la xaqiijiyay. ELITE waxa kale oo ku jira labada safar ee Haramain Train ee la sheegay.',
     trainTitle:'ELITE · LABA SAFAR OO HARAMAIN TRAIN AH',
     trainText:'Maalinta 7: Makkah → Madiinah. Maalinta 10: Madiinah → Madaarka Jeddah.',
     days:[
-      ['Imaatinka Makkah','Soo dhoweyn iyo caawimo garoonka','Gaari VIP gaar ah oo Makkah lagu aado','Gelitaanka hoteelka iyo nasasho','Makkah'],
+      ['Imaatinka Makkah','Soo dhoweyn iyo caawimo garoonka','Gaadiid gaar ah oo Makkah lagu aado','Gelitaanka hoteelka iyo nasasho','Makkah'],
       ['Cumro','Qorshaynta iyo hagidda Cumrada','Waqti cibaado iyo nasasho','Taageerada kooxda safarka','Makkah'],
-      ['Barnaamijka Makkah','Booqashooyin iyo Ziyaraat la qorsheeyay','Gaadiid VIP gaar ah','Waqti cibaado iyo fikir','Makkah'],
-      ['Barnaamijka Makkah','Ziyaraat iyo hawlo safar oo dheeraad ah','Gaadiid VIP gaar ah','Cibaado iyo nasasho','Makkah'],
-      ['Barnaamijka Makkah','Maalinta ugu dambeysa ee buuxda Makkah','Gaadiid VIP gaar ah','U diyaar garowga Khibradda Jeddah','Makkah'],
+      ['Barnaamijka Makkah','Booqashooyin iyo Ziyaraat la qorsheeyay','Gaadiid gaar ah','Waqti cibaado iyo fikir','Makkah'],
+      ['Barnaamijka Makkah','Ziyaraat iyo hawlo safar oo dheeraad ah','Gaadiid gaar ah','Cibaado iyo nasasho','Makkah'],
+      ['Barnaamijka Makkah','Maalinta ugu dambeysa ee buuxda Makkah','Gaadiid gaar ah','U diyaar garowga Khibradda Jeddah','Makkah'],
       ['Khibradda Jeddah','Makkah → Jeddah','Suuqa Soomaalida, dukaamaysi iyo goobo dhaqan oo la doortay','Fiidkii Makkah ku soo laabasho','Jeddah → Makkah'],
-      ['Makkah → Madiinah','U diyaar garowga iyo ka bixitaanka Makkah','SIGNATURE: gaari VIP gaar ah · ELITE: Haramain Train','Gelitaanka hoteelka iyo nasasho Madiinah','Makkah → Madiinah'],
-      ['Barnaamijka Madiinah','Booqashada Masjidka Nabiga iyo Ziyaraat la qorsheeyay','Gaadiid VIP gaar ah','Waqti cibaado iyo fikir','Madiinah'],
-      ['Barnaamijka Madiinah','Sii wadista booqashooyinka Madiinah','Gaadiid VIP gaar ah','Cibaado iyo nasasho','Madiinah'],
-      ['Bixitaanka','Ka bixitaanka hoteelka','SIGNATURE: gaari VIP ah · ELITE: Haramain Train ilaa Madaarka Jeddah','Dhammaadka safarka','Madiinah → Madaarka Jeddah']
+      ['Makkah → Madiinah','U diyaar garowga iyo ka bixitaanka Makkah','SIGNATURE: gaadiid gaar ah · ELITE: Haramain Train','Gelitaanka hoteelka iyo nasasho Madiinah','Makkah → Madiinah'],
+      ['Barnaamijka Madiinah','Booqashada Masjidka Nabiga iyo Ziyaraat la qorsheeyay','Gaadiid gaar ah','Waqti cibaado iyo fikir','Madiinah'],
+      ['Barnaamijka Madiinah','Sii wadista booqashooyinka Madiinah','Gaadiid gaar ah','Cibaado iyo nasasho','Madiinah'],
+      ['Bixitaanka','Ka bixitaanka hoteelka','SIGNATURE: gaadiid gaar ah · ELITE: Haramain Train ilaa Madaarka Jeddah','Dhammaadka safarka','Madiinah → Madaarka Jeddah']
     ],
     clarity:'Waqtiyada iyo kala horreynta hawlaha waa la beddeli karaa marka loo baahdo sababo maxalli ama hawlgal. Jadwalka ugu dambeeya ee la xaqiijiyay ayaa mudnaanta leh.'
   },
@@ -163,21 +163,21 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
     available:'مواعيد الانطلاق المتاحة',
     eyebrow:'رحلتك لمدة 10 أيام',title:'من مكة إلى المدينة',intro:'خمسة أيام في مكة، ويوم كامل لتجربة جدة مع العودة إلى مكة مساءً، ثم أربعة أيام في المدينة المنورة.',
     summary:['5 أيام · مكة','يوم واحد · تجربة جدة','4 أيام · المدينة'],
-    vipTitle:'سيارة VIP خاصة طوال الرحلة المدرجة',
-    vipText:'يتم توفير سيارة VIP خاصة للانتقالات والزيارات والتنقلات المحلية وتجربة جدة. وحتى مع قطار الحرمين في ELITE، تبقى التنقلات المحلية والزيارات بسيارة VIP خاصة.',
+    transportTitle:'تنقلات خاصة للأنشطة المدرجة ضمن الرحلة',
+    transportText:'تُرتَّب تنقلات خاصة للانتقالات والزيارات والتنقلات المحلية وتجربة جدة الواردة في برنامج رحلتك المؤكد. وتشمل ELITE أيضًا رحلتي قطار الحرمين المحددتين في البرنامج.',
     trainTitle:'ELITE · رحلتا قطار الحرمين',
     trainText:'اليوم 7: مكة → المدينة. اليوم 10: المدينة → مطار جدة.',
     days:[
-      ['الوصول إلى مكة','استقبال ومساعدة في المطار','تنقل VIP خاص إلى مكة','تسجيل الدخول إلى الفندق والراحة','مكة'],
+      ['الوصول إلى مكة','استقبال ومساعدة في المطار','تنقلات خاصة إلى مكة','تسجيل الدخول إلى الفندق والراحة','مكة'],
       ['العمرة','ترتيب العمرة والإرشاد','وقت للعبادة والراحة الشخصية','دعم فريق الرحلة','مكة'],
-      ['برنامج مكة','الزيارات والزيارات الدينية المخطط لها','تنقل VIP خاص للأنشطة المدرجة','وقت للعبادة والتأمل','مكة'],
-      ['برنامج مكة','زيارات وأنشطة إضافية ضمن الرحلة','تنقل VIP خاص','وقت شخصي للعبادة والراحة','مكة'],
-      ['برنامج مكة','آخر يوم كامل في مكة','تنقل VIP خاص للأنشطة المدرجة','الاستعداد لتجربة جدة','مكة'],
+      ['برنامج مكة','الزيارات والزيارات الدينية المخطط لها','تنقلات خاصة للأنشطة المدرجة','وقت للعبادة والتأمل','مكة'],
+      ['برنامج مكة','زيارات وأنشطة إضافية ضمن الرحلة','تنقلات خاصة','وقت شخصي للعبادة والراحة','مكة'],
+      ['برنامج مكة','آخر يوم كامل في مكة','تنقلات خاصة للأنشطة المدرجة','الاستعداد لتجربة جدة','مكة'],
       ['تجربة جدة','الانتقال من مكة إلى جدة','السوق الصومالي والتسوق ومواقع ثقافية مختارة','العودة إلى مكة مساءً','جدة → مكة'],
-      ['مكة → المدينة','الاستعداد والمغادرة من مكة','SIGNATURE: سيارة VIP خاصة · ELITE: قطار الحرمين','تسجيل الدخول والراحة في المدينة','مكة → المدينة'],
-      ['برنامج المدينة','زيارة المسجد النبوي والزيارات المخطط لها','تنقل VIP خاص للأنشطة المدرجة','وقت للعبادة والتأمل','المدينة'],
-      ['برنامج المدينة','استكمال الزيارات المخطط لها','تنقل VIP خاص للأنشطة المدرجة','وقت شخصي للعبادة والراحة','المدينة'],
-      ['المغادرة','تسجيل الخروج من الفندق','SIGNATURE: سيارة VIP خاصة · ELITE: قطار الحرمين إلى مطار جدة','نهاية الرحلة','المدينة → مطار جدة']
+      ['مكة → المدينة','الاستعداد والمغادرة من مكة','SIGNATURE: تنقلات خاصة · ELITE: قطار الحرمين','تسجيل الدخول والراحة في المدينة','مكة → المدينة'],
+      ['برنامج المدينة','زيارة المسجد النبوي والزيارات المخطط لها','تنقلات خاصة للأنشطة المدرجة','وقت للعبادة والتأمل','المدينة'],
+      ['برنامج المدينة','استكمال الزيارات المخطط لها','تنقلات خاصة للأنشطة المدرجة','وقت شخصي للعبادة والراحة','المدينة'],
+      ['المغادرة','تسجيل الخروج من الفندق','SIGNATURE: تنقلات خاصة · ELITE: قطار الحرمين إلى مطار جدة','نهاية الرحلة','المدينة → مطار جدة']
     ],
     clarity:'قد يتم تعديل الأوقات وترتيب الأنشطة عند الحاجة بسبب الظروف المحلية أو التشغيلية. ويكون البرنامج النهائي المؤكد هو المرجع.'
   }
@@ -275,8 +275,8 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
           title={itinerary.title}
           intro={itinerary.intro}
           summary={itinerary.summary}
-          vipTitle={itinerary.vipTitle}
-          vipText={itinerary.vipText}
+          transportTitle={itinerary.transportTitle}
+          transportText={itinerary.transportText}
           trainTitle={itinerary.trainTitle}
           trainText={itinerary.trainText}
           days={itinerary.days}
