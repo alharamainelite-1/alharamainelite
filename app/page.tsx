@@ -84,6 +84,7 @@ export default async function Home(){
   const t=messages[locale].home;
   const nav=messages[locale].nav;
   const localPath=(path:string)=>localizedPath(path,locale);
+  const durationLabel=locale==='ar'?'10 أيام / 9 ليالٍ':locale==='so'?'10 maalmood / 9 habeen':'10 days / 9 nights';
   const c=copy[locale];
   let reviews:any[]=[];
   try{
@@ -112,7 +113,7 @@ export default async function Home(){
       const groupsFilled=Math.floor(reservedGuests/capacityPerGroup);
       return {
         id:d.id,
-        monthLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':'en-US',{month:'long',year:'numeric'}).format(new Date(d.departure_date+'T12:00:00Z')),
+        monthLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':locale==='so'?'so-SO':'en-US',{month:'long',year:'numeric'}).format(new Date(d.departure_date+'T12:00:00Z')),
         dayLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':locale==='so'?'so-SO':'en-US',{day:'numeric',month:'short'}).format(new Date(d.departure_date+'T12:00:00Z')),
         fullLabel:new Intl.DateTimeFormat(locale==='ar'?'ar-SA':locale==='so'?'so-SO':'en-US',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d.departure_date+'T12:00:00Z')),
         availableSeats:maxGroups!=null&&groupsFilled>=maxGroups?0:availableSeats
@@ -183,7 +184,7 @@ export default async function Home(){
             </div>
             <div className="p-7 md:p-8">
               <div className="eyebrow">{p.name}</div><h2 className="serif mt-2 text-3xl text-forest">{p.title}</h2>
-              <div className="serif mt-3 text-5xl text-forest">{p.price}</div><div className="mt-1 text-sm text-forest/45">{c.perGuest} · 10 days / 9 nights</div>
+              <div className="serif mt-3 text-5xl text-forest">{p.price}</div><div className="mt-1 text-sm text-forest/45">{c.perGuest} · {durationLabel}</div>
               <p className="mt-5 text-sm leading-6 text-forest/65">{p.desc}</p>
               <div className="mt-6 rounded-2xl border border-forest/10 bg-[#f7f3ea] p-4">
                 <div className="text-[11px] font-bold uppercase tracking-[.18em] text-forest">{c.limitedJourneys}</div>
