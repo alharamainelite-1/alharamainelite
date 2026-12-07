@@ -197,7 +197,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   const p=packages[slug as 'signature'|'elite'];
   if(!p) notFound();
   const raw=(await headers()).get('x-he-locale');
-  const l=isLocale(raw)?raw:defaultLocale;
+  const l=isLocale(raw)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=labels[l];
   const includedFeatures=slug==='elite'?[[t.eliteHotel,t.eliteHotelDesc] as const,...t.features.slice(1)]:t.features;
   const positioning=l==='ar'
