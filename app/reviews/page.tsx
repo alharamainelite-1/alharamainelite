@@ -1,4 +1,4 @@
-import {cookies} from 'next/headers';
+import {headers} from 'next/headers';
 import {defaultLocale,isLocale,pageCopy} from '@/lib/i18n';
 import {Star} from 'lucide-react';
 import {PublishedGuestReviews} from '@/components/public/PublishedGuestReviews';
@@ -31,7 +31,7 @@ const experienceHighlights = {
 } as const;
 
 export default async function Reviews(){
-  const raw=(await cookies()).get('he_locale')?.value;
+  const raw=(await headers()).get('x-he-locale');
   const l=isLocale(raw)?raw:defaultLocale;
   const t=pageCopy[l].reviews;
   const items=experienceHighlights[l];
