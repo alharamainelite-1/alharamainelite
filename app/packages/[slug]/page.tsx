@@ -33,7 +33,7 @@ const labels={
   en:{
     included:'What your journey includes',
     includedIntro:'Everything below is arranged as part of your confirmed journey, so you know exactly what you are paying for.',
-    coreTitle:'Included in both journeys',
+    coreTitle:'Included in this journey',
     eliteTitle:'ELITE — additional experience',
     not:'Not included',
     notIntro:'International flights, personal expenses and any service not expressly confirmed in your final itinerary are not included.',
@@ -61,7 +61,7 @@ const labels={
   so:{
     included:'Waxa safarkaagu ku jiro',
     includedIntro:'Wax kasta oo hoos ku qoran waxaa lagu diyaarinayaa safarkaaga la xaqiijiyay, si aad si cad u ogaato waxa qiimahaagu daboolayo.',
-    coreTitle:'Labada safarba waxaa ku jira',
+    coreTitle:'Waxa safarkaaga ku jira',
     eliteTitle:'ELITE — khibrad dheeraad ah',
     not:'Kuma jiraan',
     notIntro:'Duulimaadyada caalamiga ah, kharashaadka gaarka ah iyo adeeg kasta oo aan si cad loogu xaqiijin jadwalka ugu dambeeya kuma jiraan qiimaha safarka.',
@@ -89,7 +89,7 @@ const labels={
   ar:{
     included:'ما الذي تتضمنه رحلتك؟',
     includedIntro:'كل ما يلي يتم ترتيبه ضمن رحلتك المؤكدة، لتعرف بوضوح ما يشمله السعر.',
-    coreTitle:'مشمول في الرحلتين',
+    coreTitle:'مشمول في هذه الرحلة',
     eliteTitle:'ELITE — تجربة إضافية',
     not:'غير مشمول',
     notIntro:'لا تشمل الأسعار الرحلات الدولية والمصاريف الشخصية وأي خدمة لم يتم تأكيدها صراحة في برنامج الرحلة النهائي.',
