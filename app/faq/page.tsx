@@ -3,7 +3,7 @@ import {defaultLocale,isLocale,pageCopy} from '@/lib/i18n';
 
 export default async function FAQ(){
   const raw=(await headers()).get('x-he-locale');
-  const l=isLocale(raw)?raw:defaultLocale;
+  const l=isLocale(raw ?? undefined)?raw:defaultLocale;
   const t=pageCopy[l].faq;
   return <section className="section">
     <div className="container max-w-4xl">
