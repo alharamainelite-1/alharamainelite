@@ -5,7 +5,7 @@ import {cookies} from 'next/headers';
 import {packages} from '@/lib/site';
 import {defaultLocale,isLocale} from '@/lib/i18n';
 import type {Metadata} from 'next';
-import { SEO_PAGES, SITE_URL, localizedMetadata } from '@/lib/seo';
+import { SEO_PAGES, SITE_URL, localizedMetadata, localizedPath } from '@/lib/seo';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import ItineraryAccordion from '@/components/ItineraryAccordion';
 import { headers } from 'next/headers';
