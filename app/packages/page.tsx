@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {cookies} from 'next/headers';
+import {headers} from 'next/headers';
 import {defaultLocale,isLocale} from '@/lib/i18n';
 import {packages} from '@/lib/site';
 import PackageItineraryPreview from '@/components/PackageItineraryPreview';
@@ -52,7 +52,7 @@ const copy={
 } as const;
 
 export default async function Packages(){
-  const raw=(await cookies()).get('he_locale')?.value;
+  const raw=(await headers()).get('x-he-locale');
   const l=isLocale(raw)?raw:defaultLocale;
   const t=copy[l];
   let departures:{id:string;departure_date:string}[]=[];
