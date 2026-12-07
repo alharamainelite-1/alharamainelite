@@ -69,6 +69,10 @@ begin
   if p_journey_preference not in ('SHARED','PRIVATE') then
     raise exception 'Invalid journey preference' using errcode = '22023';
   end if;
+  -- Small parties are always private, even if a client tampers with the submitted preference.
+  if p_guest_count < 5 then
+    p_journey_preference := 'PRIVATE';
+  end if;
 
   v_fingerprint := md5(jsonb_build_object(
     'full_name', p_full_name,
