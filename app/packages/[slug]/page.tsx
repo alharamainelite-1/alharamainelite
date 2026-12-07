@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
-import {cookies} from 'next/headers';
+import {headers} from 'next/headers';
 import {packages} from '@/lib/site';
 import {defaultLocale,isLocale} from '@/lib/i18n';
 import type {Metadata} from 'next';
@@ -197,7 +197,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   const {slug}=await params;
   const p=packages[slug as 'signature'|'elite'];
   if(!p) notFound();
-  const raw=(await cookies()).get('he_locale')?.value;
+  const raw=(await headers()).get('x-he-locale');
   const l=isLocale(raw)?raw:defaultLocale;
   const t=labels[l];
   const includedFeatures=slug==='elite'?[[t.eliteHotel,t.eliteHotelDesc] as const,...t.features.slice(1)]:t.features;
