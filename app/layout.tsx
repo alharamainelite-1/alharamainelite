@@ -37,6 +37,7 @@ export const viewport = { themeColor: '#063F35', colorScheme: 'light' };
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
+  '@id': `${SITE_URL}/#organization`,
   name: siteConfig.brandName,
   url: SITE_URL,
   description: siteConfig.description,
@@ -52,11 +53,7 @@ const umrahServiceSchema = {
   '@type': 'Service',
   name: 'Premium Umrah Journeys for Somali Muslims',
   serviceType: 'Umrah travel planning',
-  provider: {
-    '@type': 'TravelAgency',
-    name: siteConfig.brandName,
-    url: SITE_URL,
-  },
+  provider: { '@id': `${SITE_URL}/#organization` },
   areaServed: ['United Kingdom','United States','Canada','Europe','Australia'],
   availableLanguage: ['English','Somali','Arabic'],
   hasOfferCatalog: {
