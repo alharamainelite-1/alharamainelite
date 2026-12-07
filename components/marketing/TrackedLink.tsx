@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type {ReactNode, MouseEvent} from 'react';
+import type {ReactNode} from 'react';
 import {trackEvent} from '@/lib/analytics';
 
 type TrackedLinkProps = {
@@ -23,7 +23,7 @@ export default function TrackedLink({
   target,
   rel,
 }: TrackedLinkProps) {
-  const handleClick = (_event: MouseEvent<HTMLAnchorElement>) => {
+  const handleClick = () => {
     trackEvent(eventName, eventParams);
   };
 
