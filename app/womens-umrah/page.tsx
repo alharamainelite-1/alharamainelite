@@ -10,7 +10,7 @@ const copy={
 } as const;
 
 export default async function Womens(){
- const raw=(await headers()).get('x-he-locale'); const locale=isLocale(raw)?raw:defaultLocale; const t=copy[locale];
+ const raw=(await headers()).get('x-he-locale'); const locale=isLocale(raw)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale; const t=copy[locale];
  const cards=[{name:"SIGNATURE",price:"$2,000",title:t.signatureTitle,desc:t.signatureDesc,href:"/request-journey?package=signature&source=womens-umrah"},{name:"ELITE",price:"$2,500",title:t.eliteTitle,desc:t.eliteDesc,href:"/request-journey?package=elite&source=womens-umrah"}];
  return <section className="section overflow-hidden"><div className="container max-w-6xl">
   <div className="relative overflow-hidden rounded-[36px] border border-gold/20 bg-[#063f35] px-7 py-12 text-white shadow-[0_30px_100px_rgba(6,63,53,.18)] md:px-12 md:py-16">
