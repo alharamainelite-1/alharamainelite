@@ -28,13 +28,13 @@ const copy={
     limitedJourneys:'LIMITED JOURNEYS',limitedJourneysText:'Only a limited number of journeys available.',upcoming:'Upcoming dates',viewAllDates:'View all dates',
     details:'A COMPLETE JOURNEY',detailsText:'Everything you need for a smooth, comfortable and meaningful journey.',
     essentials:['Premium Hotels','Private Transportation','Haramain Train in ELITE','Jeddah Experience'],
-    essentialDescriptions:['Carefully selected hotels in Makkah and Madinah near the Haram, ensuring comfort and convenience.','Travel in comfort with our premium, air-conditioned luxury vans for all transfers and Ziyarat.','Haramain Train is included with ELITE where applicable to the confirmed journey plan; it is not included with SIGNATURE.','Explore local markets, culture and shopping in Jeddah as part of your journey.'],
+    essentialDescriptions:['Carefully selected hotels in Makkah and Madinah near the Haram, ensuring comfort and convenience.','Private transport is arranged for the transfers and visits listed in your confirmed itinerary.','Haramain Train is included with ELITE where applicable to the confirmed journey plan; it is not included with SIGNATURE.','Explore local markets, culture and shopping in Jeddah as part of your journey.'],
     reviews:'GUEST EXPERIENCES',reviewsTitle:'Real experiences. Real people.',
     empty:'Your experience can be next.',emptyText:'We do not publish invented testimonials. Once our first guests share verified feedback, their words and city will appear here.',
     destinations:'BEYOND UMRAH',destTitle:'Discover Makkah, Madinah & Jeddah',destText:'The sacred cities and the wider experience, thoughtfully arranged around your journey.',
     makkah:'The Sacred Mosque',madinah:'The Prophet’s Mosque',jeddah:'Culture & the Red Sea',explore:'Explore',
     process:'FROM INTEREST TO JOURNEY',request:'Request your journey',chat:'Chat on WhatsApp',
-    steps:[['01','Choose','Select Signature or Elite.'],['02','Tell us your people','Choose 5–8 guests and your expected travel period.'],['03','Speak with us','We review the request and continue with you directly.'],['04','Confirm','Your final itinerary and payment instructions come before confirmation.']],
+    steps:[['01','Choose','Select Signature or Elite.'],['02','Tell us your people','Tell us how many guests are travelling and your expected travel period.'],['03','Speak with us','We review the request and continue with you directly.'],['04','Confirm','Your final itinerary and payment instructions come before confirmation.']],
     highlights:['Premium service','Small groups','Personal support','Thoughtful planning'],statsTitle:'OUR JOURNEY SO FAR',completed:'Completed journeys',served:'Guests served',launching:'We are now welcoming our first journeys'
   },
   so:{
@@ -47,13 +47,13 @@ const copy={
     limitedJourneys:'SAFARRADA XADDIDAN',limitedJourneysText:'Kaliya tiro kooban oo safarro ah ayaa la heli karaa.',upcoming:'Taariikhaha soo socda',viewAllDates:'Eeg dhammaan taariikhaha',
     details:'SAFAR DHAMMEYSTIRAN',detailsText:'Wax kasta oo aad u baahan tahay safar fudud, raaxo leh oo macno leh.',
     essentials:['Hoteello Heer Sare','Gaadiid Gaar ah','Haramain Train','Khibradda Jeddah'],
-    essentialDescriptions:['Hoteello si taxaddar leh loo doortay oo ku yaal Makkah iyo Madiinah, kuna dhow Xaramka.','Ku safar raaxo leh gaadiid luxury ah oo qaboojiye leh oo loogu talagalay wareejinta iyo ziyaraatka.','Safar degdeg ah oo raaxo leh oo u dhexeeya Makkah iyo Madiinah adigoo raacaya Haramain Train.','Sahami suuqyada, dhaqanka iyo wax iibsiga Jeddah oo qayb ka ah safarkaaga.'],
+    essentialDescriptions:['Hoteello si taxaddar leh loo doortay oo ku yaal Makkah iyo Madiinah, kuna dhow Xaramka.','Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta iyo booqashooyinka ku jira jadwalka safarkaaga la xaqiijiyay.','Safar degdeg ah oo raaxo leh oo u dhexeeya Makkah iyo Madiinah adigoo raacaya Haramain Train.','Sahami suuqyada, dhaqanka iyo wax iibsiga Jeddah oo qayb ka ah safarkaaga.'],
     reviews:'KHIBRADA MARTIDA',reviewsTitle:'Khibrado dhab ah. Dad dhab ah.',
     empty:'Khibraddaadu waxay noqon kartaa tan xigta.',emptyText:'Ma daabacno markhaatiyo la sameeyay. Marka martideenna ugu horreysa ay bixiyaan faallo la xaqiijiyay, magacooda iyo magaaladooda ayaa halkan kasoo muuqan doona.',
     destinations:'WAX KA BADAN CUMRO',destTitle:'Baro Makkah, Madiinah & Jeddah',destText:'Magaalooyinka barakeysan iyo khibradda ku xeeran, si taxaddar leh loogu habeeyay safarkaaga.',
     makkah:'Masjidka Xaramka',madinah:'Masjidka Nabiga',jeddah:'Dhaqanka & Badda Cas',explore:'Sahami',
     process:'LAGA BILAABO XIISAHA ILAA SAFARKA',request:'Codso safarkaaga',chat:'Nala hadal WhatsApp',
-    steps:[['01','Dooro','Dooro Signature ama Elite.'],['02','Sheeg dadkaaga','Dooro 5–8 marti iyo muddada aad filayso.'],['03','Nala hadal','Waxaan dib u eegaynaa codsiga oo si toos ah ayaan kula sii wadaynaa.'],['04','Xaqiiji','Jadwalka ugu dambeeya iyo tilmaamaha lacag-bixinta ayaa yimaada ka hor xaqiijinta.']],
+    steps:[['01','Dooro','Dooro Signature ama Elite.'],['02','Sheeg dadkaaga','Noo sheeg tirada martida kula safreysa iyo muddada aad filayso.'],['03','Nala hadal','Waxaan dib u eegaynaa codsiga oo si toos ah ayaan kula sii wadaynaa.'],['04','Xaqiiji','Jadwalka ugu dambeeya iyo tilmaamaha lacag-bixinta ayaa yimaada ka hor xaqiijinta.']],
     highlights:['Adeeg heer sare ah','Kooxo yaryar','Taageero qofeed','Qorshe taxaddar leh'],statsTitle:'SAFARKEENNA ILLAA HADDANA',completed:'Safarro la dhammeeyay',served:'Marti la adeegay',launching:'Hadda waxaan soo dhoweynaynaa safarradii ugu horreeyay'
   },
   ar:{
@@ -66,13 +66,13 @@ const copy={
     limitedJourneys:'رحلات محدودة',limitedJourneysText:'يتوفر عدد محدود فقط من الرحلات.',upcoming:'المواعيد القادمة',viewAllDates:'عرض جميع المواعيد',
     details:'رحلة متكاملة',detailsText:'كل ما تحتاجه لرحلة سلسة ومريحة وذات معنى.',
     essentials:['فنادق راقية','تنقلات خاصة','قطار الحرمين','تجربة جدة'],
-    essentialDescriptions:['فنادق يتم اختيارها بعناية في مكة والمدينة بالقرب من الحرم، لضمان الراحة والسهولة.','تنقلات مريحة ومكيفة عبر فانات فاخرة لجميع الانتقالات والزيارات.','تنقل سريع ومريح بين مكة والمدينة عبر قطار الحرمين.','استكشف الأسواق والثقافة والتسوق في جدة كجزء من رحلتك.'],
+    essentialDescriptions:['فنادق يتم اختيارها بعناية في مكة والمدينة بالقرب من الحرم، لضمان الراحة والسهولة.','تُرتَّب تنقلات خاصة للانتقالات والزيارات الواردة في برنامج رحلتك المؤكد.','تنقل سريع ومريح بين مكة والمدينة عبر قطار الحرمين.','استكشف الأسواق والثقافة والتسوق في جدة كجزء من رحلتك.'],
     reviews:'تجارب الضيوف',reviewsTitle:'تجارب حقيقية. أشخاص حقيقيون.',
     empty:'قد تكون تجربتك التالية.',emptyText:'لا ننشر شهادات مختلقة. عندما يشارك ضيوفنا الأوائل تجارب موثقة، سيظهر اسم الضيف ومدينته هنا.',
     destinations:'أكثر من العمرة',destTitle:'اكتشف مكة والمدينة وجدة',destText:'المدن المقدسة وما حول الرحلة، بترتيب مدروس يتناسب مع تجربتك.',
     makkah:'المسجد الحرام',madinah:'المسجد النبوي',jeddah:'الثقافة والبحر الأحمر',explore:'استكشف',
     process:'من الاهتمام إلى الرحلة',request:'اطلب رحلتك',chat:'تحدث معنا عبر واتساب',
-    steps:[['01','اختر','اختر SIGNATURE أو ELITE.'],['02','أخبرنا عن مجموعتك','حدد 5–8 ضيوف والفترة المتوقعة للسفر.'],['03','تحدث معنا','نراجع الطلب ونكمل معك مباشرة.'],['04','أكد','يصلك البرنامج النهائي وتعليمات الدفع قبل تأكيد الحجز.']],
+    steps:[['01','اختر','اختر SIGNATURE أو ELITE.'],['02','أخبرنا عن مجموعتك','أخبرنا بعدد الضيوف المسافرين معك والفترة المتوقعة.'],['03','تحدث معنا','نراجع الطلب ونكمل معك مباشرة.'],['04','أكد','يصلك البرنامج النهائي وتعليمات الدفع قبل تأكيد الحجز.']],
     highlights:['خدمة راقية','مجموعات صغيرة','دعم شخصي','تخطيط مدروس'],statsTitle:'رحلتنا حتى الآن',completed:'رحلات مكتملة',served:'ضيوف تم خدمتهم',launching:'نرحب الآن بأولى رحلاتنا'
   }
 } as const;
