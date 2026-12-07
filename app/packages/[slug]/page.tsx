@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Script from 'next/script';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
 import {cookies} from 'next/headers';
@@ -208,28 +207,40 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   }catch{departures=[]}
   const icons=[Hotel,Utensils,Car,MapPinned,MapPinned,Smartphone,Headphones,Globe2,ShieldCheck] as const;
 
+  const packagePath = localizedPath(`/packages/${slug}`, l);
+  const packageUrl = `${SITE_URL}${packagePath}`;
+  const packageName = l === 'ar'
+    ? `رحلة عمرة ${p.name}`
+    : l === 'so'
+      ? `Safarka Cumrada ${p.name}`
+      : `${p.name} Umrah Journey`;
+
+  // These pages describe a travel service requested and confirmed by our team,
+  // not a retail product checkout. Use Service/Offer, not Product markup.
   const packageSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `AlHaramain Elite ${p.name} Umrah Journey`,
+    '@type': 'Service',
+    '@id': `${packageUrl}#service`,
+    name: packageName,
+    serviceType: l === 'ar' ? 'باقة رحلة عمرة' : l === 'so' ? 'Xirmada safarka Cumrada' : 'Umrah travel package',
     description: positioning,
-    brand: { '@type': 'Brand', name: 'ALHARAMAIN ELITE' },
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: ['United Kingdom', 'United States', 'Canada', 'Europe', 'Australia'],
     offers: {
       '@type': 'Offer',
+      name: packageName,
       priceCurrency: 'USD',
-      price: String(p.price),
-      availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/packages/${slug}`,
-      priceValidUntil: '2027-12-31',
+      price: p.price,
+      url: packageUrl,
     },
   };
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Packages', item: `${SITE_URL}/packages` },
-      { '@type': 'ListItem', position: 3, name: p.name, item: `${SITE_URL}/packages/${slug}` },
+      { '@type': 'ListItem', position: 1, name: l === 'ar' ? 'الرئيسية' : l === 'so' ? 'Bogga Hore' : 'Home', item: `${SITE_URL}${localizedPath('/', l)}` },
+      { '@type': 'ListItem', position: 2, name: l === 'ar' ? 'الباقات' : l === 'so' ? 'Xirmooyinka' : 'Packages', item: `${SITE_URL}${localizedPath('/packages', l)}` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: packageUrl },
     ],
   };
 
@@ -337,7 +348,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
       </div>
     </section>
 
-    <Script id="package-schema" type="application/ld+json">{JSON.stringify(packageSchema)}</Script>
-    <Script id="package-breadcrumb-schema" type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</Script>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(packageSchema)}} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbSchema)}} />
   </div>;
 }
