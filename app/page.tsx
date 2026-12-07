@@ -6,7 +6,6 @@ import {getSupabaseAdmin,getSupabasePublicServer} from '@/lib/supabase/server';
 import {ArrowRight,ShieldCheck,Users,HeartHandshake,Hotel,TrainFront,Car,MapPinned,Star} from 'lucide-react';
 import {SectionHeading} from '@/components/ui/SectionHeading';
 import {SITE_URL} from '@/lib/seo';
-import {trackEvent} from '@/lib/analytics';
 
 const hero='https://images.pexels.com/photos/32839113/pexels-photo-32839113.jpeg?auto=compress&cs=tinysrgb&w=2200';
 const madinahImage='https://images.pexels.com/photos/18360295/pexels-photo-18360295.jpeg?auto=compress&cs=tinysrgb&w=1800';
@@ -195,7 +194,7 @@ export default async function Home(){
                   <Link href="/request-journey" className="mt-3 inline-flex items-center text-[10px] font-bold uppercase tracking-[.14em] text-forest/65 hover:text-forest">{c.viewAllDates}<ArrowRight size={13} className="ml-1"/></Link>
                 </div>}
               </div>
-              <Link href={p.href} onClick={()=>trackEvent('package_selection',{package:p.name.toLowerCase(),source:'home-page'})} className="btn btn-primary mt-5 w-full">{c.view}<ArrowRight size={16} className="ml-2"/></Link>
+              <Link href={p.href} className="btn btn-primary mt-5 w-full">{c.view}<ArrowRight size={16} className="ml-2"/></Link>
             </div>
           </article>)}
         </div>
@@ -285,7 +284,7 @@ export default async function Home(){
 
     <section className="section bg-forest text-white">
       <div className="container grid gap-8 md:grid-cols-[1.2fr_.8fr] md:items-center">
-        <div><div className="eyebrow">{c.process}</div><h2 className="serif mt-4 text-5xl">{t.finalTitle}</h2><p className="mt-4 max-w-2xl leading-8 text-white/70">{t.finalText}</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/request-journey" className="btn bg-gold text-forest">{c.request}</Link><a href="https://wa.me/966579120989" onClick={()=>trackEvent('whatsapp_click',{source:'home-final-cta'})} className="btn border border-white/30 text-white">{c.chat}</a></div></div>
+        <div><div className="eyebrow">{c.process}</div><h2 className="serif mt-4 text-5xl">{t.finalTitle}</h2><p className="mt-4 max-w-2xl leading-8 text-white/70">{t.finalText}</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/request-journey" className="btn bg-gold text-forest">{c.request}</Link><a href="https://wa.me/966579120989" className="btn border border-white/30 text-white">{c.chat}</a></div></div>
         <div className="grid gap-3 sm:grid-cols-2">{c.steps.map(([n,title,text])=><div className="rounded-2xl border border-white/10 bg-white/5 p-5" key={n}><div className="eyebrow">{n}</div><h3 className="serif mt-2 text-2xl">{title}</h3><p className="mt-2 text-sm leading-6 text-white/60">{text}</p></div>)}</div>
       </div>
     </section>
