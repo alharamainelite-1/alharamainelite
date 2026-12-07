@@ -135,13 +135,13 @@ begin
   set journey_preference = p_journey_preference
   where jr.reference = v_result.reference;
 
-  update public.bookings
+  update public.bookings as b
   set journey_preference = p_journey_preference,
       group_matching_status = case
         when p_journey_preference = 'PRIVATE' then 'PRIVATE_JOURNEY'
-        else group_matching_status
+        else b.group_matching_status
       end
-  where booking_id = v_result.booking_id;
+  where b.booking_id = v_result.booking_id;
 
   insert into public.journey_request_idempotency (
     idempotency_key, request_fingerprint, reference, booking_id,
