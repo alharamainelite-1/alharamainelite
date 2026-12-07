@@ -4,7 +4,7 @@ import {defaultLocale,isLocale,pageCopy} from '@/lib/i18n';
 
 export default async function About(){
   const raw=(await headers()).get('x-he-locale');
-  const l=isLocale(raw ?? undefined)?raw:defaultLocale;
+  const l=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=pageCopy[l].about;
   return <section className="section">
     <div className="container max-w-5xl">
