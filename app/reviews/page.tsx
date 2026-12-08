@@ -32,7 +32,7 @@ const experienceHighlights = {
 
 export default async function Reviews(){
   const raw=(await headers()).get('x-he-locale');
-  const l=isLocale(raw)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
+  const l=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=pageCopy[l].reviews;
   const items=experienceHighlights[l];
 
