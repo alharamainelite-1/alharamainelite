@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
-import {cookies} from 'next/headers';
+import {headers} from 'next/headers';
 import {packages} from '@/lib/site';
 import {defaultLocale,isLocale} from '@/lib/i18n';
 import type {Metadata} from 'next';
 import { SEO_PAGES, SITE_URL, localizedMetadata, localizedPath } from '@/lib/seo';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import ItineraryAccordion from '@/components/ItineraryAccordion';
-import { headers } from 'next/headers';
 import {Check, Hotel, Utensils, Car, MapPinned, Smartphone, Headphones, Train, Plane, Globe2, ShieldCheck} from 'lucide-react';
 
 export const dynamic='force-dynamic';
@@ -197,8 +196,8 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   const {slug}=await params;
   const p=packages[slug as 'signature'|'elite'];
   if(!p) notFound();
-  const raw=(await cookies()).get('he_locale')?.value;
-  const l=isLocale(raw)?raw:defaultLocale;
+  const raw=(await headers()).get('x-he-locale');
+  const l=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=labels[l];
   const includedFeatures=slug==='elite'?[[t.eliteHotel,t.eliteHotelDesc] as const,...t.features.slice(1)]:t.features;
   const positioning=l==='ar'

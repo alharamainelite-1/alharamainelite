@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {cookies,headers} from 'next/headers';
+import {headers} from 'next/headers';
 import {defaultLocale,isLocale,type Locale} from '@/lib/i18n';
 import {SEO_PAGES,localizedMetadata} from '@/lib/seo';
 import {FamilyFriendsForm} from '@/components/forms/FamilyFriendsForm';
@@ -7,7 +7,7 @@ import {FamilyFriendsForm} from '@/components/forms/FamilyFriendsForm';
 export async function generateMetadata():Promise<Metadata>{
  const h=await headers();
  const raw=h.get('x-he-locale');
- const locale:Locale=isLocale(raw??undefined)?raw as Locale:defaultLocale;
+ const locale:Locale=isLocale(raw ?? undefined)?raw as Locale:defaultLocale;
  return localizedMetadata('/family-friends',locale,SEO_PAGES['/family-friends']);
 }
 
@@ -96,8 +96,8 @@ const copy={
 } as const;
 
 export default async function FamilyFriendsPage(){
- const raw=(await cookies()).get('he_locale')?.value;
- const locale=isLocale(raw)?raw:defaultLocale;
+ const raw=(await headers()).get('x-he-locale');
+ const locale=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
  const t=copy[locale];
  const ar=locale==='ar';
  return <main dir={ar?'rtl':'ltr'} className="overflow-hidden bg-[#f7f3ea] text-[#063f35]">

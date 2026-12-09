@@ -1,10 +1,10 @@
-import {cookies} from 'next/headers';
+import {headers} from 'next/headers';
 import Image from 'next/image';
 import {defaultLocale,isLocale,pageCopy} from '@/lib/i18n';
 
 export default async function About(){
-  const raw=(await cookies()).get('he_locale')?.value;
-  const l=isLocale(raw)?raw:defaultLocale;
+  const raw=(await headers()).get('x-he-locale');
+  const l=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=pageCopy[l].about;
   return <section className="section">
     <div className="container max-w-5xl">
