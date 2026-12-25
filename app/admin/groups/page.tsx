@@ -20,22 +20,23 @@ function compatible(a:any,b:any){
   return false;
 }
 
-function suggest(bookings:any[]){
+function suggest(bookings:any[],ramadanPackageIds:Set<string>){
   const results:any[]=[];
   const seen=new Set<string>();
   for(const anchor of bookings){
     const candidates=bookings.filter(x=>x.id!==anchor.id&&compatible(anchor,x));
     const walk=(chosen:any[],start:number,total:number)=>{
-      if(total>=5&&total<=8){
+      const ramadan=ramadanPackageIds.has(anchor.package_id);const min=ramadan?6:5;const max=ramadan?9:8;
+      if(total>=min&&total<=max){
         const all=[anchor,...chosen];
         const key=all.map(x=>x.id).sort().join('|');
         if(!seen.has(key)){seen.add(key);results.push({anchor,members:chosen,total});}
-        if(total===8)return;
+        if(total===max)return;
       }
-      if(total>=8)return;
+      if(total>=max)return;
       for(let i=start;i<candidates.length;i++){
         const next=total+Number(candidates[i].guest_count||0);
-        if(next<=8)walk([...chosen,candidates[i]],i+1,next);
+        if(next<=max)walk([...chosen,candidates[i]],i+1,next);
       }
     };
     walk([],0,Number(anchor.guest_count||0));
@@ -68,8 +69,9 @@ export default async function GroupsPage(){
     bookings=(b.data||[]).filter((x:any)=>!grouped.has(x.id)&&x.journey_preference!=='PRIVATE'&&x.group_matching_status!=='PRIVATE_JOURNEY');
   }catch(e){error=e instanceof Error?e.message:'Unable to load groups.'}
 
-  const pending=canManage?bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED'&&Number(x.guest_count||0)<5&&x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
-  const suggestions=suggest(pending);
+  const pending=canManage?bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED'&&Number(x.guest_count||0)<(packages.find((p:any)=>p.id===x.package_id)?.name?.toLowerCase().includes('ramadan')?6:5)&&x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
+  const ramadanPackageIds=new Set(packages.filter((p:any)=>p.name?.toLowerCase().includes('ramadan')).map((p:any)=>p.id));
+  const suggestions=suggest(pending,ramadanPackageIds);
   const packageName=(id:string)=>packages.find((p:any)=>p.id===id)?.name||'—';
   const period=(x:any)=>x.expected_travel_date||x.expected_period_start||x.expected_period_end||'—';
 
@@ -83,7 +85,7 @@ export default async function GroupsPage(){
         <div>
           <div className="eyebrow text-gold">التجميع الذكي</div>
           <h2 className="serif mt-2 text-3xl text-forest">طلبات تحتاج إلى ضم لمجموعة</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">أي حجز أقل من 5 ضيوف يظهر هنا. النظام يقترح حجوزات متوافقة لتكوين مجموعة لا تتجاوز 8 ضيوف. لا يتم الضم تلقائيًا.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">أي حجز أقل من 5 ضيوف يظهر هنا. النظام يقترح حجوزات متوافقة لتكوين مجموعة لا تتجاوز 9 ضيوف لرمضان أو 8 للباقات الأخرى. لا يتم الضم تلقائيًا.</p>
         </div>
         <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-forest">{pending.length} طلب</div>
       </div>
