@@ -15,7 +15,7 @@ function languageAlternates(path: string, locales: readonly ('en' | 'so' | 'ar')
 }
 
 const routes = [
-  '', 'packages', 'packages/signature', 'packages/elite', 'family-friends',
+  '', 'packages', 'packages/signature', 'packages/elite', 'ramadan-umrah', 'family-friends',
   'umrah-from-uk', 'umrah-from-usa', 'umrah-from-canada', 'umrah-from-australia', 'umrah-from-europe',
   'umrah-from-city', 'experience', 'womens-umrah', 'makkah', 'madinah',
   'jeddah', 'hotels', 'transportation', 'about', 'reviews', 'faq',

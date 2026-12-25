@@ -334,6 +334,50 @@ export const GUIDES: GuideEntry[] = [
         { question: 'Bogga magaalada Australia ma ka dhigan yahay inaad xafiis ama bixitaan go’an halkaas ku leedihiin?', answer: 'Maya. Bogagga magaalooyinku waa hagayaal qorshayn oo keliya. Ma muujinayaan xafiis, marin diyaaradeed ama bixitaan jadwalaysan.' }
       ]
     }
+  },
+  {
+    slug: 'ramadan-umrah-2027-for-somali-families',
+    category: 'diaspora',
+    en: {
+      title: 'Ramadan Umrah 2027: Dates, Price and Planning for Somali Families',
+      description: 'A practical guide to Ramadan Umrah 1448 AH for Somali families abroad: expected dates, the $3,950 package, flights and visa arrangements, and the request-based booking process.',
+      intro: 'Planning Umrah during Ramadan 1448 AH takes early coordination, especially when relatives are travelling from different countries. This guide explains the expected departure dates, the ALHARAMAIN ELITE Ramadan package and what happens after you submit a journey request.',
+      sections: [
+        { title: 'The Ramadan 1448 AH planning dates', body: 'The current expected planning departures are 8 February 2027 (1 Ramadan), 17 February 2027 (10 Ramadan) and 27 February 2027 (20 Ramadan). The corresponding expected return dates are 20 February, 1 March and 11 March 2027. These dates are planning estimates based on the Umm al-Qura calendar, not final religious declarations. Ramadan and Eid dates must be checked against official announcements; no automatic moon-sighting adjustment is assumed.' },
+        { title: 'What the Ramadan package costs', body: 'The RAMADAN UMRAH package is $3,950 USD per guest for 13 days / 12 nights. The estimate is calculated by multiplying the number of guests by $3,950. For example, two guests are $7,900 and four guests are $15,800. The price is displayed in USD.' },
+        { title: 'What is included', body: 'The package includes international flight arrangements, Umrah visa arrangements, accommodation, transportation, the approved Umrah services and the Makkah, Madinah and Jeddah experiences. The Jeddah experience includes a visit to the Somali Market. Specific airline, flight schedule, hotel and visa issuance details are coordinated with the customer and are only treated as confirmed when verified by the team.' },
+        { title: 'How the request-based booking process works', body: 'Choose one of the available departures, enter the number of guests and submit your contact details. Our team receives the request and follows up to discuss flight arrangements, visa requirements, accommodation, payment and remaining details. Sending the form does not confirm a booking, issue a ticket, confirm visa issuance or mark a payment as received.' },
+        { title: 'Planning from the USA, UK, Canada and Europe', body: 'Somali families may be spread across cities and countries. Tell the team each traveller’s country and city of residence, preferred contact method and any flexibility around the expected departure. The request does not promise a flight from a particular airport; the actual routing is coordinated after the request.' },
+        { title: 'Prepare your family before submitting', body: 'Agree on the likely guest count, select the departure that best fits your family, check that each traveller can provide the required passport and visa information when requested, and nominate a main contact person. Avoid paying for non-refundable travel arrangements before the team has confirmed the details with you.' }
+      ],
+      faqs: [
+        { question: 'How much is the Ramadan Umrah 2027 package?', answer: '$3,950 USD per guest for 13 days / 12 nights. The estimated total is the guest count multiplied by $3,950.' },
+        { question: 'Are flights and the Umrah visa included?', answer: 'Yes. International flight arrangements and Umrah visa arrangements are included in the package price. Actual flights and visa issuance are coordinated and verified with each customer.' },
+        { question: 'Are the departure dates final?', answer: 'No. They are expected planning dates and remain subject to official Ramadan and Eid announcements.' },
+        { question: 'Does submitting a request confirm my booking?', answer: 'No. The request starts the coordination process. The team must complete arrangements with you and separately confirm the booking.' },
+        { question: 'Can I request a departure from my city?', answer: 'You can provide your city and country of residence. A specific departure airport or flight route is not promised until the flight arrangements have been checked.' }
+      ]
+    },
+    so: {
+      title: 'Cumrada Ramadaanka 2027: Taariikhaha, Qiimaha iyo Qorshaynta Qoysaska Soomaalida',
+      description: 'Hage ku saabsan Cumrada Ramadaan 1448 AH ee qoysaska Soomaaliyeed ee dibadda: taariikhaha la filayo, qiimaha $3,950, diyaarinta duulimaadyada iyo fiisaha, iyo habka codsiga safarka.',
+      intro: 'Qorshaynta Cumrada Ramadaanka 1448 AH waxay u baahan tahay isku-dubbarid hore, gaar ahaan marka qaraabadu ka kala safrayaan dalal kala duwan. Hagahani wuxuu sharxayaa taariikhaha la filayo, xirmada ALHARAMAIN ELITE iyo waxa dhacaya marka aad dirto codsiga safarka.',
+      sections: [
+        { title: 'Taariikhaha qorshaynta Ramadaan 1448 AH', body: 'Taariikhaha bixitaanka ee hadda la filayo waa 8 Febraayo 2027 (1 Ramadaan), 17 Febraayo 2027 (10 Ramadaan) iyo 27 Febraayo 2027 (20 Ramadaan). Taariikhaha soo noqoshada ee la filayo waa 20 Febraayo, 1 Maarso iyo 11 Maarso 2027. Kuwani waa taariikho qorshayn oo ku salaysan jadwalka Umm al-Qura, mana aha go’aan diini ah oo kama dambays ah. Bilowga Ramadaan iyo Ciidda waa in lagu hubiyaa ogeysiisyada rasmiga ah; si toos ah looma samaynayo wax-ka-beddel ku salaysan aragti dayax oo la qiyaasay.' },
+        { title: 'Qiimaha xirmada Cumrada Ramadaanka', body: 'Xirmada RAMADAN UMRAH waa $3,950 USD qofkiiba, muddadeeduna waa 13 maalmood iyo 12 habeen. Wadarta waxaa lagu xisaabiyaa tirada martida oo lagu dhufto $3,950. Tusaale ahaan, laba qof waa $7,900, afar qofna waa $15,800. Qiimaha waxaa lagu muujinayaa doolarka Maraykanka.' },
+        { title: 'Waxyaabaha ku jira xirmada', body: 'Xirmadu waxay ka kooban tahay diyaarinta duulimaadyada caalamiga ah, diyaarinta fiisaha Cumrada, hoyga, gaadiidka, adeegyada Cumrada ee la ansixiyay iyo waayo-aragnimada Makkah, Madiinah iyo Jeddah. Khibradda Jeddah waxaa ku jira booqashada Suuqa Soomaalida. Faahfaahinta shirkadda diyaaradda, jadwalka duulimaadka, hoteelka iyo bixinta fiisaha waxaa lala qorsheeyaa macmiilka, waxaana loo aqoonsanayaa kuwo la xaqiijiyay oo keliya marka kooxda hubiso.' },
+        { title: 'Sida uu u shaqeeyo habka codsiga safarka', body: 'Dooro mid ka mid ah bixitaannada la heli karo, geli tirada martida, kadibna dir faahfaahinta xiriirkaaga. Kooxdayadu waxay helaysaa codsiga, wayna kula soo xiriiraysaa si ay ugala hadasho duulimaadyada, shuruudaha fiisaha, hoyga, lacag-bixinta iyo faahfaahinta kale. Dirista foomku ma xaqiijinayso booking, ma soo saarayso tigidh, mana xaqiijinayso bixinta fiisaha ama helitaanka lacag.' },
+        { title: 'Qorshaynta safarka USA, UK, Canada iyo Yurub', body: 'Qoysaska Soomaaliyeed waxay ku kala noolaan karaan magaalooyin iyo dalal kala duwan. Kooxda u sheeg dalka iyo magaalada uu qof kasta deggan yahay, habka xiriirka aad doorbidayso iyo dabacsanaanta taariikhda safarka. Codsigu ma ballanqaadayo duulimaad ka baxaya garoon gaar ah; waddada duulimaadka waxaa la qorsheeyaa marka codsiga la helo.' },
+        { title: 'Waxyaabaha qoyskaagu diyaarinayo ka hor codsiga', body: 'Ku heshiiya tirada martida ee la filayo, doorta bixitaanka qoyska ugu habboon, hubiya in qof kasta keeni karo baasaboorka iyo xogta fiisaha marka la codsado, una magacaaba hal qof oo xiriirka hormuud ka ah. Ka fogow bixinta kharash safar oo aan la soo celin karin ka hor inta kooxda aysan kula xaqiijin faahfaahinta.' }
+      ],
+      faqs: [
+        { question: 'Waa imisa qiimaha Cumrada Ramadaanka 2027?', answer: '$3,950 USD qofkiiba, muddo 13 maalmood iyo 12 habeen ah. Wadarta qiyaasta ah waa tirada martida oo lagu dhufto $3,950.' },
+        { question: 'Duulimaadyada iyo fiisaha Cumrada ma ku jiraan?', answer: 'Haa. Qiimaha xirmada waxaa ku jira diyaarinta duulimaadyada caalamiga ah iyo fiisaha Cumrada. Duulimaadyada dhabta ah iyo bixinta fiisaha waxaa lala qorsheeyaa macmiil kasta waana la hubiyaa.' },
+        { question: 'Taariikhaha bixitaanku ma yihiin kuwo kama dambays ah?', answer: 'Maya. Waa taariikho qorshayn oo la filayo, waxayna ku xiran yihiin ogeysiisyada rasmiga ah ee Ramadaan iyo Ciidda.' },
+        { question: 'Dirista codsigu ma xaqiijinaysaa booking-kayga?', answer: 'Maya. Codsigu wuxuu bilaabayaa isku-dubbaridka. Kooxdu waa inay kula dhammaystirtaa qabanqaabada kadibna si gooni ah u xaqiijisaa booking-ka.' },
+        { question: 'Ma codsan karaa bixitaan ka imanaya magaaladayda?', answer: 'Waxaad sheegi kartaa magaalada iyo dalka aad degan tahay. Garoon ama waddo duulimaad gaar ah lama ballanqaadayo ilaa la hubiyo qabanqaabada duulimaadka.' }
+      ]
+    }
   }
 ];
 

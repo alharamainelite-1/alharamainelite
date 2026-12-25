@@ -17,18 +17,29 @@ function riyadhToday() {
 
 const RESERVED_BOOKING_STATUSES = ['CONFIRMED', 'PAYMENT_RECEIVED', 'PREPARING', 'ACTIVE'] as const;
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
     // Read only explicitly public departure fields with the server-side client.
     // The service key never leaves this route; private booking data is not returned.
     const adminSupabase = getSupabaseAdmin();
     const today = riyadhToday();
-    const { data: departures, error } = await adminSupabase
+    const url = new URL(req.url);
+    const packageSlug = url.searchParams.get('package');
+    let packageId: string | null = null;
+    if (packageSlug) {
+      const { data: pkg, error: packageError } = await adminSupabase
+        .from('packages').select('id,active').eq('slug', packageSlug).maybeSingle();
+      if (packageError || !pkg?.active) return NextResponse.json({ departures: [] }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+      packageId = pkg.id;
+    }
+    let departureQuery = adminSupabase
       .from('departures')
-      .select('id,departure_date,duration_nights,group_size,max_groups,status,public_label')
+      .select('id,departure_date,duration_nights,group_size,max_groups,status,public_label,package_id,seasonal_key,hijri_departure_label,expected_return_date,request_enabled,capacity_guests')
       .eq('status', 'OPEN')
       .gte('departure_date', today)
       .order('departure_date', { ascending: true });
+    if (packageId) departureQuery = departureQuery.eq('package_id', packageId).eq('seasonal_key', 'ramadan-1448').eq('request_enabled', true);
+    const { data: departures, error } = await departureQuery;
 
     if (error) {
       console.error('public_departures_query_failed', error);
@@ -45,6 +56,7 @@ export async function GET() {
     }
 
     const cappedIds = departures.filter((d) => d.max_groups != null).map((d) => d.id);
+    const requestCapacityIds = departures.filter((d) => d.capacity_guests != null).map((d) => d.id);
     let bookings: { departure_id: string; guest_count: number | null }[] = [];
 
     if (cappedIds.length > 0) {
@@ -65,7 +77,25 @@ export async function GET() {
     }
 
     const reserved = new Map<string, number>();
+    if (requestCapacityIds.length > 0) {
+      const { data: requests, error: requestError } = await adminSupabase
+        .from('journey_requests')
+        .select('departure_id,guest_count,status')
+        .in('departure_id', requestCapacityIds)
+        .neq('status', 'CANCELLED');
+      if (requestError) {
+        console.error('public_departure_request_capacity_query_failed', requestError);
+        return NextResponse.json({ error: 'Unable to load departure availability.' }, {
+          status: 500,
+          headers: { 'Cache-Control': 'no-store, max-age=0' },
+        });
+      }
+      for (const request of requests ?? []) {
+        reserved.set(request.departure_id, (reserved.get(request.departure_id) ?? 0) + Number(request.guest_count ?? 0));
+      }
+    }
     for (const booking of bookings) {
+      if (requestCapacityIds.includes(booking.departure_id)) continue;
       reserved.set(
         booking.departure_id,
         (reserved.get(booking.departure_id) ?? 0) + Number(booking.guest_count ?? 0),
@@ -77,8 +107,12 @@ export async function GET() {
       const reservedGuests = reserved.get(departure.id) ?? 0;
       const groupsFilled = Math.floor(reservedGuests / capacityPerGroup);
       const seatsInCurrentGroup = reservedGuests % capacityPerGroup;
-      const hasOpenCapacity =
-        departure.max_groups == null || groupsFilled < Number(departure.max_groups);
+      const capacityRemaining = departure.capacity_guests == null
+        ? null
+        : Math.max(0, Number(departure.capacity_guests) - reservedGuests);
+      const hasOpenCapacity = capacityRemaining != null
+        ? capacityRemaining > 0
+        : departure.max_groups == null || groupsFilled < Number(departure.max_groups);
       const totalCapacity =
         departure.max_groups == null
           ? null
@@ -90,7 +124,7 @@ export async function GET() {
         ...departure,
         reserved_guests: reservedGuests,
         groups_filled: groupsFilled,
-        available_seats: hasOpenCapacity ? capacityPerGroup - seatsInCurrentGroup : 0,
+        available_seats: hasOpenCapacity ? Math.min(capacityPerGroup - seatsInCurrentGroup, capacityRemaining ?? capacityPerGroup) : 0,
         remaining_total_seats: remainingTotal,
         capacity_per_group: capacityPerGroup,
         availability_label: !hasOpenCapacity
