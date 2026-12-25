@@ -96,7 +96,7 @@ export default async function Home(){
   try{
     const {data:departures}=await getSupabaseAdmin().from('departures')
       .select('id,departure_date,duration_nights,group_size,max_groups,status,public_label')
-      .eq('status','OPEN').gte('departure_date',new Date().toISOString().slice(0,10))
+      .is('seasonal_key',null).eq('status','OPEN').gte('departure_date',new Date().toISOString().slice(0,10))
       .order('departure_date',{ascending:true});
     const ids=(departures||[]).map((d:any)=>d.id);
     const {data:bookings}=ids.length

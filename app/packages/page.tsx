@@ -56,7 +56,7 @@ export default async function Packages(){
   const l=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=copy[l];
   let departures:{id:string;departure_date:string}[]=[];
-  try{const {data,error}=await getSupabaseAdmin().from('departures').select('id,departure_date').eq('status','OPEN').gte('departure_date',riyadhToday()).order('departure_date',{ascending:true}).limit(8);if(error)throw error;departures=data||[];}catch(error){console.error('public_package_departures_load_failed',error);}
+  try{const {data,error}=await getSupabaseAdmin().from('departures').select('id,departure_date').is('seasonal_key',null).eq('status','OPEN').gte('departure_date',riyadhToday()).order('departure_date',{ascending:true}).limit(8);if(error)throw error;departures=data||[];}catch(error){console.error('public_package_departures_load_failed',error);}
   const notBoxes=l==='ar'?['الرحلات الدولية','المصاريف الشخصية','الخدمات غير المؤكدة']:l==='so'?['Duulimaadyada caalamiga ah','Kharashaadka gaarka ah','Adeegyada aan la xaqiijin']:['International flights','Personal expenses','Unconfirmed services'];
   const cards=[
     {p:packages.signature,image:images.signature,best:t.signatureBest,extra:t.features},
