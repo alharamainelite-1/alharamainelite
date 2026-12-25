@@ -17,9 +17,7 @@ export async function POST(req:Request){
    p_expected_period_end:v.expectedPeriodEnd||null,p_expected_period_label:v.expectedPeriodLabel||null,
    p_additional_notes:v.additionalNotes||null,p_lead_source:v.leadSource,p_partner_slug:partnerSlug,p_journey_preference:v.journeyPreference
   };
-  const ramadanArgs={...rpcArgs};
-  delete ramadanArgs.p_package_slug;
-  delete ramadanArgs.p_lead_source;
+  const {p_package_slug: _packageSlug,p_lead_source: _leadSource,...ramadanArgs}=rpcArgs;
   const {data,error}=await getSupabaseAdmin().rpc(
    v.packageSlug==='ramadan-umrah'?'create_ramadan_journey_request':'create_journey_request',
    v.packageSlug==='ramadan-umrah'?{...ramadanArgs,p_preferred_contact_method:v.preferredContactMethod,p_contact_consent:v.contactConsent}:rpcArgs
