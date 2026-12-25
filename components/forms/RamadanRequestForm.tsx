@@ -17,6 +17,7 @@ export function RamadanRequestForm({locale}:{locale:Locale}){
  const [departureId,setDepartureId]=useState('');const [guests,setGuests]=useState(1);
  const [form,setForm]=useState({fullName:'',email:'',whatsapp:'',country:'',city:'',preferredContactMethod:'WHATSAPP',additionalNotes:''});
  const [consent,setConsent]=useState(false);const [loading,setLoading]=useState(false);const [error,setError]=useState('');
+ useEffect(()=>{trackEvent('ramadan_package_view',{language:locale});},[locale]);
  useEffect(()=>{let live=true;fetch('/api/departures?package=ramadan-umrah',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(live&&Array.isArray(v.departures)){setDepartures(v.departures);setDepartureId(v.departures[0]?.id||'');}}).catch(()=>{}).finally(()=>{if(live)setLoadingDates(false)});return()=>{live=false}},[]);
  const total=useMemo(()=>guests*3950,[guests]);
  function update(key:string,value:string){setForm(old=>({...old,[key]:value}));}
@@ -27,7 +28,7 @@ export function RamadanRequestForm({locale}:{locale:Locale}){
   router.push('/request-success?reference='+encodeURIComponent(data.reference)+'&total='+data.total+'&campaign=ramadan');
  }catch{setError(t.error)}finally{setLoading(false)}}
  const wa=whatsappUrl('Hello ALHARAMAIN ELITE, I would like to ask about the Ramadan Umrah 1448 AH package.');
- return <form onSubmit={submit} className="card grid gap-5 p-6 md:p-8">
+ return <form onSubmit={submit} onFocusCapture={()=>trackEvent('ramadan_request_started',{language:locale})} className="card grid gap-5 p-6 md:p-8">
   <div><div className="eyebrow">RAMADAN UMRAH 1448 AH</div><h2 className="serif mt-2 text-3xl text-forest">{t.departure}</h2></div>
   {loadingDates?<p className="text-sm text-forest/60" role="status">{t.loading}</p>:departures.length===0?<div className="rounded-2xl bg-[#f7f3ea] p-5 text-sm leading-6 text-forest/70">{t.none}<a className="mt-3 block font-semibold underline" href={wa} target="_blank" rel="noreferrer" onClick={()=>trackEvent('ramadan_whatsapp_click',{source:'ramadan-form-empty'})}>{t.whatsappCta}</a></div>:<label className="block">{t.departure}<select required value={departureId} onChange={e=>{setDepartureId(e.target.value);trackEvent('ramadan_departure_selected',{departure_id:e.target.value})}}>{departures.map(d=><option key={d.id} value={d.id}>{d.hijri_departure_label||d.public_label} — {dateLabel(d.departure_date,locale)}{d.expected_return_date?' – '+dateLabel(d.expected_return_date,locale):''}</option>)}</select><span className="mt-2 block text-xs text-forest/50">{t.dateNote}</span></label>}
   <label>{t.guests}<input type="number" min="1" max="8" value={guests} onChange={e=>{const n=Math.max(1,Math.min(8,Number(e.target.value)||1));setGuests(n);trackEvent('ramadan_guest_count_changed',{guest_count:n})}}/></label>
