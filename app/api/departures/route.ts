@@ -116,9 +116,10 @@ export async function GET(req: Request) {
       const capacityRemaining = departure.capacity_guests == null
         ? null
         : Math.max(0, Number(departure.capacity_guests) - reservedGuests);
-      const hasOpenCapacity = capacityRemaining != null
+      const isUnlimitedRamadan = departure.seasonal_key === 'ramadan-1448' && departure.capacity_guests == null && departure.max_groups == null;
+      const hasOpenCapacity = isUnlimitedRamadan || (capacityRemaining != null
         ? capacityRemaining > 0
-        : departure.max_groups == null || groupsFilled < Number(departure.max_groups);
+        : departure.max_groups == null || groupsFilled < Number(departure.max_groups));
       const totalCapacity =
         departure.max_groups == null
           ? null
@@ -139,7 +140,7 @@ export async function GET(req: Request) {
             ? 'New group opening'
             : 'Limited availability',
       };
-    }).filter((departure) => departure.available_seats > 0);
+    }).filter((departure) => departure.seasonal_key === 'ramadan-1448' && departure.capacity_guests == null && departure.max_groups == null || departure.available_seats > 0);
 
     return NextResponse.json({ departures: enriched }, {
       headers: { 'Cache-Control': 'no-store, max-age=0' },
