@@ -334,7 +334,7 @@ export const GUIDES: GuideEntry[] = [
         { question: 'Bogga magaalada Australia ma ka dhigan yahay inaad xafiis ama bixitaan go’an halkaas ku leedihiin?', answer: 'Maya. Bogagga magaalooyinku waa hagayaal qorshayn oo keliya. Ma muujinayaan xafiis, marin diyaaradeed ama bixitaan jadwalaysan.' }
       ]
     }
-  }
+  },
   {
     slug: 'ramadan-umrah-2027-for-somali-families',
     category: 'diaspora',
