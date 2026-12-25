@@ -60,7 +60,7 @@ export default async function Guides() {
   const locale: GuideLocale = h.get('x-he-locale') === 'so' ? 'so' : 'en';
   const t = copy[locale];
   const ordered = [...GUIDES].sort((a, b) => {
-    const rank = (slug: string) => slug === 'umrah-for-somali-muslims-abroad' ? 0 : slug === 'umrah-from-uk-for-somali-muslims' ? 1 : slug === 'umrah-from-usa-for-somali-muslims' ? 2 : slug === 'umrah-from-canada-for-somali-muslims' ? 3 : slug === 'umrah-from-europe-for-somali-muslims' ? 4 : 5;
+    const rank = (slug: string) => slug === 'ramadan-umrah-2027-for-somali-families' ? 0 : slug === 'umrah-for-somali-muslims-abroad' ? 1 : slug === 'umrah-from-uk-for-somali-muslims' ? 2 : slug === 'umrah-from-usa-for-somali-muslims' ? 3 : slug === 'umrah-from-canada-for-somali-muslims' ? 4 : slug === 'umrah-from-europe-for-somali-muslims' ? 5 : 6;
     return rank(a.slug) - rank(b.slug);
   });
   const selected = ordered.map((guide) => ({ ...guide, content: guide[locale] }));
