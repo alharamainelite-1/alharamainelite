@@ -19,6 +19,14 @@ export async function POST(req:Request){
   });
   if(error||!data){console.error('journey_request_rpc_error',error);if(error?.message?.includes('IDEMPOTENCY_KEY_PAYLOAD_MISMATCH'))return NextResponse.json({error:'This request key was already used with different details. Refresh the form and try again.'},{status:409});return NextResponse.json({error:'We could not receive your request right now. Please try again.'},{status:500});}
   const row=Array.isArray(data)?data[0]:data;
+  if(v.packageSlug==='ramadan-umrah'){
+   const {error:consentError}=await getSupabaseAdmin().from('journey_requests').update({
+    preferred_contact_method:v.preferredContactMethod,
+    contact_consent:v.contactConsent,
+    ramadan_stage:'NEW_REQUEST'
+   }).eq('reference',row.reference);
+   if(consentError){console.error('ramadan_request_metadata_error',consentError);return NextResponse.json({error:'We could not complete your request right now. Please try again.'},{status:500});}
+  }
   if(!row?.reference||!row?.booking_id||row?.estimated_total==null||!row?.currency)return NextResponse.json({error:'We could not complete your request right now. Please try again.'},{status:500});
   return NextResponse.json({reference:row.reference,bookingId:row.booking_id,total:Number(row.estimated_total),currency:row.currency,departureDate:row.departure_date,replayed:row.idempotency_replayed===true},{status:row.idempotency_replayed===true?200:201});
  }catch(error){console.error('journey_request_error',error);return NextResponse.json({error:'We could not receive your request right now. Please try again.'},{status:500});}
