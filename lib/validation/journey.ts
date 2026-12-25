@@ -5,7 +5,7 @@ export const journeyRequestSchema=z.object({
  fullName:z.string().trim().min(2).max(120),leadSource:z.enum(['PUBLIC','WOMENS_UMRAH']).default('PUBLIC'),
  whatsapp:z.string().trim().min(7).max(30),email:z.string().trim().email().max(160).optional().or(z.literal('')),
  country:z.string().trim().min(2).max(80),city:z.string().trim().max(80).optional().or(z.literal('')),
- packageSlug:z.enum(['signature','elite','ramadan-umrah']),guestCount:z.coerce.number().int().min(1).max(8),
+ packageSlug:z.enum(['signature','elite','ramadan-umrah']),guestCount:z.coerce.number().int().min(1).max(9),
  departureId:z.string().uuid().nullable().optional(),
  expectedTravelDate:optionalDate,expectedPeriodStart:optionalDate,expectedPeriodEnd:optionalDate,
  expectedPeriodLabel:z.string().trim().max(120).optional().or(z.literal('')),
@@ -17,6 +17,7 @@ export const journeyRequestSchema=z.object({
  website:z.string().max(0).optional().or(z.literal(''))
 }).superRefine((value,ctx)=>{
  if(value.packageSlug==='ramadan-umrah'&&!value.contactConsent){ctx.addIssue({code:'custom',path:['contactConsent'],message:'Consent is required.'});}
+ if(value.packageSlug!=='ramadan-umrah'&&value.guestCount>8){ctx.addIssue({code:'custom',path:['guestCount'],message:'This journey supports up to 8 guests per request.'});}
 
  const hasPublishedDeparture=!!value.departureId;
  const hasExactDate=!!value.expectedTravelDate;

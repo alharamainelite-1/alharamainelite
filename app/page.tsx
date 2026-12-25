@@ -87,9 +87,9 @@ export default async function Home(){
   const durationLabel=locale==='ar'?'10 أيام / 9 ليالٍ':locale==='so'?'10 maalmood / 9 habeen':'10 days / 9 nights';
   const c=copy[locale];
   const ramadanFeature={
-    en:{eyebrow:'SEASONAL FEATURE · RAMADAN 1448 AH',title:'Make this Ramadan a journey to remember',description:'A thoughtfully coordinated Ramadan Umrah experience for Somali families and Muslims living abroad.',price:'$3,950',per:'per guest',duration:'13 days / 12 nights',includes:'International flights and Umrah visa arrangements included',jeddah:'Includes a visit to the Somali Market in Jeddah',cta:'Explore Ramadan Umrah',note:'Send a request to discuss your preferred dates. Your request is not a confirmed booking.'},
+    en:{eyebrow:'SEASONAL FEATURE · RAMADAN 1448 AH',title:'Make this Ramadan a journey to remember',description:'A thoughtfully coordinated Ramadan Umrah experience for Somali families and Muslims living abroad.',price:'$3,950',per:'per guest',duration:'13 days / 12 nights',includes:'International flights and Umrah visa arrangements included',jeddah:'Includes a visit to the Somali Market in Jeddah',connectivity:'Local internet SIM or eSIM included',cta:'Explore Ramadan Umrah',note:'Send a request to discuss your preferred dates. Your request is not a confirmed booking.'},
     so:{eyebrow:'SAFAR XILLIYEED · RAMADAAN 1448 AH',title:'Ramadaankan ka dhig safar xusuus mudan',description:'Safar Cumro Ramadaan ah oo si taxaddar leh loogu habeeyay qoysaska Soomaaliyeed iyo Muslimiinta dibadda ku nool.',price:'$3,950',per:'qofkiiba',duration:'13 maalmood / 12 habeen',includes:'Duulimaadyada caalamiga ah iyo diyaarinta fiisaha Cumrada waa ku jiraan',jeddah:'Waxaa ku jira booqashada Suuqa Soomaalida ee Jeddah',cta:'Sahami Cumrada Ramadaanka',note:'Dir codsi si aan uga wada hadalno taariikhaha aad doorbidayso. Codsigu ma aha booking la xaqiijiyay.'},
-    ar:{eyebrow:'عرض موسمي · رمضان 1448هـ',title:'اجعل رمضان هذا العام رحلة لا تُنسى',description:'رحلة عمرة رمضانية بتنسيق مدروس للعائلات الصومالية والمسلمين المقيمين خارج البلاد.',price:'3,950 دولارًا',per:'للضيف الواحد',duration:'13 يومًا / 12 ليلة',includes:'تشمل ترتيبات الطيران الدولي وتأشيرة العمرة',jeddah:'تشمل زيارة السوق الصومالي في جدة',cta:'استكشف عمرة رمضان',note:'أرسل طلبًا لمناقشة المواعيد المناسبة لك. إرسال الطلب لا يعني تأكيد الحجز.'}
+    ar:{eyebrow:'عرض موسمي · رمضان 1448هـ',title:'اجعل رمضان هذا العام رحلة لا تُنسى',description:'رحلة عمرة رمضانية بتنسيق مدروس للعائلات الصومالية والمسلمين المقيمين خارج البلاد.',price:'3,950 دولارًا',per:'للضيف الواحد',duration:'13 يومًا / 12 ليلة',includes:'تشمل ترتيبات الطيران الدولي وتأشيرة العمرة',jeddah:'تشمل زيارة السوق الصومالي في جدة',connectivity:'شريحة إنترنت محلية أو eSIM مشمولة',cta:'استكشف عمرة رمضان',note:'أرسل طلبًا لمناقشة المواعيد المناسبة لك. إرسال الطلب لا يعني تأكيد الحجز.'}
   }[locale];
   let reviews:any[]=[];
   try{
@@ -196,6 +196,7 @@ export default async function Home(){
             </div>
             <div className="mt-5 flex flex-wrap gap-2 text-xs text-white/80">
               <span className="rounded-full border border-white/20 bg-white/5 px-3 py-2">{ramadanFeature.jeddah}</span>
+              <span className="rounded-full border border-white/20 bg-white/5 px-3 py-2">{ramadanFeature.connectivity}</span>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href={localPath('/ramadan-umrah')} className="inline-flex items-center gap-2 rounded-md bg-[#C9A227] px-6 py-3 text-sm font-bold text-[#063F35] transition hover:bg-[#D8B94B]">{ramadanFeature.cta}<ArrowRight size={16}/></Link>
