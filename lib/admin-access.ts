@@ -16,6 +16,7 @@ export const ADMIN_ACCESS = {
   operations: ['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR','JOURNEY_COORDINATOR','OPERATIONS'],
   groups: ['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR','JOURNEY_COORDINATOR'],
   departures: ['SUPER_ADMIN','OPERATIONS_MANAGER'],
+  ramadan: ['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR','SALES','CUSTOMER_SERVICE','FINANCE'],
   resources: ['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR'],
   payments: ['SUPER_ADMIN','FINANCE'],
   finance: ['SUPER_ADMIN','FINANCE'],
@@ -46,7 +47,7 @@ export function areaForAdminPath(pathname: string): keyof typeof ADMIN_ACCESS | 
   const map: Array<[string, keyof typeof ADMIN_ACCESS]> = [
     ['/admin/family-friends','familyFriends'],['/admin/requests','requests'],['/admin/guests','guests'],['/admin/journeys','journeys'],
     ['/admin/bookings','bookings'],['/admin/operations-booking-requests','operationsBookingRequests'],['/admin/guest-care','guestSupport'],['/admin/operations-lead','operationsControl'],['/admin/operations-control','operationsControl'],['/admin/visa-insurance','visaInsurance'],['/admin/operations-supervision','operationsSupervision'],['/admin/journey-workspace','journeyWorkspace'],['/admin/staff-tasks','staffTasks'],['/admin/operations','operations'],['/admin/groups','groups'],
-    ['/admin/departures','departures'],['/admin/payments','payments'],['/admin/finance','finance'],
+    ['/admin/departures','departures'],['/admin/ramadan','ramadan'],['/admin/payments','payments'],['/admin/finance','finance'],
     ['/admin/custody','custody'],['/admin/expenses','expenses'],['/admin/reports','reports'],
     ['/admin/communications','communications'],['/admin/reviews','reviews'],['/admin/influencer-partners','influencers'],
     ['/admin/team','team'],['/admin/staff-monitoring','staffMonitoring'],['/admin/settings','settings'],
