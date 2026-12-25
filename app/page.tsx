@@ -86,6 +86,11 @@ export default async function Home(){
   const localPath=(path:string)=>localizedPath(path,locale);
   const durationLabel=locale==='ar'?'10 أيام / 9 ليالٍ':locale==='so'?'10 maalmood / 9 habeen':'10 days / 9 nights';
   const c=copy[locale];
+  const ramadanFeature={
+    en:{eyebrow:'SEASONAL FEATURE · RAMADAN 1448 AH',title:'Make this Ramadan a journey to remember',description:'A thoughtfully coordinated Ramadan Umrah experience for Somali families and Muslims living abroad.',price:'$3,950',per:'per guest',duration:'13 days / 12 nights',includes:'International flights and Umrah visa arrangements included',jeddah:'Includes a visit to the Somali Market in Jeddah',cta:'Explore Ramadan Umrah',note:'Send a request to discuss your preferred dates. Your request is not a confirmed booking.'},
+    so:{eyebrow:'SAFAR XILLIYEED · RAMADAAN 1448 AH',title:'Ramadaankan ka dhig safar xusuus mudan',description:'Safar Cumro Ramadaan ah oo si taxaddar leh loogu habeeyay qoysaska Soomaaliyeed iyo Muslimiinta dibadda ku nool.',price:'$3,950',per:'qofkiiba',duration:'13 maalmood / 12 habeen',includes:'Duulimaadyada caalamiga ah iyo diyaarinta fiisaha Cumrada waa ku jiraan',jeddah:'Waxaa ku jira booqashada Suuqa Soomaalida ee Jeddah',cta:'Sahami Cumrada Ramadaanka',note:'Dir codsi si aan uga wada hadalno taariikhaha aad doorbidayso. Codsigu ma aha booking la xaqiijiyay.'},
+    ar:{eyebrow:'عرض موسمي · رمضان 1448هـ',title:'اجعل رمضان هذا العام رحلة لا تُنسى',description:'رحلة عمرة رمضانية بتنسيق مدروس للعائلات الصومالية والمسلمين المقيمين خارج البلاد.',price:'3,950 دولارًا',per:'للضيف الواحد',duration:'13 يومًا / 12 ليلة',includes:'تشمل ترتيبات الطيران الدولي وتأشيرة العمرة',jeddah:'تشمل زيارة السوق الصومالي في جدة',cta:'استكشف عمرة رمضان',note:'أرسل طلبًا لمناقشة المواعيد المناسبة لك. إرسال الطلب لا يعني تأكيد الحجز.'}
+  }[locale];
   let reviews:any[]=[];
   try{
     const {data}=await getSupabasePublicServer().from('reviews').select('guest_name,country,city,rating,review_text,review_date').eq('status','PUBLISHED').eq('verified',true).order('review_date',{ascending:false}).limit(8);
@@ -173,6 +178,33 @@ export default async function Home(){
     </section>
 
 
+
+    <section className="bg-[#f7f3ea] py-10 md:py-14">
+      <div className="container">
+        <article className="relative isolate overflow-hidden rounded-[30px] border border-[#C9A227]/35 bg-[#063F35] text-white shadow-[0_24px_70px_rgba(6,63,53,.16)]">
+          <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-[48%]">
+            <Image src="https://images.pexels.com/photos/3581368/pexels-photo-3581368.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Ramadan atmosphere at the Grand Mosque in Makkah" fill sizes="(max-width: 768px) 100vw, 48vw" className="object-cover opacity-55 md:opacity-80"/>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#063F35] via-[#063F35]/65 to-[#063F35]/20 md:bg-gradient-to-r md:from-[#063F35] md:via-[#063F35]/35 md:to-transparent"/>
+          </div>
+          <div className="relative max-w-3xl px-6 py-9 sm:px-9 md:px-12 md:py-12">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/45 bg-white/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-[#E5CC87]">{ramadanFeature.eyebrow}</div>
+            <h2 className="serif mt-5 max-w-2xl text-4xl leading-tight sm:text-5xl">{ramadanFeature.title}</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">{ramadanFeature.description}</p>
+            <div className="mt-7 flex flex-wrap items-end gap-x-7 gap-y-3">
+              <div><div className="serif text-4xl text-[#E5CC87]">{ramadanFeature.price}</div><div className="mt-1 text-xs text-white/65">{ramadanFeature.per}</div></div>
+              <div className="text-sm leading-6 text-white/85">{ramadanFeature.duration}<br/>{ramadanFeature.includes}</div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2 text-xs text-white/80">
+              <span className="rounded-full border border-white/20 bg-white/5 px-3 py-2">{ramadanFeature.jeddah}</span>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link href={localPath('/ramadan-umrah')} className="inline-flex items-center gap-2 rounded-md bg-[#C9A227] px-6 py-3 text-sm font-bold text-[#063F35] transition hover:bg-[#D8B94B]">{ramadanFeature.cta}<ArrowRight size={16}/></Link>
+              <span className="max-w-md text-[11px] leading-5 text-white/55">{ramadanFeature.note}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section className="section">
       <div className="container">
