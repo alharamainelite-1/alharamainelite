@@ -26,7 +26,7 @@ values (
   3950,
   'USD',
   'Seasonal Ramadan 1448 AH journey, 13 days / 12 nights, with international flight and Umrah visa arrangements included.',
-  false,
+  true,
   13,
   12,
   true,
