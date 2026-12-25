@@ -38,7 +38,13 @@ export async function GET(req: Request) {
       .eq('status', 'OPEN')
       .gte('departure_date', today)
       .order('departure_date', { ascending: true });
-    if (packageId) departureQuery = departureQuery.eq('package_id', packageId).eq('seasonal_key', 'ramadan-1448').eq('request_enabled', true);
+    if (packageId) departureQuery = departureQuery.eq('package_id', packageId);
+    if (packageSlug === 'ramadan-umrah') {
+      departureQuery = departureQuery.eq('seasonal_key', 'ramadan-1448').eq('request_enabled', true);
+    } else {
+      // The standard journey form must never receive seasonal departures.
+      departureQuery = departureQuery.is('seasonal_key', null);
+    }
     const { data: departures, error } = await departureQuery;
 
     if (error) {
