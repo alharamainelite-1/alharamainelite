@@ -103,8 +103,8 @@ alter table public.journey_requests
   check (length(coalesce(internal_notes,'')) <= 4000);
 
 create index if not exists journey_requests_ramadan_stage_idx
-  on public.journey_requests (ramadan_stage, created_at desc)
-  where ramadan_stage <> 'NEW_REQUEST' or package_id in (select id from public.packages where slug='ramadan-umrah');
+  on public.journey_requests (ramadan_stage, created_at desc, package_id);
+
 
 alter table public.booking_travel_admin
   add column if not exists flight_status text not null default 'NOT_STARTED',
