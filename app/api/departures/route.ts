@@ -88,8 +88,12 @@ export async function GET(req: Request) {
       const reservedGuests = reserved.get(departure.id) ?? 0;
       const groupsFilled = Math.floor(reservedGuests / capacityPerGroup);
       const seatsInCurrentGroup = reservedGuests % capacityPerGroup;
-      const hasOpenCapacity =
-        departure.max_groups == null || groupsFilled < Number(departure.max_groups);
+      const capacityRemaining = departure.capacity_guests == null
+        ? null
+        : Math.max(0, Number(departure.capacity_guests) - reservedGuests);
+      const hasOpenCapacity = capacityRemaining != null
+        ? capacityRemaining > 0
+        : departure.max_groups == null || groupsFilled < Number(departure.max_groups);
       const totalCapacity =
         departure.max_groups == null
           ? null
@@ -101,7 +105,7 @@ export async function GET(req: Request) {
         ...departure,
         reserved_guests: reservedGuests,
         groups_filled: groupsFilled,
-        available_seats: hasOpenCapacity ? capacityPerGroup - seatsInCurrentGroup : 0,
+        available_seats: hasOpenCapacity ? Math.min(capacityPerGroup - seatsInCurrentGroup, capacityRemaining ?? capacityPerGroup) : 0,
         remaining_total_seats: remainingTotal,
         capacity_per_group: capacityPerGroup,
         availability_label: !hasOpenCapacity
