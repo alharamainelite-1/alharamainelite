@@ -17,7 +17,7 @@ export default async function RamadanAdminPage(){
   db.from('journey_requests').select('*',{count:'exact',head:true}).eq('package_id',pkg.id).eq('ramadan_stage','CONFIRMED'),
   db.from('journey_requests').select('*',{count:'exact',head:true}).eq('package_id',pkg.id).eq('ramadan_stage','AWAITING_PAYMENT'),
   db.from('departures').select('id,hijri_departure_label,departure_date,expected_return_date,request_enabled,capacity_guests,status').eq('package_id',pkg.id).eq('seasonal_key','ramadan-1448').order('departure_date'),
-  db.from('journey_requests').select('id,reference,status,guest_count,estimated_total,currency,created_at,preferred_contact_method,customers(full_name,email,whatsapp,country,city),departures(hijri_departure_label,departure_date)').eq('package_id',pkg.id).order('created_at',{ascending:false}).limit(100)
+  db.from('journey_requests').select('id,reference,status,guest_count,estimated_total,currency,created_at,preferred_contact_method,departure_id,customers(full_name,email,whatsapp,country,city),departures(hijri_departure_label,departure_date)').eq('package_id',pkg.id).order('created_at',{ascending:false}).limit(100)
  ]);
  const {data:campaignBookings}=await db.from('bookings').select('booking_id,payment_status,status,guest_count').eq('package_id',pkg.id).neq('status','CANCELLED');
  const bookingIds=(campaignBookings||[]).map((b:any)=>b.booking_id);
