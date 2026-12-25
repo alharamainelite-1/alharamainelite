@@ -335,7 +335,6 @@ export const GUIDES: GuideEntry[] = [
       ]
     }
   }
-  ,
   {
     slug: 'ramadan-umrah-2027-for-somali-families',
     category: 'diaspora',
