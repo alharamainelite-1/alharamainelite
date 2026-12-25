@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {defaultLocale,isLocale,type Locale} from '@/lib/i18n';
 import {SITE_URL,localizedMetadata,localizedPath} from '@/lib/seo';
 import {RamadanRequestForm} from '@/components/forms/RamadanRequestForm';
+import {RamadanWhatsAppLink} from '@/components/marketing/RamadanWhatsAppLink';
 
 export const dynamic='force-dynamic';
 const copy={
@@ -21,7 +22,7 @@ export default async function RamadanUmrahPage(){
  return <section className="section"><div className="container">
   <div className="relative overflow-hidden rounded-[30px] bg-forest text-white">
    <div className="absolute inset-0 opacity-25" style={{backgroundImage:"linear-gradient(90deg,rgba(6,63,53,.95),rgba(6,63,53,.35)),url('https://images.pexels.com/photos/3581368/pexels-photo-3581368.jpeg?auto=compress&cs=tinysrgb&w=2200')",backgroundSize:'cover',backgroundPosition:'center'}}/>
-   <div className="relative max-w-3xl px-7 py-16 md:px-14 md:py-24"><div className="eyebrow text-gold">{t.eyebrow}</div><h1 className="serif mt-4 text-5xl leading-tight md:text-7xl">{t.title}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">{t.intro}</p><div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-3"><div><div className="serif text-4xl text-gold">{t.price}</div><div className="mt-1 text-sm text-white/65">{t.per}</div></div><div className="text-sm text-white/80">{t.duration}<br/>{t.flight}</div></div><a href="#ramadan-request" className="btn mt-8 bg-gold text-forest">{t.cta}</a></div>
+   <div className="relative max-w-3xl px-7 py-16 md:px-14 md:py-24"><div className="eyebrow text-gold">{t.eyebrow}</div><h1 className="serif mt-4 text-5xl leading-tight md:text-7xl">{t.title}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">{t.intro}</p><div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-3"><div><div className="serif text-4xl text-gold">{t.price}</div><div className="mt-1 text-sm text-white/65">{t.per}</div></div><div className="text-sm text-white/80">{t.duration}<br/>{t.flight}</div></div><div className="mt-8 flex flex-wrap gap-3"><a href="#ramadan-request" className="btn bg-gold text-forest">{t.cta}</a><RamadanWhatsAppLink label={locale==='ar'?'تواصل عبر واتساب':locale==='so'?'Nagala soo xiriir WhatsApp':'WhatsApp our team'}/></div></div>
   </div>
   <div className="mt-12 grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
    <div><div className="eyebrow">ALHARAMAIN ELITE</div><h2 className="serif mt-3 text-4xl text-forest">{t.included}</h2><ul className="mt-6 grid gap-3">{t.items.map(item=><li key={item} className="flex gap-3 text-forest/75"><span className="text-gold">✦</span>{item}</li>)}</ul><div className="mt-7 rounded-2xl bg-[#f7f3ea] p-5 text-sm leading-6 text-forest/65">{t.dateNote}</div><h2 className="serif mt-10 text-3xl text-forest">{t.why}</h2><p className="mt-3 leading-7 text-forest/65">{t.whyText}</p><Link href={localizedPath('/packages',locale)} className="mt-6 inline-flex text-sm font-semibold text-forest underline underline-offset-4">{t.existing}</Link></div>
