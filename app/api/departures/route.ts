@@ -17,18 +17,29 @@ function riyadhToday() {
 
 const RESERVED_BOOKING_STATUSES = ['CONFIRMED', 'PAYMENT_RECEIVED', 'PREPARING', 'ACTIVE'] as const;
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
     // Read only explicitly public departure fields with the server-side client.
     // The service key never leaves this route; private booking data is not returned.
     const adminSupabase = getSupabaseAdmin();
     const today = riyadhToday();
-    const { data: departures, error } = await adminSupabase
+    const url = new URL(req.url);
+    const packageSlug = url.searchParams.get('package');
+    let packageId: string | null = null;
+    if (packageSlug) {
+      const { data: pkg, error: packageError } = await adminSupabase
+        .from('packages').select('id,active').eq('slug', packageSlug).maybeSingle();
+      if (packageError || !pkg?.active) return NextResponse.json({ departures: [] }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+      packageId = pkg.id;
+    }
+    let departureQuery = adminSupabase
       .from('departures')
-      .select('id,departure_date,duration_nights,group_size,max_groups,status,public_label')
+      .select('id,departure_date,duration_nights,group_size,max_groups,status,public_label,package_id,seasonal_key,hijri_departure_label,expected_return_date,request_enabled')
       .eq('status', 'OPEN')
       .gte('departure_date', today)
       .order('departure_date', { ascending: true });
+    if (packageId) departureQuery = departureQuery.eq('package_id', packageId).eq('seasonal_key', 'ramadan-1448').eq('request_enabled', true);
+    const { data: departures, error } = await departureQuery;
 
     if (error) {
       console.error('public_departures_query_failed', error);
