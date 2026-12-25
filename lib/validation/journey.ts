@@ -11,11 +11,13 @@ export const journeyRequestSchema=z.object({
  expectedPeriodLabel:z.string().trim().max(120).optional().or(z.literal('')),
  journeyPreference:z.enum(['SHARED','PRIVATE']).default('SHARED'),
  preferredContactMethod:z.enum(['WHATSAPP','EMAIL','PHONE']).default('WHATSAPP'),
- contactConsent:z.boolean().refine(v=>v===true,'Consent is required.'),
+ contactConsent:z.boolean().optional().default(false),
  preferredLanguage:z.enum(['en','so','ar']),
  additionalNotes:z.string().trim().max(2000).optional().or(z.literal('')),
  website:z.string().max(0).optional().or(z.literal(''))
 }).superRefine((value,ctx)=>{
+ if(value.packageSlug==='ramadan-umrah'&&!value.contactConsent){ctx.addIssue({code:'custom',path:['contactConsent'],message:'Consent is required.'});}
+
  const hasPublishedDeparture=!!value.departureId;
  const hasExactDate=!!value.expectedTravelDate;
  const hasRange=!!value.expectedPeriodStart&&!!value.expectedPeriodEnd;
