@@ -25,7 +25,7 @@ export async function POST(req:Request){
     contact_consent:v.contactConsent,
     ramadan_stage:'NEW_REQUEST'
    }).eq('reference',row.reference);
-   if(consentError){console.error('ramadan_request_metadata_error',consentError);return NextResponse.json({error:'We could not complete your request right now. Please try again.'},{status:500});}
+   if(consentError){console.error('ramadan_request_metadata_error',consentError);}
   }
   if(!row?.reference||!row?.booking_id||row?.estimated_total==null||!row?.currency)return NextResponse.json({error:'We could not complete your request right now. Please try again.'},{status:500});
   return NextResponse.json({reference:row.reference,bookingId:row.booking_id,total:Number(row.estimated_total),currency:row.currency,departureDate:row.departure_date,replayed:row.idempotency_replayed===true},{status:row.idempotency_replayed===true?200:201});
