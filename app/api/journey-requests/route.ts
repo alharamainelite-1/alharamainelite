@@ -17,9 +17,10 @@ export async function POST(req:Request){
    p_expected_period_end:v.expectedPeriodEnd||null,p_expected_period_label:v.expectedPeriodLabel||null,
    p_additional_notes:v.additionalNotes||null,p_lead_source:v.leadSource,p_partner_slug:partnerSlug,p_journey_preference:v.journeyPreference
   };
+  const {p_package_slug:_packageSlug,p_lead_source:_leadSource,...ramadanArgs}=rpcArgs;
   const {data,error}=await getSupabaseAdmin().rpc(
    v.packageSlug==='ramadan-umrah'?'create_ramadan_journey_request':'create_journey_request',
-   v.packageSlug==='ramadan-umrah'?{...rpcArgs,p_preferred_contact_method:v.preferredContactMethod,p_contact_consent:v.contactConsent}:rpcArgs
+   v.packageSlug==='ramadan-umrah'?{...ramadanArgs,p_preferred_contact_method:v.preferredContactMethod,p_contact_consent:v.contactConsent}:rpcArgs
   );
   if(error||!data){console.error('journey_request_rpc_error',error);if(error?.message?.includes('IDEMPOTENCY_KEY_PAYLOAD_MISMATCH'))return NextResponse.json({error:'This request key was already used with different details. Refresh the form and try again.'},{status:409});return NextResponse.json({error:'We could not receive your request right now. Please try again.'},{status:500});}
   const row=Array.isArray(data)?data[0]:data;
