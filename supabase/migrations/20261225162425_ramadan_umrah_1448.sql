@@ -102,6 +102,10 @@ alter table public.journey_requests
   add constraint journey_requests_internal_notes_length_check
   check (length(coalesce(internal_notes,'')) <= 4000);
 
+create index if not exists journey_requests_assigned_staff_id_idx
+  on public.journey_requests (assigned_staff_id)
+  where assigned_staff_id is not null;
+
 create index if not exists journey_requests_ramadan_stage_idx
   on public.journey_requests (ramadan_stage, created_at desc, package_id);
 
