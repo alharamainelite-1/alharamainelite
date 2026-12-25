@@ -56,6 +56,7 @@ export async function GET(req: Request) {
     }
 
     const cappedIds = departures.filter((d) => d.max_groups != null).map((d) => d.id);
+    const requestCapacityIds = departures.filter((d) => d.capacity_guests != null).map((d) => d.id);
     let bookings: { departure_id: string; guest_count: number | null }[] = [];
 
     if (cappedIds.length > 0) {
@@ -76,7 +77,25 @@ export async function GET(req: Request) {
     }
 
     const reserved = new Map<string, number>();
+    if (requestCapacityIds.length > 0) {
+      const { data: requests, error: requestError } = await adminSupabase
+        .from('journey_requests')
+        .select('departure_id,guest_count,status')
+        .in('departure_id', requestCapacityIds)
+        .neq('status', 'CANCELLED');
+      if (requestError) {
+        console.error('public_departure_request_capacity_query_failed', requestError);
+        return NextResponse.json({ error: 'Unable to load departure availability.' }, {
+          status: 500,
+          headers: { 'Cache-Control': 'no-store, max-age=0' },
+        });
+      }
+      for (const request of requests ?? []) {
+        reserved.set(request.departure_id, (reserved.get(request.departure_id) ?? 0) + Number(request.guest_count ?? 0));
+      }
+    }
     for (const booking of bookings) {
+      if (requestCapacityIds.includes(booking.departure_id)) continue;
       reserved.set(
         booking.departure_id,
         (reserved.get(booking.departure_id) ?? 0) + Number(booking.guest_count ?? 0),
