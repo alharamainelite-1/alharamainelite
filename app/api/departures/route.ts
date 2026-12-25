@@ -34,7 +34,7 @@ export async function GET(req: Request) {
     }
     let departureQuery = adminSupabase
       .from('departures')
-      .select('id,departure_date,duration_nights,group_size,max_groups,status,public_label,package_id,seasonal_key,hijri_departure_label,expected_return_date,request_enabled')
+      .select('id,departure_date,duration_nights,group_size,max_groups,status,public_label,package_id,seasonal_key,hijri_departure_label,expected_return_date,request_enabled,capacity_guests')
       .eq('status', 'OPEN')
       .gte('departure_date', today)
       .order('departure_date', { ascending: true });
