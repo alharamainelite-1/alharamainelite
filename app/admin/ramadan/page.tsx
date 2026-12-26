@@ -28,7 +28,17 @@ export default async function RamadanAdminPage(){
  const flightPending=travel.filter((x:any)=>!['BOOKED','NOT_REQUIRED'].includes(x.flight_status)).length;
  const visaPending=travel.filter((x:any)=>!['ISSUED','NOT_REQUIRED'].includes(x.visa_status)).length;
  const departureGuestCounts=new Map<string,number>();
- for(const r of (requests||[])){const departure=(r as any).departures;const id=(r as any).departure_id;if(id&&(r as any).status!=='CANCELLED')departureGuestCounts.set(id,(departureGuestCounts.get(id)||0)+Number((r as any).guest_count||0));}
+ let departureOffset=0;
+ const departurePageSize=1000;
+ while(true){
+  const {data:departureRequests,error:departureRequestsError}=await db.from('journey_requests').select('departure_id,guest_count').eq('package_id',pkg.id).neq('status','CANCELLED').not('departure_id','is',null).order('created_at',{ascending:true}).range(departureOffset,departureOffset+departurePageSize-1);
+  if(departureRequestsError)throw departureRequestsError;
+  for(const request of departureRequests||[]){
+   if(request.departure_id)departureGuestCounts.set(request.departure_id,(departureGuestCounts.get(request.departure_id)||0)+Number(request.guest_count||0));
+  }
+  if(!departureRequests||departureRequests.length<departurePageSize)break;
+  departureOffset+=departurePageSize;
+ }
  const canManageDepartures=['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR'].includes(staff.profile.role);
  const canViewCustomerRequests=['SUPER_ADMIN','SALES','CUSTOMER_SERVICE'].includes(staff.profile.role);
  const cards=[['Total Ramadan requests',total],['Awaiting contact',newCount],['Customers contacted',contacted],['Arrangements in progress',arranging],['Waiting for customer',waiting],['Awaiting payment',awaitingPayment],['Confirmed',confirmed],['Payment pending',paymentPending],['Fully paid',fullyPaid],['Flight arrangements pending',flightPending],['Visa arrangements pending',visaPending]];
