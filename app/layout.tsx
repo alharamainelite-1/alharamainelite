@@ -76,6 +76,14 @@ const umrahServiceSchema = {
         url: SITE_URL + '/packages/elite',
         availability: 'https://schema.org/InStock',
       },
+      {
+        '@type': 'Offer',
+        name: 'Ramadan 1448 AH Umrah Journey',
+        description: '13 days / 12 nights for Somali Muslims and families abroad. International flights included; Umrah visa arrangements subject to eligibility and official approval.',
+        price: '3950',
+        priceCurrency: 'USD',
+        url: SITE_URL + '/ramadan-umrah',
+      },
     ],
   },
 };
