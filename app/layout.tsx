@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     ...localizedMetadata(path, locale, base),
     applicationName: siteConfig.name,
-    robots: { index: true, follow: true },
+    robots: locale === 'ar' ? { index: false, follow: true } : { index: true, follow: true },
     verification: { google: 'I8fq5FxZOgeBrw6JZfWTaS7GNpChbxA36iNidqaP5VM' },
     icons: {
       icon: [
