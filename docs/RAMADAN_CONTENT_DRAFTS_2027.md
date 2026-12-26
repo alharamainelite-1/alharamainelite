@@ -177,3 +177,56 @@ Submitting a journey request does not confirm a booking. Management reviews each
 - [ ] Verify all numbers, dates, price and inclusions against the current approved package.
 - [ ] Review mobile readability and internal links.
 - [ ] Add only pages with unique value and a clear search intent; do not publish near-duplicate country or city variants.
+
+
+---
+
+## Somali draft — Sida loo habeeyo kooxaha Cumrada Ramadaanka
+
+**Recommended URL:** /so/guides/sida-loo-habeeyo-kooxaha-cumrada-ramadaanka  
+**Primary query cluster:** Kooxda Cumrada Soomaalida; Cumrada Ramadaanka ee qoysaska Soomaaliyeed; Xirmada Cumrada Ramadaanka ee Soomaalida  
+**Intent:** Tixgelin / kalsooni ka hor codsiga  
+**Title:** Sida Loo Habeeyo Kooxaha Cumrada Ramadaanka ee Qoysaska Soomaaliyeed | ALHARAMAIN ELITE  
+**Meta description:** Baro sida ALHARAMAIN ELITE u habeeyso codsiyada Cumrada Ramadaanka ee Soomaalida, tirada martida, kooxaha wadajirka ah iyo habka xaqiijinta safarka.
+
+### Qoraalka hordhaca ah
+
+# Sida loo habeeyo kooxaha Cumrada Ramadaanka ee qoysaska Soomaaliyeed
+
+Qorsheynta Cumrada bisha Ramadaan waxay qoysaska Soomaaliyeed ee ku nool dalal iyo magaalooyin kala duwan u baahan kartaa in la isku dubbarido jadwalka shaqada, safarka iyo dadka wada socda. Qaar waxay la safrayaan qoysaskooda ama asxaabtooda, halka qaar kalena ay doonayaan inay safraan iyagoo keli ah ama ay la socdaan hal ama laba qof.
+
+ALHARAMAIN ELITE waxay aqbashaa codsiyada safarka Ramadaanka oo ka kooban hal ilaa sagaal qof. Looma baahna inaad adigu keento lix qof si aad codsi u gudbiso.
+
+### Immisa qof ayay ka kooban tahay kooxdu?
+
+Kooxda safarka ee la habeeyo waxay ka kooban tahay lix ilaa sagaal qof. Haddii aad codsato tiro ka yar lix qof, maamulka ayaa dib u eegi kara in booking-gaaga lagu daro booking-yo kale oo is waafaqa, kuwaas oo la xaqiijiyay lana bixiyay, isla xirmada iyo isla taariikhda safarka.
+
+Maamulka ayaa gacanta ku sameeya isku-dubaridka iyo samaynta kooxaha. Kooxuhu si otomaatig ah uma samaysmaan, mana la isku daro xirmooyin kala duwan ama taariikho safar oo kala duwan.
+
+### Koox sagaal qof ah ma ka dhigan tahay in taariikhda safarku buuxsantay?
+
+Maya. Marka koox ay gaarto sagaal qof, macnaheedu ma aha in taariikhdaas safarku buuxsantay. Waxaa suurtagal ah in dhowr kooxood oo kala madax-bannaan ay safraan isla taariikhda. Maamulka ayaa taariikhda safarka furnaanaysa ilaa uu gacanta ku xiro.
+
+### Maxaa dhacaya marka aan codsiga diro?
+
+Dirista codsiga safarku waa bilowga habka dib-u-eegista; mana aha xaqiijin booking. Maamulka ayaa codsigaaga dib u eegaya, kadibna kula xiriiraya si loo qorsheeyo duulimaadyada, shuruudaha fiisaha iyo lacag-bixinta.
+
+Tigidh diyaaradeed laguma soo saarayo kaliya sababta oo ah codsi ayaa la diray. Diyaarinta fiisaha Cumrada waxay ku xiran tahay u-qalmitaanka qof kasta iyo oggolaanshaha rasmiga ah. Booking-ga waxaa la xaqiijinayaa oo keliya marka maamulka dhammeeyo hubinta iyo qabanqaabada loo baahan yahay.
+
+### Qoyskeygu ma wada gudbin karaa hal codsi?
+
+Haa. Qoyskaagu wuxuu hal codsi ku gudbin karaa tirada dadka wada socda, ilaa sagaal qof. Haddii xubnaha qoyskaagu ay ku kala nool yihiin magaalooyin ama dalal kala duwan, u sheeg kooxda maamulka si ay u eegaan qabanqaabada ku habboon.
+
+### Taariikhaha la filayo ee Cumrada Ramadaanka 1448
+
+Taariikhaha safarka ee hadda la filayo waa 8 Febraayo, 17 Febraayo iyo 27 Febraayo 2027. Taariikhaha soo noqoshada ee la filayo waa 20 Febraayo, 1 Maarso iyo 11 Maarso siday u kala horreeyaan. Kuwani waa taariikho qorsheyn ah, mana dammaanad qaadayaan jadwalka ama helitaanka duulimaadyada.
+
+### Bilow qorsheynta safarkaaga Ramadaanka
+
+Eeg faahfaahinta xirmada Ramadaanka, kadibna gudbi codsi ka kooban hal ilaa sagaal qof. Kooxda maamulka ayaa dib u eegi doonta codsigaaga oo kula soo xiriiri doonta tallaabooyinka xiga.
+
+**CTA:** Codso safarkaaga Ramadaanka  
+**Internal links:** /so/ramadan-umrah, /so/faq, /so/request-journey  
+**Conversion events:** ramadan_journey_request_started / ramadan_journey_request_submitted  
+**Publication gate:** Qoraalkan waa turjumaad hordhac ah. Waa in uu dib u eego tifaftire af-Soomaali ku hadla ka hor daabacaadda.
+
