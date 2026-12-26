@@ -199,7 +199,7 @@ ALHARAMAIN ELITE waxay aqbashaa codsiyada safarka Ramadaanka oo ka kooban hal il
 
 ### Immisa qof ayay ka kooban tahay kooxdu?
 
-Kooxda safarka ee la habeeyo waxay ka kooban tahay lix ilaa sagaal qof. Haddii aad codsato tiro ka yar lix qof, maamulka ayaa dib u eegi kara in booking-gaaga lagu daro booking-yo kale oo is waafaqa, kuwaas oo la xaqiijiyay lana bixiyay, isla xirmada iyo isla taariikhda safarka.
+Kooxda safarka ee la habeeyo waxay ka kooban tahay lix ilaa sagaal qof. Haddii aad codsato tiro ka yar lix qof, maamulka ayaa dib u eegi kara in boos-qabsigaaga lagu daro boos-qabsiyo kale oo is waafaqa, kuwaas oo la xaqiijiyay lana bixiyay, isla xirmada iyo isla taariikhda safarka.
 
 Maamulka ayaa gacanta ku sameeya isku-dubaridka iyo samaynta kooxaha. Kooxuhu si otomaatig ah uma samaysmaan, mana la isku daro xirmooyin kala duwan ama taariikho safar oo kala duwan.
 
@@ -211,7 +211,7 @@ Maya. Marka koox ay gaarto sagaal qof, macnaheedu ma aha in taariikhdaas safarku
 
 Dirista codsiga safarku waa bilowga habka dib-u-eegista; mana aha xaqiijin booking. Maamulka ayaa codsigaaga dib u eegaya, kadibna kula xiriiraya si loo qorsheeyo duulimaadyada, shuruudaha fiisaha iyo lacag-bixinta.
 
-Tigidh diyaaradeed laguma soo saarayo kaliya sababta oo ah codsi ayaa la diray. Diyaarinta fiisaha Cumrada waxay ku xiran tahay u-qalmitaanka qof kasta iyo oggolaanshaha rasmiga ah. Booking-ga waxaa la xaqiijinayaa oo keliya marka maamulka dhammeeyo hubinta iyo qabanqaabada loo baahan yahay.
+Tigidh diyaaradeed laguma soo saarayo kaliya sababta oo ah codsi ayaa la diray. Diyaarinta fiisaha Cumrada waxay ku xiran tahay u-qalmitaanka qof kasta iyo oggolaanshaha rasmiga ah. Boos-qabsiga safarka waxaa la xaqiijinayaa oo keliya marka maamulka dhammeeyo hubinta iyo qabanqaabada loo baahan yahay.
 
 ### Qoyskeygu ma wada gudbin karaa hal codsi?
 
