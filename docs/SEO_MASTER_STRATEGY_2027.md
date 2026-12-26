@@ -271,6 +271,7 @@ The general journey request form previously included city and country fields in 
 - Hreflang alternates now expose English, Somali, and x-default only.
 - Arabic interface routes are set to noindex,follow at the root layout level and in the shared SEO metadata helper; the city route's custom metadata follows the same rule.
 - Ramadan English and Somali metadata and H1 headings now explicitly identify the Somali audience.
+- The shared Umrah Service offer catalog now includes the approved Ramadan 1448 offer at USD 3,950, 13 days / 12 nights, with visa eligibility/approval caveat; it does not assert booking confirmation or availability.
 - Ramadan landing page and request form explain in English, Somali and Arabic that customers may request 1–9 guests; groups contain 6–9; management manually combines compatible confirmed and paid bookings for the same package and departure date; small requests are not automatically private journeys; a nine-guest group does not close the departure; multiple groups may travel until management manually closes the date.
 - Language switcher emits language_selected.
 - Ramadan form emits the exact campaign event names while preserving legacy events.
