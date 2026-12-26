@@ -23,41 +23,46 @@ function compatible(a:any,b:any){
 function suggest(bookings:any[],ramadanPackageIds:Set<string>){
   const results:any[]=[];
   const seen=new Set<string>();
+  // Greedy bounded matching avoids exponential recursive search as request volume grows.
   for(const anchor of bookings){
-    const candidates=bookings.filter(x=>x.id!==anchor.id&&compatible(anchor,x));
-    const walk=(chosen:any[],start:number,total:number)=>{
-      const ramadan=ramadanPackageIds.has(anchor.package_id);const min=ramadan?6:5;const max=ramadan?9:8;
-      if(total>=min&&total<=max){
-        const all=[anchor,...chosen];
-        const key=all.map(x=>x.id).sort().join('|');
-        if(!seen.has(key)){seen.add(key);results.push({anchor,members:chosen,total});}
-        if(total===max)return;
-      }
-      if(total>=max)return;
-      for(let i=start;i<candidates.length;i++){
-        const next=total+Number(candidates[i].guest_count||0);
-        if(next<=max)walk([...chosen,candidates[i]],i+1,next);
-      }
-    };
-    walk([],0,Number(anchor.guest_count||0));
+    const ramadan=ramadanPackageIds.has(anchor.package_id);
+    const min=ramadan?6:5;
+    const max=ramadan?9:8;
+    const chosen:any[]=[];
+    let total=Number(anchor.guest_count||0);
+    if(total>max) continue;
+    const candidates=bookings.filter(x=>x.id!==anchor.id&&compatible(anchor,x)).sort((a,b)=>Number(b.guest_count||0)-Number(a.guest_count||0));
+    for(const candidate of candidates){
+      const next=Number(candidate.guest_count||0);
+      if(next>0&&total+next<=max){chosen.push(candidate);total+=next;}
+      if(total===max) break;
+    }
+    if(total>=min&&total<=max){
+      const all=[anchor,...chosen];
+      const key=all.map(x=>x.id).sort().join('|');
+      if(!seen.has(key)){seen.add(key);results.push({anchor,members:chosen,total});}
+    }
   }
   return results.sort((a,b)=>Number(b.total===9)-Number(a.total===9)||a.members.length-b.members.length);
 }
 
-export default async function GroupsPage(){
+export default async function GroupsPage({searchParams}:{searchParams:Promise<{pendingPage?:string}>}){
+  const params=await searchParams;
+  const pendingPage=Math.max(1,Number(params.pendingPage)||1);
+  const pendingPageSize=25;
   const staff=await getCurrentStaff();
   if(!staff)return null;
   const locale=await getAdminLocale();
   const t=adminText[locale];
   const canManage=['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR'].includes(staff.profile.role);
   const canAssignMembers=['SUPER_ADMIN','OPERATIONS_MANAGER'].includes(staff.profile.role);
-  let groups:any[]=[];let packages:any[]=[];let bookings:any[]=[];let members:any[]=[];let hosts:any[]=[];let hotels:any[]=[];let coordinators:any[]=[];let error='';
+  let groups:any[]=[];let packages:any[]=[];let bookings:any[]=[];let members:any[]=[];let hosts:any[]=[];let hotels:any[]=[];let coordinators:any[]=[];let bookingCount=0;let error='';
   try{
     const s=getSupabaseAdmin();
     const [g,p,b,m,h,ht]=await Promise.all([
       (()=>{let q=s.from('groups').select('id,group_id,package_id,departure_id,departure_period_start,departure_period_end,capacity,status,host_id,operations_coordinator_id,hotel_makkah_id,hotel_madinah_id,hotel_jeddah_id,departure:departures(departure_date,status)').order('created_at',{ascending:false}).limit(50);if(['OPERATIONS','JOURNEY_COORDINATOR'].includes(staff.profile.role))q=q.eq('operations_coordinator_id',staff.profile.id);return q;})(),
       s.from('packages').select('id,name,slug').eq('active',true).order('name'),
-      s.from('bookings').select('id,booking_id,guest_count,status,payment_status,package_id,lead_source,departure_id,expected_travel_date,expected_period_start,expected_period_end,group_matching_status,journey_preference').in('status',['NEW_REQUEST','CONTACTED','DETAILS_PENDING','PAYMENT_PENDING','PAYMENT_RECEIVED','CONFIRMED','PREPARING','ACTIVE']).order('created_at',{ascending:false}).limit(200),
+      s.from('bookings').select('id,booking_id,guest_count,status,payment_status,package_id,lead_source,departure_id,expected_travel_date,expected_period_start,expected_period_end,group_matching_status,journey_preference',{count:'exact'}).eq('status','CONFIRMED').eq('payment_status','RECEIVED').order('created_at',{ascending:false}).range((pendingPage-1)*pendingPageSize,pendingPage*pendingPageSize-1),
       s.from('group_members').select('id,group_id,booking_id,guest_count').limit(300),
       s.from('hosts').select('id,name').eq('status','AVAILABLE').order('name').limit(100),
       s.from('hotels').select('id,name,city').eq('availability_status','AVAILABLE').order('name').limit(100)
@@ -65,12 +70,13 @@ export default async function GroupsPage(){
     const {data:coordinatorRows,error:coordinatorError}=await s.from('profiles').select('id,full_name').eq('role','JOURNEY_COORDINATOR').order('full_name').limit(100);
     const dbError=g.error||p.error||b.error||m.error||h.error||ht.error||coordinatorError;
     if(dbError)throw dbError;
-    groups=g.data||[];packages=p.data||[];members=m.data||[];hosts=h.data||[];hotels=ht.data||[];coordinators=coordinatorRows||[];
+    groups=g.data||[];packages=p.data||[];members=m.data||[];hosts=h.data||[];hotels=ht.data||[];coordinators=coordinatorRows||[];bookingCount=b.count||0;
     const grouped=new Set(members.map((x:any)=>x.booking_id));
     bookings=(b.data||[]).filter((x:any)=>!grouped.has(x.id)&&x.journey_preference!=='PRIVATE'&&x.group_matching_status!=='PRIVATE_JOURNEY');
   }catch(e){error=e instanceof Error?e.message:'Unable to load groups.'}
 
-  const pending=canManage?bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED'&&x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
+  const pending=canManage?bookings.filter((x:any)=>x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
+  const pendingPageCount=Math.max(1,Math.ceil(Number(bookingCount||0)/pendingPageSize));
   const ramadanPackageIds=new Set(packages.filter((p:any)=>p.slug==='ramadan-umrah').map((p:any)=>p.id));
   const suggestions=suggest(pending,ramadanPackageIds);
   const packageName=(id:string)=>packages.find((p:any)=>p.id===id)?.name||'—';
@@ -91,7 +97,7 @@ export default async function GroupsPage(){
         <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-forest">{pending.length} طلب</div>
       </div>
       <div className="mt-5 grid gap-4">
-        {pending.slice(0,12).map((b:any)=>{
+        {pending.map((b:any)=>{
           const s=suggestions.find((x:any)=>x.anchor.id===b.id);
           return <div key={b.id} className="rounded-2xl bg-white p-5 ring-1 ring-forest/10">
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -112,6 +118,11 @@ export default async function GroupsPage(){
           </div>;
         })}
       </div>
+      {pendingPageCount>1&&<nav aria-label="Pending booking pages" className="mt-5 flex items-center justify-between gap-3 text-sm">
+        <Link aria-disabled={pendingPage<=1} className={pendingPage<=1?'pointer-events-none opacity-40 underline':'underline'} href={pendingPage>2?'/admin/groups?pendingPage='+String(pendingPage-1):'/admin/groups'}>السابق</Link>
+        <span className="text-forest/60">صفحة {pendingPage} من {pendingPageCount}</span>
+        <Link aria-disabled={pendingPage>=pendingPageCount} className={pendingPage>=pendingPageCount?'pointer-events-none opacity-40 underline':'underline'} href={'/admin/groups?pendingPage='+String(pendingPage+1)}>التالي</Link>
+      </nav>}
     </div>}
 
     {canManage&&<GroupForm packages={packages} hosts={hosts} hotels={hotels}/>}{canAssignMembers&&<GroupMemberForm groups={groups.map((r:any)=>({id:r.id,group_id:r.group_id}))} bookings={bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED')}/>}
