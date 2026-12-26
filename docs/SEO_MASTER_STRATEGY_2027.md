@@ -122,6 +122,26 @@ Do not repeat “Somali” unnaturally in every paragraph. Use it in titles, hea
 
 For each term, capture: exact query; language; country/city; source; date accessed; data period; average monthly searches; trend/seasonality; competition or difficulty; intent; landing URL; and confidence. If the source does not provide a field, enter Not Verified rather than estimating.
 
+## 5. Qualitative SERP and competitor observations
+
+**Snapshot:** public search-result review on 26 Dec 2026. This is qualitative SERP evidence only; it is not keyword-volume, ranking, or demand measurement.
+
+| Search theme | Observed public results | What it establishes | What it does not establish |
+|---|---|---|---|
+| Somali Umrah agency / packages | STS Somalia describes group and private Umrah, Somali-speaking support, and package services; AQAB Travel explicitly describes Hajj/Umrah services for Somali people | Somali-specific service positioning is already used in the market | Search volume or demand from diaspora cities |
+| Umrah from Minneapolis | Ummah Travels markets Umrah to the Midwest, with Somali/English support; Yusra Tour and Travel lists a Minneapolis winter group and family-reunion journeys | Minneapolis has visible local competition and relevant community-oriented offerings | Exact query volume, conversions, or that the observed result ranks for the exact Somali-modified query |
+| Ramadan 2027 Umrah | Hoggaan Travels has a Ramadan 2027 page focused on groups departing Mogadishu and separately addresses people living abroad | Seasonal Ramadan competition exists and Somali-language audience context is commercially relevant | Direct equivalence to ALHARAMAIN ELITE's diaspora-origin product, dates, or price |
+| Somali-language phrase variants | Search results include Somali-language agency copy, but this pass did not establish reliable search-volume evidence for the exact proposed phrases such as "Cumrada Ramadaanka" | Somali-language content exists in the category | Natural query popularity, spelling preference, or measurable demand for any specific phrase |
+
+**Strategic implication:** differentiate ALHARAMAIN ELITE around Somali diaspora origin markets (USA/UK/Canada/Europe/Australia), clear USD pricing, the 13-day/12-night Ramadan itinerary, Jeddah Somali Market experience, request sizes of 1–9 guests, management-created 6–9 guest groups, and a transparent non-confirmation request process. Do not position the product as a Mogadishu departure unless that is separately approved.
+
+Observed pages (accessed 26 Dec 2026):
+- STS Somalia: https://scoutsts.com/umrah
+- AQAB Travel: https://aqabtravel.com/about-us-2/
+- Ummah Travels: https://ummahtravels.org/services
+- Yusra Tour and Travel: https://www.yusraumrahajj.com/umrah
+- Hoggaan Travels Ramadan 2027: https://www.hoggaantravels.com/en/guides/ramadan-umrah-2027
+
 ## 5. Geographic evidence register
 
 Population data is a market-sizing signal only. It is not search demand and not booking demand.
