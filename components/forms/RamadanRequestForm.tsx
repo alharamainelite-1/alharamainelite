@@ -23,7 +23,7 @@ export function RamadanRequestForm({locale}:{locale:Locale}){
  const total=useMemo(()=>guests*3950,[guests]);
  function update(key:string,value:string){setForm(old=>({...old,[key]:value}));}
  async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setError('');if(!departureId||!consent){setError(t.required);return;}setLoading(true);try{
-  const res=await fetch('/api/journey-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...form,idempotencyKey:crypto.randomUUID(),packageSlug:'ramadan-umrah',guestCount:guests,departureId,expectedTravelDate:'',expectedPeriodStart:'',expectedPeriodEnd:'',expectedPeriodLabel:'Ramadan 1448 AH selected departure',preferredLanguage:locale,journeyPreference:guests<5?'PRIVATE':'SHARED',contactConsent:consent,leadSource:'PUBLIC'})});
+  const res=await fetch('/api/journey-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...form,idempotencyKey:crypto.randomUUID(),packageSlug:'ramadan-umrah',guestCount:guests,departureId,expectedTravelDate:'',expectedPeriodStart:'',expectedPeriodEnd:'',expectedPeriodLabel:'Ramadan 1448 AH selected departure',preferredLanguage:locale,journeyPreference:'SHARED',contactConsent:consent,leadSource:'PUBLIC'})});
   const data=await res.json();if(!res.ok)throw new Error(data.error||'Request failed');
   trackEvent('ramadan_request_submitted',{guest_count:guests,total:data.total,language:locale,departure_id:departureId});
   router.push('/request-success?reference='+encodeURIComponent(data.reference)+'&total='+data.total+'&campaign=ramadan');
