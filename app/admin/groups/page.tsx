@@ -79,14 +79,14 @@ export default async function GroupsPage(){
   return <section className="pb-12">
     <div className="eyebrow">{locale==='ar'?'إدارة العمليات':'Operations manager'}</div>
     <h1 className="serif mt-2 text-4xl text-forest">{t.page.groups}</h1>
-    <p className="mt-2 text-sm text-forest/55">{locale==='ar'?'تخطيط المجموعات الصغيرة المعتمدة وتعيين الموارد التشغيلية.':'Approved small-group planning and operational assignments.'}</p>
+    <p className="mt-2 text-sm text-forest/55">{locale==='ar'?'تنشئ الإدارة كل مجموعة يدويًا وتُسند إليها الحجوزات المؤكدة والمدفوعة. سعة مجموعة رمضان من 6 إلى 9 ضيوف، ويمكن إنشاء مجموعات متعددة للموعد نفسه.':'Your team creates every group manually and assigns confirmed, fully paid bookings. Ramadan groups hold 6–9 guests, and multiple groups can be created for the same departure.'}</p>
 
     {pending.length>0&&<div className="mt-6 rounded-2xl border border-gold/40 bg-[#fffaf0] p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="eyebrow text-gold">التجميع الذكي</div>
           <h2 className="serif mt-2 text-3xl text-forest">طلبات تحتاج إلى ضم لمجموعة</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">تظهر هنا الحجوزات المؤكدة والمدفوعة غير المسندة إلى مجموعة. يقترح النظام تجميعها وفق موعد السفر لتكوين مجموعات من 6 إلى 9 ضيوف لرمضان أو حتى 8 للباقات الأخرى. لا يتم الضم تلقائيًا.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">تظهر هنا الحجوزات المؤكدة والمدفوعة غير المسندة إلى مجموعة. تساعد الاقتراحات فريق الإدارة في اختيار الحجوزات المتوافقة، لكن إنشاء المجموعة وإسناد كل حجز إليها يتمان يدويًا بموافقة الإدارة. مجموعة رمضان تضم 6 إلى 9 ضيوف، ويمكن إنشاء عدة مجموعات في التاريخ نفسه.</p>
         </div>
         <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-forest">{pending.length} طلب</div>
       </div>
