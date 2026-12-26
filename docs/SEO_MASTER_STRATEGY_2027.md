@@ -136,7 +136,7 @@ Population data is a market-sizing signal only. It is not search demand and not 
 | Ottawa–Gatineau CMA | 11,070 Somali origin in 2021 | CMA crosses municipal and provincial boundaries; secondary explainer references Statistics Canada table 98-10-0356-01 | Candidate; validate exact Ottawa-only figure |
 | Norway | 27,769 Somalia-background immigrants and 16,975 Norwegian-born with immigrant parents in 2026 | National SSB categories; do not sum or compare with city-only counts without confirming definitions | Oslo is a candidate; get Oslo-specific current table before city page |
 | Greater Melbourne | 4,229 Somalia-born residents in 2021; 9,931 Somali ancestry responses | ABS Greater Capital City Statistical Area; birthplace and ancestry are different measures | Demographic support for Melbourne; demand unverified |
-| Sweden / Denmark / Netherlands / Finland | National-level evidence is partial and not yet harmonized | Definitions and city distributions need official table extraction | Research only; no new landing pages yet |
+| Sweden | 65,960 Somalia-born residents nationally in 2025 | SCB country-of-birth measure; not ancestry; city breakdown still required | Research only; Stockholm/Gothenburg candidate after city-level extraction |\n| Netherlands | 41,072 people of Somali origin on 1 Jan 2022 (24,701 foreign-born; 16,371 born in Netherlands) | CBS origin definition; national total, not city distribution | Research only; Amsterdam/Rotterdam candidate after city-level extraction |\n| Finland | 6,816 Somali foreign citizens on 31 Dec 2024 | Citizenship only; excludes Somali-origin Finnish citizens and is not an ancestry measure | Research only; no city page recommendation yet |\n| Denmark | No sufficiently verified official city-level figure captured in this pass | Need Statistics Denmark origin/birthplace table extraction | Research only; no city page recommendation yet |
 
 ### Official / primary sources
 
@@ -146,6 +146,9 @@ Population data is a market-sizing signal only. It is not search demand and not 
 4. Statistics Canada Census 2021 table 98-10-0356-01: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810035601 — use for direct extraction and validation of CMA origin counts before publishing.
 5. Statistics Norway, immigrants and Norwegian-born to immigrant parents: https://www.ssb.no/en/innvandring-og-innvandrere/faktaside/innvandring — accessed 26 Dec 2026; 2026 national country-background figures.
 6. Australian Bureau of Statistics, Greater Melbourne 2021 Country of Birth QuickStats: https://www.abs.gov.au/census/find-census-data/quickstats/2021/9224_2GMEL — accessed 26 Dec 2026; Greater Capital City Statistical Area; birthplace and ancestry are separate measures.
+7. Statistics Sweden, Population by region, country of birth and sex, 2025: https://statistikdatabasen2.scb.se/en/table/TAB6646 — accessed 26 Dec 2026; national Somalia-born count; use regional filters for city analysis.
+8. Statistics Netherlands, Sub-Saharan African origin population, 1 Jan 2022: https://www.cbs.nl/nl-nl/longread/rapportages/2023/inwoners-met-herkomst-sub-sahara-afrika/1-bevolking — accessed 26 Dec 2026; origin and birthplace split, national geography.
+9. Statistics Finland, Gender Equality in Finland 2025, foreign citizens by citizenship at 31 Dec 2024: https://otos.stat.fi/server/api/core/bitstreams/50fc1448-3dc4-477a-ac73-03023df5e221/content — accessed 26 Dec 2026; citizenship measure only, not Somali ancestry.
 
 ## 6. Page-to-keyword map
 
