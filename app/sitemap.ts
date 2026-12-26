@@ -5,7 +5,7 @@ import { SITE_URL, localizedPath } from '@/lib/seo';
 import { CITY_SEO } from '@/lib/city-seo';
 import { GUIDES } from '@/lib/guide-content';
 
-function languageAlternates(path: string, locales: readonly ('en' | 'so' | 'ar')[]) {
+function languageAlternates(path: string, locales: readonly ('en' | 'so')[]) {
   return {
     languages: Object.fromEntries([
       ...locales.map((locale) => [locale, SITE_URL + localizedPath(path, locale)]),
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cityPages = CITY_SEO.flatMap((city) => (['en', 'so'] as const).map((locale) => ({
     url: SITE_URL + localizedPath('/umrah-from-city/' + city.slug, locale),
-    alternates: languageAlternates('/umrah-from-city/' + city.slug, ['en', 'so', 'ar']),
+    alternates: languageAlternates('/umrah-from-city/' + city.slug, ['en', 'so']),
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   })));
