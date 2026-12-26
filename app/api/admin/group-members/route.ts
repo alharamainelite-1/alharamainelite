@@ -72,30 +72,25 @@ export async function DELETE(req: Request) {
   if (!body?.id) return NextResponse.json({ error: 'Membership id is required.' }, { status: 400 });
 
   const supabase = getSupabaseAdmin();
-  const { data: before, error: readError } = await supabase
-    .from('group_members')
-    .select('*')
-    .eq('id', body.id)
-    .maybeSingle();
-  if (readError) return NextResponse.json({ error: 'Unable to load group assignment.' }, { status: 500 });
-  if (!before) return NextResponse.json({ error: 'Membership not found.' }, { status: 404 });
-
-  const { error } = await supabase.from('group_members').delete().eq('id', body.id);
-  if (error) return NextResponse.json({ error: 'Could not remove booking from group.' }, { status: 500 });
-
-  const { error: auditError } = await supabase.from('audit_logs').insert({
-    actor_id: staff.profile.id,
-    action: 'BOOKING_REMOVED_FROM_GROUP',
-    entity_type: 'group_member',
-    entity_id: body.id,
-    before_data: before,
+  const { data, error } = await supabase.rpc('remove_group_member_with_audit', {
+    p_membership_id: body.id,
+    p_staff_id: staff.profile.id,
   });
-  if (auditError) {
-    console.error('group_member_removal_audit_failed', { membershipId: body.id, code: auditError.code });
+
+  if (error) {
+    const status =
+      error.code === 'P0002' ? 404 :
+      error.code === '42501' ? 403 : 500;
+    const message = error.message?.includes('Group removal access required')
+      ? 'Operations manager access required.'
+      : error.message?.includes('Group membership not found')
+        ? 'Membership not found.'
+        : 'Could not remove booking from group and record the audit event.';
+    return NextResponse.json({ error: message }, { status });
   }
 
   revalidatePath('/admin/groups');
   revalidatePath('/admin/bookings');
   revalidatePath('/admin/journeys');
-  return NextResponse.json({ ok: true, auditRecorded: !auditError });
+  return NextResponse.json({ ok: true, auditRecorded: true, data });
 }
