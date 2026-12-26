@@ -41,7 +41,7 @@ function suggest(bookings:any[],ramadanPackageIds:Set<string>){
     };
     walk([],0,Number(anchor.guest_count||0));
   }
-  return results.sort((a,b)=>Number(b.total===8)-Number(a.total===8)||a.members.length-b.members.length);
+  return results.sort((a,b)=>Number(b.total===9)-Number(a.total===9)||a.members.length-b.members.length);
 }
 
 export default async function GroupsPage(){
@@ -70,7 +70,7 @@ export default async function GroupsPage(){
   }catch(e){error=e instanceof Error?e.message:'Unable to load groups.'}
 
   const pending=canManage?bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED'&&x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
-  const ramadanPackageIds=new Set(packages.filter((p:any)=>p.name?.toLowerCase().includes('ramadan')).map((p:any)=>p.id));
+  const ramadanPackageIds=new Set(packages.filter((p:any)=>p.slug==='ramadan-umrah').map((p:any)=>p.id));
   const suggestions=suggest(pending,ramadanPackageIds);
   const packageName=(id:string)=>packages.find((p:any)=>p.id===id)?.name||'—';
   const period=(x:any)=>x.expected_travel_date||x.expected_period_start||x.expected_period_end||'—';
@@ -85,7 +85,7 @@ export default async function GroupsPage(){
         <div>
           <div className="eyebrow text-gold">التجميع الذكي</div>
           <h2 className="serif mt-2 text-3xl text-forest">طلبات تحتاج إلى ضم لمجموعة</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">أي حجز أقل من 5 ضيوف يظهر هنا. النظام يقترح حجوزات متوافقة لتكوين مجموعة لا تتجاوز 9 ضيوف لرمضان أو 8 للباقات الأخرى. لا يتم الضم تلقائيًا.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">تظهر هنا الحجوزات المؤكدة والمدفوعة غير المسندة إلى مجموعة. يقترح النظام تجميعها وفق موعد السفر لتكوين مجموعات من 6 إلى 9 ضيوف لرمضان أو حتى 8 للباقات الأخرى. لا يتم الضم تلقائيًا.</p>
         </div>
         <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-forest">{pending.length} طلب</div>
       </div>
