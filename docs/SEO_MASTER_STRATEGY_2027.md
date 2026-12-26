@@ -86,7 +86,7 @@ Expected travel dates (not guarantees):
 | 10 Ramadan — 17 February 2027 | 1 March 2027 |
 | 20 Ramadan — 27 February 2027 | 11 March 2027 |
 
-**Database check (read-only, 26 Dec 2026):** Supabase project vpeagpnsljoaaafrtbed contains three open Ramadan rows under seasonal_key = 'ramadan-1448', with the above departure and expected return dates and group_size = 9. No rows were returned for the literal key 'ramadan-umrah'; the actual stored key is 'ramadan-1448'. The public form API mapping should be checked before release to ensure it resolves the intended seasonal rows. No booking/customer data was queried.
+**Database check (read-only, 26 Dec 2026):** Supabase project vpeagpnsljoaaafrtbed contains three open Ramadan rows under seasonal_key = 'ramadan-1448', with the above departure and expected return dates and group_size = 9. No rows were returned for the literal key 'ramadan-umrah'; the actual stored key is 'ramadan-1448'. The public departures API mapping was verified in source: package=ramadan-umrah resolves the active ramadan-umrah package and filters seasonal_key = 'ramadan-1448' with request_enabled = true. A read-only query confirmed all three expected rows are OPEN and request_enabled = true, with no capacity_guests or max_groups cap. No booking/customer data was queried.
 
 ### January 2027
 
