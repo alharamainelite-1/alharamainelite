@@ -26,9 +26,9 @@ const routes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const core = routes.flatMap((path) => {
     const basePath = path ? '/' + path : '/';
-    return (['en', 'so', 'ar'] as const).map((locale) => ({
+    return (['en', 'so'] as const).map((locale) => ({
       url: SITE_URL + localizedPath(basePath, locale),
-      alternates: languageAlternates(basePath, ['en', 'so', 'ar']),
+      alternates: languageAlternates(basePath, ['en', 'so']),
       changeFrequency: path === '' ? 'weekly' as const : 'monthly' as const,
       priority: path === '' ? 1 : path.startsWith('packages') || path.startsWith('umrah-from-') || path === 'request-journey' ? 0.9 : path === 'partner-program' ? 0.8 : 0.7,
     }));
@@ -43,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === 'guides' ? 0.8 : 0.85,
   })));
 
-  const cityPages = CITY_SEO.flatMap((city) => (['en', 'so', 'ar'] as const).map((locale) => ({
+  const cityPages = CITY_SEO.flatMap((city) => (['en', 'so'] as const).map((locale) => ({
     url: SITE_URL + localizedPath('/umrah-from-city/' + city.slug, locale),
     alternates: languageAlternates('/umrah-from-city/' + city.slug, ['en', 'so', 'ar']),
     changeFrequency: 'monthly' as const,
