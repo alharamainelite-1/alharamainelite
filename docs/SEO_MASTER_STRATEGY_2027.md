@@ -207,7 +207,7 @@ The general journey request form previously included city and country fields in 
 
 - Sitemap now emits English and Somali URLs for core routes and city routes; Arabic interface routes remain accessible but are no longer listed as SEO sitemap URLs.
 - Hreflang alternates now expose English, Somali, and x-default only.
-- Arabic metadata routes are set to noindex,follow through the shared SEO metadata helper; the city route's custom metadata follows the same rule.
+- Arabic interface routes are set to noindex,follow at the root layout level and in the shared SEO metadata helper; the city route's custom metadata follows the same rule.
 - Ramadan English and Somali metadata now explicitly identify the Somali audience.
 - Language switcher emits language_selected.
 - Ramadan form emits the exact campaign event names while preserving legacy events.
