@@ -185,6 +185,14 @@ Population data is a market-sizing signal only. It is not search demand and not 
 | Finland | 6,816 Somali foreign citizens on 31 Dec 2024 | Citizenship only; excludes Somali-origin Finnish citizens and is not an ancestry measure | Research only; no city page recommendation yet |
 | Denmark | No sufficiently verified official city-level figure captured in this pass | Need Statistics Denmark origin/birthplace table extraction | Research only; no city page recommendation yet |
 
+### Three separate evidence categories
+
+| Evidence category | Current status | What is verified / missing |
+|---|---|---|
+| Demographic evidence | Partially verified | Official US, UK, Canada, Norway and Australia sources are recorded above. Several requested US city/county counts and some European city distributions still need direct extraction. |
+| Search evidence | Not Verified | No correct ALHARAMAIN ELITE Search Console property or Keyword Planner export is available. No population figure is treated as keyword demand. |
+| Commercial evidence | Not Verified | No correct GA4 connection or verified city-level inquiry, WhatsApp click, request submission, or paid booking export is available. Do not rank cities by assumed conversion potential. |
+
 ### Official / primary sources
 
 1. US Census Bureau, 2020 Census DHC-A detailed Sub-Saharan African groups: https://www.census.gov/library/stories/2023/10/2020-census-dhc-a-black-population.html — accessed 26 Dec 2026; US county geography; detailed race alone or in combination; Hennepin County count.
