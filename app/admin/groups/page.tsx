@@ -20,27 +20,28 @@ function compatible(a:any,b:any){
   return false;
 }
 
-function suggest(bookings:any[]){
+function suggest(bookings:any[],ramadanPackageIds:Set<string>){
   const results:any[]=[];
   const seen=new Set<string>();
   for(const anchor of bookings){
     const candidates=bookings.filter(x=>x.id!==anchor.id&&compatible(anchor,x));
     const walk=(chosen:any[],start:number,total:number)=>{
-      if(total>=5&&total<=8){
+      const ramadan=ramadanPackageIds.has(anchor.package_id);const min=ramadan?6:5;const max=ramadan?9:8;
+      if(total>=min&&total<=max){
         const all=[anchor,...chosen];
         const key=all.map(x=>x.id).sort().join('|');
         if(!seen.has(key)){seen.add(key);results.push({anchor,members:chosen,total});}
-        if(total===8)return;
+        if(total===max)return;
       }
-      if(total>=8)return;
+      if(total>=max)return;
       for(let i=start;i<candidates.length;i++){
         const next=total+Number(candidates[i].guest_count||0);
-        if(next<=8)walk([...chosen,candidates[i]],i+1,next);
+        if(next<=max)walk([...chosen,candidates[i]],i+1,next);
       }
     };
     walk([],0,Number(anchor.guest_count||0));
   }
-  return results.sort((a,b)=>Number(b.total===8)-Number(a.total===8)||a.members.length-b.members.length);
+  return results.sort((a,b)=>Number(b.total===9)-Number(a.total===9)||a.members.length-b.members.length);
 }
 
 export default async function GroupsPage(){
@@ -49,12 +50,13 @@ export default async function GroupsPage(){
   const locale=await getAdminLocale();
   const t=adminText[locale];
   const canManage=['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR'].includes(staff.profile.role);
+  const canAssignMembers=['SUPER_ADMIN','OPERATIONS_MANAGER'].includes(staff.profile.role);
   let groups:any[]=[];let packages:any[]=[];let bookings:any[]=[];let members:any[]=[];let hosts:any[]=[];let hotels:any[]=[];let coordinators:any[]=[];let error='';
   try{
     const s=getSupabaseAdmin();
     const [g,p,b,m,h,ht]=await Promise.all([
       (()=>{let q=s.from('groups').select('id,group_id,package_id,departure_id,departure_period_start,departure_period_end,capacity,status,host_id,operations_coordinator_id,hotel_makkah_id,hotel_madinah_id,hotel_jeddah_id,departure:departures(departure_date,status)').order('created_at',{ascending:false}).limit(50);if(['OPERATIONS','JOURNEY_COORDINATOR'].includes(staff.profile.role))q=q.eq('operations_coordinator_id',staff.profile.id);return q;})(),
-      s.from('packages').select('id,name').eq('active',true).order('name'),
+      s.from('packages').select('id,name,slug').eq('active',true).order('name'),
       s.from('bookings').select('id,booking_id,guest_count,status,payment_status,package_id,lead_source,departure_id,expected_travel_date,expected_period_start,expected_period_end,group_matching_status,journey_preference').in('status',['NEW_REQUEST','CONTACTED','DETAILS_PENDING','PAYMENT_PENDING','PAYMENT_RECEIVED','CONFIRMED','PREPARING','ACTIVE']).order('created_at',{ascending:false}).limit(200),
       s.from('group_members').select('id,group_id,booking_id,guest_count').limit(300),
       s.from('hosts').select('id,name').eq('status','AVAILABLE').order('name').limit(100),
@@ -68,8 +70,9 @@ export default async function GroupsPage(){
     bookings=(b.data||[]).filter((x:any)=>!grouped.has(x.id)&&x.journey_preference!=='PRIVATE'&&x.group_matching_status!=='PRIVATE_JOURNEY');
   }catch(e){error=e instanceof Error?e.message:'Unable to load groups.'}
 
-  const pending=canManage?bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED'&&Number(x.guest_count||0)<5&&x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
-  const suggestions=suggest(pending);
+  const pending=canManage?bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED'&&x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
+  const ramadanPackageIds=new Set(packages.filter((p:any)=>p.slug==='ramadan-umrah').map((p:any)=>p.id));
+  const suggestions=suggest(pending,ramadanPackageIds);
   const packageName=(id:string)=>packages.find((p:any)=>p.id===id)?.name||'—';
   const period=(x:any)=>x.expected_travel_date||x.expected_period_start||x.expected_period_end||'—';
 
@@ -83,7 +86,7 @@ export default async function GroupsPage(){
         <div>
           <div className="eyebrow text-gold">التجميع الذكي</div>
           <h2 className="serif mt-2 text-3xl text-forest">طلبات تحتاج إلى ضم لمجموعة</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">أي حجز أقل من 5 ضيوف يظهر هنا. النظام يقترح حجوزات متوافقة لتكوين مجموعة لا تتجاوز 8 ضيوف. لا يتم الضم تلقائيًا.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/65">تظهر هنا الحجوزات المؤكدة والمدفوعة غير المسندة إلى مجموعة. يقترح النظام تجميعها وفق موعد السفر لتكوين مجموعات من 6 إلى 9 ضيوف لرمضان أو حتى 8 للباقات الأخرى. لا يتم الضم تلقائيًا.</p>
         </div>
         <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-forest">{pending.length} طلب</div>
       </div>
@@ -111,7 +114,7 @@ export default async function GroupsPage(){
       </div>
     </div>}
 
-    {canManage&&<><GroupForm packages={packages} hosts={hosts} hotels={hotels}/><GroupMemberForm groups={groups.map((r:any)=>({id:r.id,group_id:r.group_id}))} bookings={bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED')}/></>}
+    {canManage&&<GroupForm packages={packages} hosts={hosts} hotels={hotels}/>}{canAssignMembers&&<GroupMemberForm groups={groups.map((r:any)=>({id:r.id,group_id:r.group_id}))} bookings={bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED')}/>}
     {error&&<div className="mt-6 border border-red-200 bg-red-50 p-4">{error}</div>}
 
     <div className="card mt-6 overflow-x-auto"><table className="w-full min-w-[1100px] text-left text-sm"><thead><tr>{(locale==='ar'?['المجموعة','موعد الانطلاق','الباقة','الفترة','السعة','المنسق المسؤول','المضيف','الفنادق','الحالة']:['Group','Departure','Package','Period','Capacity','Coordinator','Host','Hotels','Status']).map(h=><th key={h} className="px-4 py-4">{h}</th>)}</tr></thead><tbody>
