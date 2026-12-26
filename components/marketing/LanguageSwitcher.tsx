@@ -3,6 +3,7 @@ import {usePathname, useRouter} from 'next/navigation';
 import {useState} from 'react';
 import {locales} from '@/lib/i18n';
 import type {Locale} from '@/lib/i18n';
+import {trackEvent} from '@/lib/analytics';
 
 function routeForLocale(pathname: string, locale: Locale) {
   const clean = pathname.replace(/^\/(so|ar)(?=\/|$)/, '') || '/';
@@ -15,6 +16,7 @@ export function LanguageSwitcher({locale='en'}:{locale?:Locale}){
   const[s,setS]=useState(locale);
   function change(v:Locale){
     setS(v);
+    trackEvent('language_selected',{language:v,previous_language:locale,page_path:pathname});
     document.cookie=`he_locale=${v};path=/;max-age=31536000;samesite=lax`;
     router.push(routeForLocale(pathname,v));
     router.refresh();

@@ -1,5 +1,5 @@
 import {NextResponse} from 'next/server';
-import {getSupabaseAdmin} from '@/lib/supabase/server';
+import {getSupabaseAdmin, getSupabasePublicServer} from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -19,8 +19,66 @@ const RESERVED_BOOKING_STATUSES = ['CONFIRMED', 'PAYMENT_RECEIVED', 'PREPARING',
 
 export async function GET(req: Request) {
   try {
-    // Read only explicitly public departure fields with the server-side client.
-    // The service key never leaves this route; private booking data is not returned.
+    // Preview deployments may not have a privileged database key. In that case,
+    // use only the public Supabase role and the existing public RLS policies.
+    // This path intentionally withholds all booking/request counts and seat totals.
+    const hasAdminKey = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY);
+    if (process.env.VERCEL_ENV === 'preview' && !hasAdminKey) {
+      const publicSupabase = getSupabasePublicServer();
+      const url = new URL(req.url);
+      const packageSlug = url.searchParams.get('package');
+      let packageId: string | null = null;
+
+      if (packageSlug) {
+        const { data: pkg, error: packageError } = await publicSupabase
+          .from('packages').select('id,active').eq('slug', packageSlug).maybeSingle();
+        if (packageError || !pkg?.active) {
+          return NextResponse.json({ departures: [] }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+        }
+        packageId = pkg.id;
+      }
+
+      let publicDepartureQuery = publicSupabase
+        .from('departures')
+        .select('id,departure_date,duration_nights,group_size,status,public_label,package_id,seasonal_key,hijri_departure_label,expected_return_date,request_enabled')
+        .eq('status', 'OPEN')
+        .eq('request_enabled', true)
+        .gte('departure_date', riyadhToday())
+        .order('departure_date', { ascending: true });
+
+      if (packageId) publicDepartureQuery = publicDepartureQuery.eq('package_id', packageId);
+      if (packageSlug === 'ramadan-umrah') {
+        publicDepartureQuery = publicDepartureQuery.eq('seasonal_key', 'ramadan-1448');
+      } else {
+        publicDepartureQuery = publicDepartureQuery.is('seasonal_key', null).not('package_id', 'is', null);
+      }
+
+      const { data, error } = await publicDepartureQuery;
+      if (error) {
+        console.error('public_departures_preview_query_failed', error);
+        return NextResponse.json({ error: 'Unable to load departure dates.' }, {
+          status: 500,
+          headers: { 'Cache-Control': 'no-store, max-age=0' },
+        });
+      }
+
+      const departures = (data ?? []).map((departure) => ({
+        ...departure,
+        reserved_guests: null,
+        groups_filled: null,
+        available_seats: null,
+        remaining_total_seats: null,
+        capacity_per_group: Number(departure.group_size || 8),
+        availability_label: 'Open for requests',
+      }));
+
+      return NextResponse.json({ departures }, {
+        headers: { 'Cache-Control': 'no-store, max-age=0' },
+      });
+    }
+
+    // Production uses the privileged server key to calculate capacity from private
+    // bookings and requests. Never expose those counts or the key to public clients.
     const adminSupabase = getSupabaseAdmin();
     const today = riyadhToday();
     const url = new URL(req.url);
@@ -43,7 +101,7 @@ export async function GET(req: Request) {
       departureQuery = departureQuery.eq('seasonal_key', 'ramadan-1448').eq('request_enabled', true);
     } else {
       // The standard journey form must never receive seasonal departures.
-      departureQuery = departureQuery.is('seasonal_key', null);
+      departureQuery = departureQuery.is('seasonal_key', null).eq('request_enabled', true).not('package_id', 'is', null);
     }
     const { data: departures, error } = await departureQuery;
 
