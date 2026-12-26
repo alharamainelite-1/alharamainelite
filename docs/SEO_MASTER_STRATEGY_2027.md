@@ -150,6 +150,7 @@ Population data is a market-sizing signal only. It is not search demand and not 
 | Market / geography | Evidence | Definition and limitation | SEO decision |
 |---|---|---|---|
 | Hennepin County, Minnesota | 38,588 Somali alone or in combination in 2020 Census detailed race data | County geography, not Minneapolis city; 2020 Census | Strong demographic support for Minneapolis–St Paul market; query demand still unverified |
+| Ramsey County / St Paul; Stearns County / St Cloud; Anoka County / Columbia Heights; Olmsted County / Rochester; King County / Seattle; Franklin County / Columbus | 2024 ACS DP05 detailed race tables expose a Somali category for these county/city geographies, but exact counts were not extracted in this pass | ACS 5-year estimates are survey estimates; counties are not the same as city boundaries; count and margin of error must be captured before comparison | Demographic evidence partially verified; city-specific counts Not Verified; no city-page approval yet |
 | England and Wales | 176,645 people identified as Somali in Census 2021 | ONS definition includes ethnic group, national identity, or both; not the same as Somalia-born | Strong national evidence |
 | London | 62.4% of Somali-identified residents in England and Wales were in London; Brent represented 6.6% | ONS Census 2021 distribution | Prioritize London/Brent for local content testing |
 | Birmingham, Bristol, Manchester, Leicester | ONS identifies these as notable concentrations outside London | ONS report distribution; avoid treating the cited percentages as city population shares | Candidate locations for demand validation |
@@ -163,6 +164,7 @@ Population data is a market-sizing signal only. It is not search demand and not 
 ### Official / primary sources
 
 1. US Census Bureau, 2020 Census DHC-A detailed Sub-Saharan African groups: https://www.census.gov/library/stories/2023/10/2020-census-dhc-a-black-population.html — accessed 26 Dec 2026; US county geography; detailed race alone or in combination; Hennepin County count.
+1a. US Census Bureau, 2024 ACS DP05 detailed race profiles: https://data.census.gov/table/ACSDP5Y2024.DP05 — accessed 26 Dec 2026; use the 5-year table and record estimate, margin of error, county/city geography, and table universe separately for Ramsey, Stearns, Anoka, Olmsted, King and Franklin Counties.
 2. Office for National Statistics, Somali populations, England and Wales: https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/ethnicity/articles/somalipopulationsenglandandwales/census2021 — accessed 26 Dec 2026; Census 2021; ethnic group/national identity definition and local distribution.
 3. City of Toronto, CreateTO report on Somali Centre: https://www.toronto.ca/legdocs/mmis/2024/ra/bgrd/backgroundfile-242932.pdf — accessed 26 Dec 2026; report dated 2 Feb 2024; cites 2021 Census and distinguishes Toronto city from broader Ontario context.
 4. Statistics Canada Census 2021 table 98-10-0356-01: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810035601 — use for direct extraction and validation of CMA origin counts before publishing.
