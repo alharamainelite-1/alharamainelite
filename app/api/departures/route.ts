@@ -43,7 +43,7 @@ export async function GET(req: Request) {
       departureQuery = departureQuery.eq('seasonal_key', 'ramadan-1448').eq('request_enabled', true);
     } else {
       // The standard journey form must never receive seasonal departures.
-      departureQuery = departureQuery.is('seasonal_key', null);
+      departureQuery = departureQuery.is('seasonal_key', null).eq('request_enabled', true).not('package_id', 'is', null);
     }
     const { data: departures, error } = await departureQuery;
 
