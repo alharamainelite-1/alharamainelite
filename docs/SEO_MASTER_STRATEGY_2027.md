@@ -192,7 +192,7 @@ Because this plan begins on 26 December 2026, the January campaign window is imm
 - Ramadan: ramadan_page_view, ramadan_package_view, ramadan_departure_date_selected, ramadan_journey_request_started, ramadan_journey_request_submitted.
 - General: whatsapp_click, language_selected.
 
-Existing code already emitted ramadan_package_view, WhatsApp events, and legacy Ramadan event names. This branch adds the exact requested Ramadan event names and retains legacy event names to avoid breaking historic reporting. It adds language_selected.
+Existing code already emitted ramadan_package_view, general whatsapp_click events in the site header/footer, and legacy ramadan_whatsapp_click on the Ramadan CTA. This branch adds the exact requested Ramadan event names, retains legacy event names to avoid breaking historic reporting, adds general whatsapp_click to the Ramadan CTA, and adds language_selected.
 
 The general journey request form previously included city and country fields in GA4 request_submitted and generate_lead payloads. This branch removes those fields. Never send name, email, phone, passport, notes, or other guest form fields to GA4. Event parameters should be limited to campaign, landing path, language, package, guest count, departure ID, travel mode, and aggregate total where appropriate.
 
