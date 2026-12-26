@@ -50,6 +50,7 @@ The requested /january-umrah-2027 route does not currently exist. It is not crea
 | Ramadan form had legacy event names | Verified in source | Added required campaign event names while retaining legacy event names |
 | Language switcher did not emit language_selected | Verified in source | Added event |
 | General request form sent city/country fields to GA4 | Verified in source | Removed those fields from analytics payloads |
+| Homepage and public standard-departure API could include OPEN placeholder rows with request_enabled=false and no package_id | Verified in source + read-only DB check | Updated both queries to expose only request-enabled rows linked to a package |
 | GA4 property ownership / live data | Not verified | Correct GA4 connection required |
 | Search Console performance for this domain | Not verified | Correct property connection required |
 | Public production page rendering and Core Web Vitals | Pending | Run browser/PageSpeed and URL inspection after PR deployment |
@@ -90,7 +91,7 @@ Expected travel dates (not guarantees):
 
 ### January 2027
 
-No management-approved January campaign price, inclusions, availability, or departure promise was provided in this brief. Do not publish those claims. Existing generic January departure rows in the database are not, by themselves, approval for a January SEO package offer.
+No management-approved January campaign price, inclusions, availability, or departure promise was provided in this brief. Do not publish those claims. A read-only database check found four January 2027 departure rows marked OPEN, but all four have request_enabled = false and package_id = null. The homepage and general departures API previously did not filter these fields, so they could surface as misleading date options. This branch now requires request_enabled = true and a non-null package_id in both places; no database rows were changed.
 
 ## 4. Keyword research register
 
@@ -212,6 +213,7 @@ The general journey request form previously included city and country fields in 
 - Language switcher emits language_selected.
 - Ramadan form emits the exact campaign event names while preserving legacy events.
 - General journey analytics no longer send city or country form fields.
+- Homepage and standard public departures API now exclude OPEN placeholders that are not request-enabled or linked to an active package.
 
 Do not change existing canonical URL structure or add redirects. Review any page-specific metadata override that bypasses the shared helper before merging.
 
