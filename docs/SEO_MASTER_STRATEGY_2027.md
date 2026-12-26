@@ -11,7 +11,7 @@
 1. Prioritize the existing Ramadan page at /ramadan-umrah and its Somali counterpart at /so/ramadan-umrah. Do not create duplicate Ramadan country pages before Search Console, GA4, and lead data are available.
 2. Do not publish January 2027 commercial claims or create a public January offer page until management approves the package, inclusions, dates, and availability. An internal draft can be prepared.
 3. Keep the English homepage as the default entry point. Keep Arabic UI routes functional but exclude them from the SEO sitemap and mark their metadata noindex,follow; do not remove the Arabic interface.
-4. Do not create more city pages. The repository already contains 35 city routes generated from one shared template. Validate demand, usefulness, and conversion value before expanding or investing further.
+4. Do not create more city pages. The repository already contains 35 city routes generated from one shared template. Leave the existing routes unchanged for now; do not noindex, consolidate, or remove them until the correct Search Console and commercial data can show whether any already perform. Validate demand, usefulness, and conversion value before expanding or investing further.
 5. Do not use demographic population figures as a proxy for keyword demand. All keyword search volumes and difficulty values remain Not Verified until Google Ads Keyword Planner, Search Console, or another reputable keyword dataset is connected.
 6. Keep the Ramadan booking process explicit: a request is not a confirmed booking; management reviews the request and coordinates flights, visa eligibility/approval, accommodation, payment, and final confirmation.
 
