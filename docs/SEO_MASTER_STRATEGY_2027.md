@@ -207,7 +207,12 @@ Because this plan begins on 26 December 2026, the January campaign window is imm
 | 20–31 Jan 2027 | Ramadan | FAQ refresh based on real customer questions | Decision | Submit request | Use anonymized real questions only |
 | After each departure / journey | Evergreen | Guest experience and review collection | Trust / decision | Read verified reviews | Publish only with consent and verification |
 
-## 8. Editorial assets prepared\n\n- `docs/JANUARY_UMRAH_2027_CONTENT_DRAFT.md`: internal-only January planning page draft; publication hold until management approves commercial details.\n- `docs/RAMADAN_CONTENT_DRAFTS_2027.md`: three English Ramadan article drafts covering group organization, preparation for Somali families abroad, and the Jeddah Somali Market experience. Somali versions remain pending native review. These are editorial drafts, not public routes.\n\n## 9. Conversion and analytics implementation
+## 8. Editorial assets prepared
+
+- `docs/JANUARY_UMRAH_2027_CONTENT_DRAFT.md`: internal-only January planning page draft; publication hold until management approves commercial details.
+- `docs/RAMADAN_CONTENT_DRAFTS_2027.md`: three English Ramadan article drafts covering group organization, preparation for Somali families abroad, and the Jeddah Somali Market experience. Somali versions remain pending native review. These are editorial drafts, not public routes.
+
+## 9. Conversion and analytics implementation
 
 ### Required events
 
