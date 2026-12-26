@@ -55,6 +55,7 @@ The requested /january-umrah-2027 route does not currently exist. It is not crea
 | Search Console performance for this domain | Not verified | Correct property connection required |
 | Public production page rendering and Core Web Vitals | Pending | Run browser/PageSpeed and URL inspection after PR deployment |
 | Indexing status in Google | Not verified | Verify through the correct Search Console property |
+| Vercel runtime error on /api/departures | Partially verified | 3 occurrences in the last 7 days, PGRST303 'JWT issued at future' (last seen 23 Dec 2026); investigate token/server clock and re-test after deployment |
 
 ### Data-access blocker
 
@@ -236,6 +237,10 @@ The general journey request form previously included city and country fields in 
 - Homepage and standard public departures API now exclude OPEN placeholders that are not request-enabled or linked to an active package.
 
 Do not change existing canonical URL structure or add redirects. Review any page-specific metadata override that bypasses the shared helper before merging.
+
+### Runtime monitoring finding
+
+Vercel runtime error aggregation for the previous 7 days showed three failures across three users on /api/departures: PGRST303, message 'JWT issued at future', last observed 23 Dec 2026. This is not a keyword or content issue and is not changed by the SEO PR. Re-test the public departures endpoint after the preview/production deployment and investigate server-token clock skew or Supabase auth timing if it recurs.
 
 ## 10. Keyword and market research next steps
 
