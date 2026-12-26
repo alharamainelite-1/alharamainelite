@@ -56,7 +56,7 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
   const t=adminText[locale];
   const canManage=['SUPER_ADMIN','OPERATIONS_MANAGER','OPERATIONS_SUPERVISOR'].includes(staff.profile.role);
   const canAssignMembers=['SUPER_ADMIN','OPERATIONS_MANAGER'].includes(staff.profile.role);
-  let groups:any[]=[];let packages:any[]=[];let bookings:any[]=[];let members:any[]=[];let hosts:any[]=[];let hotels:any[]=[];let coordinators:any[]=[];let error='';
+  let groups:any[]=[];let packages:any[]=[];let bookings:any[]=[];let members:any[]=[];let hosts:any[]=[];let hotels:any[]=[];let coordinators:any[]=[];let bookingCount=0;let error='';
   try{
     const s=getSupabaseAdmin();
     const [g,p,b,m,h,ht]=await Promise.all([
@@ -70,13 +70,13 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
     const {data:coordinatorRows,error:coordinatorError}=await s.from('profiles').select('id,full_name').eq('role','JOURNEY_COORDINATOR').order('full_name').limit(100);
     const dbError=g.error||p.error||b.error||m.error||h.error||ht.error||coordinatorError;
     if(dbError)throw dbError;
-    groups=g.data||[];packages=p.data||[];members=m.data||[];hosts=h.data||[];hotels=ht.data||[];coordinators=coordinatorRows||[];
+    groups=g.data||[];packages=p.data||[];members=m.data||[];hosts=h.data||[];hotels=ht.data||[];coordinators=coordinatorRows||[];bookingCount=b.count||0;
     const grouped=new Set(members.map((x:any)=>x.booking_id));
     bookings=(b.data||[]).filter((x:any)=>!grouped.has(x.id)&&x.journey_preference!=='PRIVATE'&&x.group_matching_status!=='PRIVATE_JOURNEY');
   }catch(e){error=e instanceof Error?e.message:'Unable to load groups.'}
 
   const pending=canManage?bookings.filter((x:any)=>x.group_matching_status!=='GROUPED'&&x.group_matching_status!=='PRIVATE_JOURNEY'):[];
-  const pendingPageCount=Math.max(1,Math.ceil(Number((b as any)?.count||0)/pendingPageSize));
+  const pendingPageCount=Math.max(1,Math.ceil(Number(bookingCount||0)/pendingPageSize));
   const ramadanPackageIds=new Set(packages.filter((p:any)=>p.slug==='ramadan-umrah').map((p:any)=>p.id));
   const suggestions=suggest(pending,ramadanPackageIds);
   const packageName=(id:string)=>packages.find((p:any)=>p.id===id)?.name||'—';
