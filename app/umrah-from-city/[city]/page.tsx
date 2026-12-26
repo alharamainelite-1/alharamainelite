@@ -16,7 +16,7 @@ export async function generateMetadata({params}:{params:Promise<{city:string}>})
   const canonicalPath=localizedPath(path, locale);
   const localizedTitle=locale==='ar'?`العمرة من ${city.city} للمسلمين الصوماليين`:locale==='so'?`Cumro ka socota ${city.city} ee Muslimiinta Soomaalida`:city.title;
   const localizedDescription=locale==='ar'?`خطط لرحلة عمرة راقية ضمن مجموعة صغيرة للمسلمين الصوماليين المقيمين في ${city.city}. أسعار واضحة ودعم شخصي.`:locale==='so'?`Qorshee safar Cumro oo koox yar ah oo loogu talagalay Muslimiinta Soomaalida ku nool ${city.city}, leh qiime cad iyo taageero gaar ah.`:city.description;
-  return {title:localizedTitle,description:localizedDescription,alternates:{canonical:`${SITE_URL}${canonicalPath}`,languages:{...hreflangAlternates(path)}},openGraph:{title:localizedTitle,description:localizedDescription,url:`${SITE_URL}${canonicalPath}`,type:'website',images:[{url:`${SITE_URL}/brand/alharamainelite-logo.png`}]},robots:{index:true,follow:true}};
+  return {title:localizedTitle,description:localizedDescription,alternates:{canonical:`${SITE_URL}${canonicalPath}`,languages:{...hreflangAlternates(path)}},openGraph:{title:localizedTitle,description:localizedDescription,url:`${SITE_URL}${canonicalPath}`,type:'website',images:[{url:`${SITE_URL}/brand/alharamainelite-logo.png`}]},robots:{index:locale!=='ar',follow:true}};
 }
 
 const text={
