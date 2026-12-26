@@ -268,6 +268,7 @@ The general journey request form previously included city and country fields in 
 ## 11. Technical SEO changes in this branch
 
 - Sitemap now emits English and Somali URLs for core routes and city routes; Arabic interface routes remain accessible but are no longer listed as SEO sitemap URLs.
+- Separate `/sitemap-en.xml` and `/sitemap-so.xml` files are generated from the same route inventory and listed in `robots.txt`; the existing combined `/sitemap.xml` is retained for compatibility.
 - Hreflang alternates now expose English, Somali, and x-default only.
 - Arabic interface routes are set to noindex,follow at the root layout level and in the shared SEO metadata helper; the city route's custom metadata follows the same rule.
 - Ramadan English and Somali metadata and H1 headings now explicitly identify the Somali audience.
