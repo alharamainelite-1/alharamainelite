@@ -1,0 +1,256 @@
+# ALHARAMAIN ELITE — SEO Master Strategy 2027
+
+**Status:** Working strategy / evidence register  
+**Prepared:** 26 December 2026 (Asia/Riyadh)  
+**Repository:** alharamainelite-1/alharamainelite  
+**Production domain:** https://www.alharamainelite.com  
+**SEO languages:** English (80%) and Somali (20%). Arabic remains a supported interface language, not an SEO campaign language.
+
+## 1. Executive decisions
+
+1. Prioritize the existing Ramadan page at /ramadan-umrah and its Somali counterpart at /so/ramadan-umrah. Do not create duplicate Ramadan country pages before Search Console, GA4, and lead data are available.
+2. Do not publish January 2027 commercial claims or create a public January offer page until management approves the package, inclusions, dates, and availability. An internal draft can be prepared.
+3. Keep the English homepage as the default entry point. Keep Arabic UI routes functional but exclude them from the SEO sitemap and mark their metadata noindex,follow; do not remove the Arabic interface.
+4. Do not create more city pages. The repository already contains 35 city routes generated from one shared template. Validate demand, usefulness, and conversion value before expanding or investing further.
+5. Do not use demographic population figures as a proxy for keyword demand. All keyword search volumes and difficulty values remain Not Verified until Google Ads Keyword Planner, Search Console, or another reputable keyword dataset is connected.
+6. Keep the Ramadan booking process explicit: a request is not a confirmed booking; management reviews the request and coordinates flights, visa eligibility/approval, accommodation, payment, and final confirmation.
+
+## 2. Existing project audit
+
+### Architecture and deployment
+
+- Next.js application, TypeScript, Supabase database, Vercel hosting.
+- Existing GitHub repository: https://github.com/alharamainelite-1/alharamainelite.
+- Production Vercel deployment was returned as READY, target production, with aliases for www.alharamainelite.com and alharamainelite.com.
+- Vercel reports the apex domain redirects to www.alharamainelite.com using HTTP 308. Both domain records are verified.
+- Production deployment commit observed: 27b750964db611bb7fc341b8f261042c70d1569f.
+- GitHub combined commit status returned Vercel success. This is not a substitute for a fresh PR build or browser QA.
+
+### Existing SEO routes
+
+Existing relevant routes include:
+- /, /packages, /packages/signature, /packages/elite
+- /ramadan-umrah
+- /umrah-from-usa, /umrah-from-uk, /umrah-from-canada, /umrah-from-australia, /umrah-from-europe
+- /umrah-from-city and 35 city detail routes
+- /guides and diaspora guide articles
+
+The requested /january-umrah-2027 route does not currently exist. It is not created or published in this change set.
+
+### Existing technical findings
+
+| Finding | Status | Action |
+|---|---|---|
+| English and Somali localization exists | Verified | Preserve |
+| Arabic UI exists | Verified | Preserve UI; no Arabic SEO campaign |
+| Sitemap included Arabic core routes | Verified in source | Updated in this branch to list English and Somali only |
+| Hreflang helper included Arabic | Verified in source | Updated in this branch to expose English and Somali alternates only |
+| Arabic routes inherited indexable metadata | Verified in source | Updated common metadata and city metadata to noindex Arabic UI routes |
+| Ramadan title did not explicitly name Somali audience | Verified in source | Updated English and Somali Ramadan title/description |
+| Ramadan form had legacy event names | Verified in source | Added required campaign event names while retaining legacy event names |
+| Language switcher did not emit language_selected | Verified in source | Added event |
+| General request form sent city/country fields to GA4 | Verified in source | Removed those fields from analytics payloads |
+| GA4 property ownership / live data | Not verified | Correct GA4 connection required |
+| Search Console performance for this domain | Not verified | Correct property connection required |
+| Public production page rendering and Core Web Vitals | Pending | Run browser/PageSpeed and URL inspection after PR deployment |
+| Indexing status in Google | Not verified | Verify through the correct Search Console property |
+
+### Data-access blocker
+
+- GSC Wizard connection was not available for ALHARAMAIN ELITE because the account reported an expired trial / no active subscription.
+- The available Windsor.ai Search Console connector exposed only sc-domain:dukaanso.app, not ALHARAMAIN ELITE. No data from that unrelated property was used.
+- No verified GA4 property connection for ALHARAMAIN ELITE was available.
+- Consequently, impressions, clicks, CTR, positions, organic sessions, conversion rate, and real query demand are Not Verified.
+
+## 3. Approved commercial facts
+
+### Ramadan 1448 AH / 2027
+
+- Price: USD 3,950 per guest.
+- Duration: 13 days / 12 nights.
+- International flights included.
+- Umrah visa arrangements included, subject to eligibility and approval.
+- Private vehicle transportation throughout the included itinerary.
+- Local SIM or eSIM included.
+- Jeddah experience includes a visit to the Somali Market.
+- Group size: 6–9 guests.
+- A customer may submit a request for 1–9 guests. Management manually combines compatible confirmed and paid bookings into groups.
+- Multiple independent groups may depart on the same date. Nine guests in one group does not close a departure.
+- Management manually creates/assigns groups. Do not automatically turn small bookings into private journeys or combine different packages/dates.
+- A journey request is not confirmation, a ticket, or a visa approval.
+
+Expected travel dates (not guarantees):
+| Departure | Expected return |
+|---|---|
+| 1 Ramadan — 8 February 2027 | 20 February 2027 |
+| 10 Ramadan — 17 February 2027 | 1 March 2027 |
+| 20 Ramadan — 27 February 2027 | 11 March 2027 |
+
+**Database check (read-only, 26 Dec 2026):** Supabase project vpeagpnsljoaaafrtbed contains three open Ramadan rows under seasonal_key = 'ramadan-1448', with the above departure and expected return dates and group_size = 9. No rows were returned for the literal key 'ramadan-umrah'; the actual stored key is 'ramadan-1448'. The public form API mapping should be checked before release to ensure it resolves the intended seasonal rows. No booking/customer data was queried.
+
+### January 2027
+
+No management-approved January campaign price, inclusions, availability, or departure promise was provided in this brief. Do not publish those claims. Existing generic January departure rows in the database are not, by themselves, approval for a January SEO package offer.
+
+## 4. Keyword research register
+
+**Measurement rule:** all volumes, trends, and keyword difficulty values below are Not Verified. Intent is a strategic classification based on wording and visible public search results, not measured volume. Public SERP review found travel providers explicitly positioning Somali-speaking or Somali-group Umrah journeys, which supports relevance of Somali-specific language but does not establish volume.
+
+### English clusters
+
+| Cluster | Candidate phrases | Intent | Recommended URL | Volume / KD |
+|---|---|---|---|---|
+| Core Somali Umrah | Umrah for Somalis; Umrah packages for Somali Muslims; Somali Umrah travel agency; Somali Umrah group; Umrah for Somali families; premium Umrah for Somalis | Commercial / transactional | /, /packages | Not Verified |
+| Ramadan 2027 | Somali Ramadan Umrah 2027; Ramadan Umrah package for Somalis; Somali Ramadan Umrah group; Ramadan Umrah for Somali families; premium Ramadan Umrah for Somalis | Transactional | /ramadan-umrah | Not Verified |
+| Ramadan from country | Ramadan Umrah from USA for Somalis; Ramadan Umrah from UK for Somalis; Ramadan Umrah from Canada for Somalis; Ramadan Umrah from Norway for Somalis; Ramadan Umrah from Australia for Somalis | Transactional / local planning | Existing country pages only after content and data review; otherwise section on Ramadan page | Not Verified |
+| January 2027 | Somali January Umrah 2027; January Umrah package for Somalis; January Umrah for Somali families; winter Umrah for Somalis | Commercial / seasonal | Draft only: /january-umrah-2027 | Not Verified; commercial approval pending |
+| City modifiers | Somali Umrah from Minneapolis; Somali Umrah from St Paul; Somali Umrah from Columbus Ohio; Somali Umrah from Seattle; Somali Umrah from London; Somali Umrah from Birmingham; Somali Umrah from Toronto; Somali Umrah from Edmonton; Somali Umrah from Ottawa; Somali Umrah from Oslo; Somali Umrah from Melbourne | Local transactional | Existing city pages only after validation | Not Verified |
+
+### Somali clusters — provisional wording requiring native review
+
+| Cluster | Candidate phrases | Intent | Recommended URL | Validation |
+|---|---|---|---|---|
+| General | Cumrada Soomaalida; Safarka Cumrada Soomaalida; Kooxda Cumrada Soomaalida; Cumrada qoysaska Soomaaliyeed | Commercial / informational | /, /so/ramadan-umrah | Not Verified; native review pending |
+| Package | Xirmada Cumrada Soomaalida; Xirmada Cumrada ee Soomaalida | Commercial | /so/ramadan-umrah | Not Verified; native review pending |
+| January | Cumrada Janaayo 2027; Xirmada Cumrada Janaayo | Seasonal commercial | Internal draft only | Not Verified; management approval pending |
+| Ramadan | Cumrada Ramadaanka 2027; Xirmada Cumrada Ramadaanka ee Soomaalida; Safarka Cumrada Ramadaanka | Seasonal transactional | /so/ramadan-umrah | Not Verified; native review pending |
+
+Do not repeat “Somali” unnaturally in every paragraph. Use it in titles, headings, intros, FAQs, and local context only where it clarifies the intended audience.
+
+### Keyword data collection template
+
+For each term, capture: exact query; language; country/city; source; date accessed; data period; average monthly searches; trend/seasonality; competition or difficulty; intent; landing URL; and confidence. If the source does not provide a field, enter Not Verified rather than estimating.
+
+## 5. Geographic evidence register
+
+Population data is a market-sizing signal only. It is not search demand and not booking demand.
+
+| Market / geography | Evidence | Definition and limitation | SEO decision |
+|---|---|---|---|
+| Hennepin County, Minnesota | 38,588 Somali alone or in combination in 2020 Census detailed race data | County geography, not Minneapolis city; 2020 Census | Strong demographic support for Minneapolis–St Paul market; query demand still unverified |
+| England and Wales | 176,645 people identified as Somali in Census 2021 | ONS definition includes ethnic group, national identity, or both; not the same as Somalia-born | Strong national evidence |
+| London | 62.4% of Somali-identified residents in England and Wales were in London; Brent represented 6.6% | ONS Census 2021 distribution | Prioritize London/Brent for local content testing |
+| Birmingham, Bristol, Manchester, Leicester | ONS identifies these as notable concentrations outside London | ONS report distribution; avoid treating the cited percentages as city population shares | Candidate locations for demand validation |
+| Toronto CMA | 24,760 Somali ethnic/cultural origin in 2021, per Statistics Canada table as summarized by a secondary data explainer; City of Toronto report separately cites 19,810 for City of Toronto | CMA vs municipal boundary; multiple-response origin definition | Strong candidate; reconcile city/CMA before publishing a figure |
+| Edmonton CMA | 11,610 Somali origin in 2021 | CMA, not municipal city; secondary explainer references Statistics Canada table 98-10-0356-01 | Strong candidate |
+| Ottawa–Gatineau CMA | 11,070 Somali origin in 2021 | CMA crosses municipal and provincial boundaries; secondary explainer references Statistics Canada table 98-10-0356-01 | Candidate; validate exact Ottawa-only figure |
+| Norway | 27,769 Somalia-background immigrants and 16,975 Norwegian-born with immigrant parents in 2026 | National SSB categories; do not sum or compare with city-only counts without confirming definitions | Oslo is a candidate; get Oslo-specific current table before city page |
+| Greater Melbourne | 4,229 Somalia-born residents in 2021; 9,931 Somali ancestry responses | ABS Greater Capital City Statistical Area; birthplace and ancestry are different measures | Demographic support for Melbourne; demand unverified |
+| Sweden / Denmark / Netherlands / Finland | National-level evidence is partial and not yet harmonized | Definitions and city distributions need official table extraction | Research only; no new landing pages yet |
+
+### Official / primary sources
+
+1. US Census Bureau, 2020 Census DHC-A detailed Sub-Saharan African groups: https://www.census.gov/library/stories/2023/10/2020-census-dhc-a-black-population.html — accessed 26 Dec 2026; US county geography; detailed race alone or in combination; Hennepin County count.
+2. Office for National Statistics, Somali populations, England and Wales: https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/ethnicity/articles/somalipopulationsenglandandwales/census2021 — accessed 26 Dec 2026; Census 2021; ethnic group/national identity definition and local distribution.
+3. City of Toronto, CreateTO report on Somali Centre: https://www.toronto.ca/legdocs/mmis/2024/ra/bgrd/backgroundfile-242932.pdf — accessed 26 Dec 2026; report dated 2 Feb 2024; cites 2021 Census and distinguishes Toronto city from broader Ontario context.
+4. Statistics Canada Census 2021 table 98-10-0356-01: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810035601 — use for direct extraction and validation of CMA origin counts before publishing.
+5. Statistics Norway, immigrants and Norwegian-born to immigrant parents: https://www.ssb.no/en/innvandring-og-innvandrere/faktaside/innvandring — accessed 26 Dec 2026; 2026 national country-background figures.
+6. Australian Bureau of Statistics, Greater Melbourne 2021 Country of Birth QuickStats: https://www.abs.gov.au/census/find-census-data/quickstats/2021/9224_2GMEL — accessed 26 Dec 2026; Greater Capital City Statistical Area; birthplace and ancestry are separate measures.
+
+## 6. Page-to-keyword map
+
+| Priority | Existing / proposed URL | Primary target | Action |
+|---|---|---|---|
+| P0 | / | Umrah for Somali Muslims abroad | Keep as English default; reinforce diaspora positioning |
+| P0 | /packages | Umrah packages for Somali Muslims | Preserve as package comparison hub |
+| P0 | /ramadan-umrah | Somali Ramadan Umrah package 2027 | Optimize existing page; one primary Ramadan conversion page |
+| P0 | /so/ramadan-umrah | Cumrada Ramadaanka ee Soomaalida 2027 | Native Somali review and conversion QA |
+| P1 | /umrah-from-usa | Umrah from USA for Somali Muslims | Retain existing route; no duplicate Ramadan-USA page yet |
+| P1 | /umrah-from-uk | Umrah from UK for Somali Muslims | Retain existing route; no duplicate Ramadan-UK page yet |
+| P1 | /umrah-from-canada | Umrah from Canada for Somali Muslims | Retain existing route; no duplicate Ramadan-Canada page yet |
+| P2 | /umrah-from-australia, /umrah-from-europe | Country/region planning for Somali Muslims | Review market evidence and page usefulness |
+| Draft only | /january-umrah-2027 | Somali January Umrah 2027 | Do not publish commercial claims until approved |
+| Hold expansion | /umrah-from-city/* (35 existing routes) | City-modified Somali Umrah queries | No new pages; validate Search Console demand and unique local value first |
+
+Avoid separate Ramadan country pages unless query and conversion data show distinct demand and the content can provide genuine market-specific help (departure airports, realistic routing guidance, local document considerations, language support, and clear next steps).
+
+## 7. Content calendar
+
+Because this plan begins on 26 December 2026, the January campaign window is imminent. A new page is unlikely to earn meaningful organic visibility in time without existing authority and query demand. Do not promise quick ranking.
+
+| Timing | Campaign | Content / asset | Funnel | CTA | Publication rule |
+|---|---|---|---|---|---|
+| 26–31 Dec 2026 | Ramadan | Improve Ramadan page title, description, internal links, FAQ and booking explanation | Transactional | Request Ramadan journey | Approved facts only |
+| 26–31 Dec 2026 | January | Internal draft: January Umrah for Somali families; winter planning checklist | Awareness / consideration | Contact team only if a confirmed offer exists | Do not publish price/date/inclusions until approved |
+| 1–7 Jan 2027 | Ramadan | How the Ramadan Umrah request and group process works | Consideration | Start request | Explain 1–9 request size and management-led group assignment |
+| 1–10 Jan 2027 | Ramadan | Ramadan Umrah preparation checklist for Somali families abroad | Awareness | Explore package | No unsupported visa guarantees |
+| 8–15 Jan 2027 | Ramadan | Flights, visa arrangements and what happens after your request | Consideration | Request / WhatsApp | Explain eligibility, approval and confirmation steps |
+| 10–20 Jan 2027 | Ramadan | Jeddah experience: visiting the Somali Market | Awareness / consideration | Explore Ramadan itinerary | Use genuine itinerary facts and original images |
+| 15–25 Jan 2027 | Ramadan | Ramadan Umrah from the UK, USA and Canada: planning questions | Consideration | Request journey | One useful page section, not three duplicate pages |
+| 20–31 Jan 2027 | Ramadan | FAQ refresh based on real customer questions | Decision | Submit request | Use anonymized real questions only |
+| After each departure / journey | Evergreen | Guest experience and review collection | Trust / decision | Read verified reviews | Publish only with consent and verification |
+
+## 8. Conversion and analytics implementation
+
+### Required events
+
+- January: january_page_view, january_journey_request_started, january_journey_request_submitted — pending because the public January page/form is not approved or implemented.
+- Ramadan: ramadan_page_view, ramadan_package_view, ramadan_departure_date_selected, ramadan_journey_request_started, ramadan_journey_request_submitted.
+- General: whatsapp_click, language_selected.
+
+Existing code already emitted ramadan_package_view, WhatsApp events, and legacy Ramadan event names. This branch adds the exact requested Ramadan event names and retains legacy event names to avoid breaking historic reporting. It adds language_selected.
+
+The general journey request form previously included city and country fields in GA4 request_submitted and generate_lead payloads. This branch removes those fields. Never send name, email, phone, passport, notes, or other guest form fields to GA4. Event parameters should be limited to campaign, landing path, language, package, guest count, departure ID, travel mode, and aggregate total where appropriate.
+
+### Verification still required
+
+- Confirm the correct GA4 property and measurement ID belong to ALHARAMAIN ELITE.
+- Use GA4 DebugView / Realtime after preview deployment to verify the exact event names and parameter payloads.
+- Verify that no PII is emitted.
+- Verify the ramadan-umrah public departures API maps to stored seasonal_key = 'ramadan-1448' rows. The database currently contains the three expected open dates under that stored key.
+- Do not create test bookings or mutate production customer records.
+
+## 9. Technical SEO changes in this branch
+
+- Sitemap now emits English and Somali URLs for core routes and city routes; Arabic interface routes remain accessible but are no longer listed as SEO sitemap URLs.
+- Hreflang alternates now expose English, Somali, and x-default only.
+- Arabic metadata routes are set to noindex,follow through the shared SEO metadata helper; the city route's custom metadata follows the same rule.
+- Ramadan English and Somali metadata now explicitly identify the Somali audience.
+- Language switcher emits language_selected.
+- Ramadan form emits the exact campaign event names while preserving legacy events.
+- General journey analytics no longer send city or country form fields.
+
+Do not change existing canonical URL structure or add redirects. Review any page-specific metadata override that bypasses the shared helper before merging.
+
+## 10. Keyword and market research next steps
+
+1. Restore access to the exact Search Console property sc-domain:alharamainelite.com or verified URL-prefix property.
+2. Connect the correct GA4 property for alharamainelite.com.
+3. Export 16 months of GSC query/page/country data. Filter terms containing Somali/Somalis/Somali Muslims and Umrah/Ramadan/January.
+4. Export GA4 organic landing pages and event counts; compare lead submissions and WhatsApp clicks by country, landing page, language, and campaign.
+5. Use Google Ads Keyword Planner for location-specific English and Somali keyword estimates. Record exact geography, language, date, and network settings. Mark unavailable metrics Not Verified.
+6. Review Google Trends as a relative index only, never as monthly search volume.
+7. Have a Somali-language editor review candidate phrases, page titles, FAQs, and the Somali Ramadan page for natural spelling, grammar, and intent.
+8. Extract official city-level demographic tables before adding population statements to pages.
+9. Only after the above, decide whether to keep, consolidate, or noindex existing city pages. Do not add more city routes before the evidence review.
+
+## 11. Outstanding blockers and acceptance criteria
+
+| Blocker | Needed | Acceptance criteria |
+|---|---|---|
+| GSC access | Active access to ALHARAMAIN ELITE property | Exported query/page/country performance for the correct domain |
+| GA4 access | Correct GA4 property connection | DebugView and reports show required events with no PII |
+| Keyword volume | Keyword Planner or reputable dataset | Each metric has source, date, geography, language and period |
+| Somali language review | Native Somali editor | Approved copy and keyword variants |
+| City route decision | Search + commercial data | Documented keep/consolidate/noindex decision for each route group |
+| January commercial offer | Management approval | Approved price, inclusions, travel dates, and availability before publication |
+| Production QA | PR preview and production checks | Build, lint, typecheck, URL, canonical, hreflang, form and mobile tests pass |
+
+## 12. Release checklist
+
+- [ ] Pull request reviewed and merged only after checks pass.
+- [ ] Vercel preview build succeeds.
+- [ ] npm run lint, npm run typecheck, and npm run build pass.
+- [ ] English default and Somali switch work.
+- [ ] Arabic UI still renders and is noindex.
+- [ ] Sitemap includes English and Somali only.
+- [ ] Canonicals are self-referential and hreflang pairs are reciprocal for English/Somali.
+- [ ] Ramadan dates, price, duration, inclusions, group rules and request disclaimer are accurate.
+- [ ] Public Ramadan API returns the three intended open departure dates.
+- [ ] Ramadan events appear in GA4 DebugView with no guest PII.
+- [ ] General form still submits; no test customer records are created.
+- [ ] Production deployment and URL Inspection are verified after release.
+
+---
+
+**Evidence policy:** This document deliberately does not invent search volumes, keyword difficulty, traffic, rankings, testimonials, bookings, or demographic estimates. All values not explicitly sourced above remain Not Verified.
