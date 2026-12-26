@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     ...localizedMetadata(path, locale, base),
     applicationName: siteConfig.name,
-    robots: { index: true, follow: true },
+    robots: locale === 'ar' ? { index: false, follow: true } : { index: true, follow: true },
     verification: { google: 'I8fq5FxZOgeBrw6JZfWTaS7GNpChbxA36iNidqaP5VM' },
     icons: {
       icon: [
@@ -75,6 +75,14 @@ const umrahServiceSchema = {
         priceCurrency: 'USD',
         url: SITE_URL + '/packages/elite',
         availability: 'https://schema.org/InStock',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Ramadan 1448 AH Umrah Journey',
+        description: '13 days / 12 nights for Somali Muslims and families abroad. International flights included; Umrah visa arrangements subject to eligibility and official approval.',
+        price: '3950',
+        priceCurrency: 'USD',
+        url: SITE_URL + '/ramadan-umrah',
       },
     ],
   },

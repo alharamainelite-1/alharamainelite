@@ -5,7 +5,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alharam
 export const SEO_PAGES: Record<string, { title: string; description: string }> = {
   '/': { title: 'Umrah Packages for Somali Muslims Abroad | ALHARAMAIN ELITE', description: 'Plan a 10-day, 9-night Umrah. SIGNATURE is $2,000 and ELITE is $2,500 per guest, with personal support. International flights are not included.' },
   '/packages': { title: 'Compare Umrah Packages for Somali Muslims | ALHARAMAIN ELITE', description: 'Compare SIGNATURE and ELITE Umrah journeys for Somali Muslims abroad: 10 days / 9 nights, clear per-guest prices and personal support.' },
-  '/ramadan-umrah': { title: 'Ramadan Umrah Packages 2027 — $3,950 USD | ALHARAMAIN ELITE', description: 'Ramadan Umrah 1448 AH for Somali families abroad: 13 days / 12 nights, international flight and Umrah visa arrangements included. Request your journey.' },
+  '/ramadan-umrah': { title: 'Somali Ramadan Umrah Package 2027 — $3,950 | ALHARAMAIN ELITE', description: 'A 13-day / 12-night Ramadan Umrah journey for Somali Muslims and families abroad, with international flight and Umrah visa arrangements included. Request your journey.' },
   '/family-friends': { title: 'Private Family & Friends Umrah for Somali Families | AlHaramain Elite', description: 'Plan a private 10-day, 9-night Umrah journey for your family or friends. Designed with Somali families abroad in mind, with personal coordination and a tailored quote.' },
   '/packages/signature': { title: 'SIGNATURE Umrah Journey — $2,000 per Guest', description: 'A 10-day / 9-night SIGNATURE Umrah journey at $2,000 per guest, with premium accommodation, breakfast, private transportation, ziyarat, Jeddah experience and journey support.' },
   '/packages/elite': { title: 'ELITE Umrah Journey — $2,500 per Guest', description: 'A 10-day / 9-night ELITE Umrah journey at $2,500 per guest, with luxury accommodation and two Haramain Train journeys: Makkah to Madinah and Madinah to Jeddah Airport.' },
@@ -47,7 +47,6 @@ export function hreflangAlternates(path: string) {
   return {
     en: `${SITE_URL}${localizedPath(clean, 'en')}`,
     so: `${SITE_URL}${localizedPath(clean, 'so')}`,
-    ar: `${SITE_URL}${localizedPath(clean, 'ar')}`,
     'x-default': `${SITE_URL}${localizedPath(clean, 'en')}`,
   };
 }
@@ -123,5 +122,6 @@ export function localizedMetadata(path: string, locale: 'en' | 'so' | 'ar', base
     alternates: { canonical, languages: hreflangAlternates(cleanPath) },
     openGraph: { title: localized.title, description: localized.description, type: 'website', url: `${SITE_URL}${canonical}`, images: [{ url: `${SITE_URL}/brand/alharamainelite-logo.png`, width: 1200, height: 1200, alt: 'ALHARAMAIN ELITE' }] },
     twitter: { card: 'summary_large_image', title: localized.title, description: localized.description, images: [`${SITE_URL}/brand/alharamainelite-logo.png`] },
+    robots: locale === 'ar' ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
