@@ -207,7 +207,7 @@ Because this plan begins on 26 December 2026, the January campaign window is imm
 | 20–31 Jan 2027 | Ramadan | FAQ refresh based on real customer questions | Decision | Submit request | Use anonymized real questions only |
 | After each departure / journey | Evergreen | Guest experience and review collection | Trust / decision | Read verified reviews | Publish only with consent and verification |
 
-## 8. Conversion and analytics implementation
+## 8. Editorial assets prepared\n\n- `docs/JANUARY_UMRAH_2027_CONTENT_DRAFT.md`: internal-only January planning page draft; publication hold until management approves commercial details.\n- `docs/RAMADAN_CONTENT_DRAFTS_2027.md`: three English Ramadan article drafts covering group organization, preparation for Somali families abroad, and the Jeddah Somali Market experience. Somali versions remain pending native review. These are editorial drafts, not public routes.\n\n## 9. Conversion and analytics implementation
 
 ### Required events
 
@@ -227,7 +227,7 @@ The general journey request form previously included city and country fields in 
 - Verify the ramadan-umrah public departures API maps to stored seasonal_key = 'ramadan-1448' rows. The database currently contains the three expected open dates under that stored key.
 - Do not create test bookings or mutate production customer records.
 
-## 9. Technical SEO changes in this branch
+## 10. Technical SEO changes in this branch
 
 - Sitemap now emits English and Somali URLs for core routes and city routes; Arabic interface routes remain accessible but are no longer listed as SEO sitemap URLs.
 - Hreflang alternates now expose English, Somali, and x-default only.
@@ -244,7 +244,7 @@ Do not change existing canonical URL structure or add redirects. Review any page
 
 Vercel runtime error aggregation for the previous 7 days showed three failures across three users on /api/departures: PGRST303, message 'JWT issued at future', last observed 23 Dec 2026. This is not a keyword or content issue and is not changed by the SEO PR. Re-test the public departures endpoint after the preview/production deployment and investigate server-token clock skew or Supabase auth timing if it recurs.
 
-## 10. Keyword and market research next steps
+## 11. Keyword and market research next steps
 
 1. Restore access to the exact Search Console property sc-domain:alharamainelite.com or verified URL-prefix property.
 2. Connect the correct GA4 property for alharamainelite.com.
@@ -256,7 +256,7 @@ Vercel runtime error aggregation for the previous 7 days showed three failures a
 8. Extract official city-level demographic tables before adding population statements to pages.
 9. Only after the above, decide whether to keep, consolidate, or noindex existing city pages. Do not add more city routes before the evidence review.
 
-## 11. Outstanding blockers and acceptance criteria
+## 12. Outstanding blockers and acceptance criteria
 
 | Blocker | Needed | Acceptance criteria |
 |---|---|---|
@@ -268,7 +268,7 @@ Vercel runtime error aggregation for the previous 7 days showed three failures a
 | January commercial offer | Management approval | Approved price, inclusions, travel dates, and availability before publication |
 | Production QA | PR preview and production checks | Build, lint, typecheck, URL, canonical, hreflang, form and mobile tests pass |
 
-## 12. Release checklist
+## 13. Release checklist
 
 - [ ] Pull request reviewed and merged only after checks pass.
 - [ ] Vercel preview build succeeds.
