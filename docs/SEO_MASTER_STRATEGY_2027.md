@@ -243,7 +243,7 @@ Because this plan begins on 26 December 2026, the January campaign window is imm
 ## 9. Editorial assets prepared
 
 - `docs/JANUARY_UMRAH_2027_CONTENT_DRAFT.md`: internal-only January planning page draft; publication hold until management approves commercial details.
-- `docs/RAMADAN_CONTENT_DRAFTS_2027.md`: three English Ramadan article drafts covering group organization, preparation for Somali families abroad, and the Jeddah Somali Market experience. Somali versions remain pending native review. These are editorial drafts, not public routes.
+- `docs/RAMADAN_CONTENT_DRAFTS_2027.md`: three English Ramadan article drafts covering group organization, preparation for Somali families abroad, and the Jeddah Somali Market experience, plus one provisional Somali translation about group organization. All Somali copy remains pending native review. These are editorial drafts, not public routes.
 
 ## 10. Conversion and analytics implementation
 
