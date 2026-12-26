@@ -10,6 +10,7 @@ export function GET() {
   const entries = getSitemapEntries('en');
   const urls = entries.map((entry) => {
     const alternates = Object.entries(entry.alternates?.languages ?? {})
+      .filter((item): item is [string, string] => typeof item[1] === 'string')
       .map(([language, href]) => `<xhtml:link rel="alternate" hreflang="${escapeXml(language)}" href="${escapeXml(href)}" />`)
       .join('');
     const frequency = entry.changeFrequency ? `<changefreq>${entry.changeFrequency}</changefreq>` : '';
