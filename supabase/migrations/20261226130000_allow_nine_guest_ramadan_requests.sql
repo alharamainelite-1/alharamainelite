@@ -26,15 +26,20 @@ declare
   v_package_slug text;
   v_max_guests integer;
 begin
-  select p.slug into v_package_slug
-  from public.packages p
-  where p.id = new.package_id;
+  if new.package_id is null and tg_table_name = 'bookings' then
+    -- Custom private Family & Friends bookings intentionally have no public package.
+    v_max_guests := 8;
+  else
+    select p.slug into v_package_slug
+    from public.packages p
+    where p.id = new.package_id;
 
-  if not found then
-    raise exception 'Selected package is unavailable.' using errcode = '23503';
+    if not found then
+      raise exception 'Selected package is unavailable.' using errcode = '23503';
+    end if;
+
+    v_max_guests := case when v_package_slug = 'ramadan-umrah' then 9 else 8 end;
   end if;
-
-  v_max_guests := case when v_package_slug = 'ramadan-umrah' then 9 else 8 end;
   if new.guest_count is null or new.guest_count < 1 or new.guest_count > v_max_guests then
     raise exception 'Guest count exceeds the limit for this package.' using errcode = '23514';
   end if;
