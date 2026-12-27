@@ -7,6 +7,17 @@ set active = false,
     updated_at = now()
 where slug = 'signature';
 
+-- Prevent any previously linked SIGNATURE departures from remaining requestable.
+update public.departures d
+set status = 'CLOSED'
+where d.package_id = (select id from public.packages where slug = 'signature');
+
+-- Replace the obsolete train feature on the retained ELITE package record.
+update public.package_features pf
+set feature = 'Private Hyundai Staria for the group'
+where pf.package_id = (select id from public.packages where slug = 'elite')
+  and pf.feature = 'Haramain Train';
+
 update public.packages
 set
   price = 2450,
