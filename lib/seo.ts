@@ -4,7 +4,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alharam
 
 export const SEO_PAGES: Record<string, { title: string; description: string }> = {
   '/': { title: 'Umrah Packages for Somali Muslims Abroad | ALHARAMAIN ELITE', description: 'Plan a 10-day, 9-night Umrah. January Special is $2,450 per guest, with personal support. International flights are not included.' },
-  '/packages': { title: 'Compare Umrah Packages for Somali Muslims | ALHARAMAIN ELITE', description: 'Explore the January Special Umrah journey for Somali Muslims abroad: 10 days / 9 nights, $2,450 per guest and private Hyundai Staria group transport.' },
+  '/packages': { title: 'January Umrah Special for Somali Muslims | ALHARAMAIN ELITE', description: 'Explore the January Special Umrah journey for Somali Muslims abroad: 10 days / 9 nights, $2,450 per guest and private Hyundai Staria group transport.' },
   '/ramadan-umrah': { title: 'Somali Ramadan Umrah Package 2027 — $3,950 | ALHARAMAIN ELITE', description: 'A 13-day / 12-night Ramadan Umrah journey for Somali Muslims and families abroad, with international flight and Umrah visa arrangements included. Request your journey.' },
   '/family-friends': { title: 'Private Family & Friends Umrah for Somali Families | AlHaramain Elite', description: 'Plan a private 10-day, 9-night Umrah journey for your family or friends. Designed with Somali families abroad in mind, with personal coordination and a tailored quote.' },
   
@@ -28,8 +28,8 @@ export const SEO_PAGES: Record<string, { title: string; description: string }> =
   '/umrah-from-usa': { title: 'Umrah from the USA for Somali Muslims | AlHaramain Elite', description: 'Plan a premium small-group Umrah journey from the United States for Somali Muslims, with transparent packages and personal support.' },
   '/umrah-from-uk': { title: 'Umrah from the UK for Somali Muslims | AlHaramain Elite', description: 'Plan a premium small-group Umrah journey from the United Kingdom for Somali Muslims, with transparent packages and personal support.' },
   '/umrah-from-canada': { title: 'Umrah from Canada for Somali Muslims | AlHaramain Elite', description: 'Plan a premium small-group Umrah journey from Canada for Somali Muslims, with transparent packages and personal support.' },
-  '/umrah-from-australia': { title: 'Umrah from Australia for Somali Muslims | ALHARAMAIN ELITE', description: 'Plan a 10-day / 9-night Umrah journey for Somali Muslims in Australia. Explore the January Special, coordinate your group and share an expected travel period.' },
-  '/umrah-from-europe': { title: 'Umrah Planning in Europe for Somali Muslims | ALHARAMAIN ELITE', description: 'Plan a premium 10-day / 9-night Umrah journey for Somali Muslims across Europe. Compare SIGNATURE and ELITE, coordinate a 5–8 guest group and request personal guidance.' },
+  '/umrah-from-australia': { title: 'Umrah from Australia for Somali Muslims | ALHARAMAIN ELITE', description: 'Plan the January Special Umrah journey for Somali Muslims in Australia. Share your expected travel period and request personal guidance.' },
+  '/umrah-from-europe': { title: 'Umrah Planning in Europe for Somali Muslims | ALHARAMAIN ELITE', description: 'Plan the January Special Umrah journey for Somali Muslims across Europe. Share your expected travel period and request personal guidance.' },
   '/umrah-from-city': { title: 'Umrah from Cities for Somali Muslims | AlHaramain Elite', description: 'Explore city-specific Umrah planning guides for Somali Muslims in the USA, UK, Canada, Australia and Europe, with transparent packages and personal support.' },
 };
 
@@ -81,7 +81,7 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
     '/umrah-from-city': { title: 'Hagaha Cumrada ee Magaalooyinka Muslimiinta Soomaalida | AlHaramain Elite', description: 'Sahami hagayaasha magaalooyinka ee qorshaynta Cumrada Muslimiinta Soomaalida ee UK, USA, Canada, Australia iyo Yurub.' },
     '/umrah-from-canada': { title: 'Cumro ka Tagaysa Canada ee Muslimiinta Soomaalida | AlHaramain Elite', description: 'Qorshee safar Cumro oo koox yar ah oo ka imanaya Canada, leh qiime cad iyo taageero gaar ah.' },
     '/umrah-from-australia': { title: 'Cumro ka Tagaysa Australia ee Muslimiinta Soomaalida | ALHARAMAIN ELITE', description: 'Qorshee safar Cumro oo 10 maalmood iyo 9 habeen ah oo loogu talagalay Soomaalida Australia. Eeg safarka gaarka ah ee Janaayo, isku dubbarid kooxdaada, lana wadaag muddada safarka.' },
-    '/umrah-from-europe': { title: 'Qorshaynta Cumrada ee Soomaalida Yurub | ALHARAMAIN ELITE', description: 'Qorshee safar Cumro oo 10 maalmood iyo 9 habeen ah oo loogu talagalay Soomaalida Yurub. Isbarbar dhig SIGNATURE iyo ELITE, isku dubbarid 5–8 marti, helna taageero gaar ah.' },
+    '/umrah-from-europe': { title: 'Qorshaynta Cumrada ee Soomaalida Yurub | ALHARAMAIN ELITE', description: 'Qorshee safarka gaarka ah ee Janaayo ee Soomaalida Yurub. Noo sheeg muddada aad filayso, kooxdayaduna waxay ku siin doontaa hagitaan gaar ah.' },
   },
   ar: {
     '/': { title: 'عمرة يناير 2027 للمسلمين الصوماليين | ALHARAMAIN ELITE', description: 'رحلة يناير الخاصة لمدة 10 أيام و9 ليالٍ بسعر 2,450 دولارًا للضيف، مع إقامة راقية وسيارة Hyundai Staria خاصة بالمجموعة. الطيران الدولي غير مشمول.' },
@@ -110,8 +110,8 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
     '/umrah-from-uk': { title: 'العمرة من المملكة المتحدة للمسلمين الصوماليين | AlHaramain Elite', description: 'خطط لرحلة عمرة راقية ضمن مجموعة صغيرة من المملكة المتحدة مع أسعار واضحة ودعم شخصي.' },
     '/umrah-from-city': { title: 'العمرة من المدن للمسلمين الصوماليين | AlHaramain Elite', description: 'استكشف أدلة تخطيط العمرة حسب المدينة للمسلمين الصوماليين في المملكة المتحدة والولايات المتحدة وكندا وأستراليا وأوروبا.' },
     '/umrah-from-canada': { title: 'العمرة من كندا للمسلمين الصوماليين | AlHaramain Elite', description: 'خطط لرحلة عمرة راقية ضمن مجموعة صغيرة من كندا مع أسعار واضحة ودعم شخصي.' },
-    '/umrah-from-australia': { title: 'العمرة من أستراليا للمسلمين الصوماليين | ALHARAMAIN ELITE', description: 'خطط لرحلة عمرة لمدة 10 أيام و9 ليالٍ للصوماليين في أستراليا. قارن بين SIGNATURE وELITE ونسّق مجموعتك وشارك الفترة المتوقعة للسفر.' },
-    '/umrah-from-europe': { title: 'تخطيط العمرة للمسلمين الصوماليين في أوروبا | ALHARAMAIN ELITE', description: 'خطط لرحلة عمرة راقية لمدة 10 أيام و9 ليالٍ للصوماليين في أوروبا. قارن بين SIGNATURE وELITE ونسّق مجموعة صغيرة واحصل على متابعة شخصية.' },
+    '/umrah-from-australia': { title: 'العمرة من أستراليا للمسلمين الصوماليين | ALHARAMAIN ELITE', description: 'خطط لرحلة يناير الخاصة للمسلمين الصوماليين في أستراليا، وشارك الفترة المتوقعة للسفر.' },
+    '/umrah-from-europe': { title: 'تخطيط العمرة للمسلمين الصوماليين في أوروبا | ALHARAMAIN ELITE', description: 'خطط لرحلة يناير الخاصة للمسلمين الصوماليين في أوروبا، وشارك الفترة المتوقعة للسفر.' },
   },
 };
 
