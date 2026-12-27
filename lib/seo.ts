@@ -9,6 +9,7 @@ export const SEO_PAGES: Record<string, { title: string; description: string }> =
   '/family-friends': { title: 'Private Family & Friends Umrah for Somali Families | AlHaramain Elite', description: 'Plan a private 10-day, 9-night Umrah journey for your family or friends. Designed with Somali families abroad in mind, with personal coordination and a tailored quote.' },
   
   '/packages/elite': { title: 'January Special Umrah Journey — $2,450 per Guest', description: 'A 10-day / 9-night January Special Umrah journey at $2,450 per guest, with luxury accommodation and private Hyundai Staria group transport. International flights are not included.' },
+  '/january-umrah-2027': { title: 'January 2027 Umrah for Somali Muslims | ALHARAMAIN ELITE', description: 'A 10-day / 9-night January Umrah journey for Somali Muslims abroad. $2,450 per guest, private Hyundai Staria group transport. Flights excluded.' },
   '/experience': { title: 'The AlHaramain Elite Umrah Experience', description: 'Explore how AlHaramain Elite brings together Makkah, Madinah, Jeddah, accommodation, transportation and personal journey support for small groups.' },
   '/womens-umrah': { title: "Women's Umrah Journeys for Somali Travelers", description: 'Explore AlHaramain Elite Women’s Umrah planning for small groups, with clear packages, personal communication and support confirmed in the final itinerary.' },
   '/makkah': { title: 'Makkah Umrah Experience | AlHaramain Elite', description: 'Plan a thoughtful Makkah stay with accommodation, transportation and ziyarat arranged according to the confirmed Umrah itinerary.' },
@@ -18,7 +19,7 @@ export const SEO_PAGES: Record<string, { title: string; description: string }> =
   '/transportation': { title: 'Umrah Transportation | AlHaramain Elite', description: 'Learn about private transport for confirmed journey movements, including the private Hyundai Staria arranged for the January Special group.' },
   '/about': { title: 'About AlHaramain Elite | Somali Umrah Travel', description: 'Learn about AlHaramain Elite and its focus on premium Umrah journeys for Somali Muslims living in the diaspora.' },
   '/reviews': { title: 'Guest Experiences | AlHaramain Elite', description: 'Verified guest experiences from AlHaramain Elite will be published here when available.' },
-  '/faq': { title: 'Umrah FAQ | AlHaramain Elite', description: 'Clear answers about AlHaramain Elite Umrah packages, flights, expected travel dates, groups, payment, transportation and Haramain Train.' },
+  '/faq': { title: 'Umrah FAQ | AlHaramain Elite', description: 'Clear answers about the January Special Umrah journey, flights, expected travel dates, groups, payment, visa and private group transportation.' },
   '/request-journey': { title: 'Request Your Umrah Journey | AlHaramain Elite', description: 'Choose your Umrah journey, guest count and expected travel period, then send a request to AlHaramain Elite for personal follow-up.' },
   '/contact': { title: 'Contact AlHaramain Elite | Umrah Travel Support', description: 'Contact AlHaramain Elite about your Umrah journey, expected travel period, package choice and group details.' },
   '/privacy': { title: 'Privacy Policy | AlHaramain Elite', description: 'Learn how AlHaramain Elite handles information submitted through journey requests, contact and website analytics.' },
@@ -53,19 +54,20 @@ export function hreflangAlternates(path: string) {
 
 const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; description: string }>> = {
   so: {
-    '/': { title: 'Cumro loogu talagalay Soomaalida Dibadda | ALHARAMAIN ELITE', description: 'Qorshee Cumro 10 maalmood iyo 9 habeen ah. SIGNATURE $2,000 iyo ELITE $2,500 qofkiiba, oo leh taageero gaar ah. Duulimaadyadu kuma jiraan.' },
-    '/packages': { title: 'Isbarbar dhig Xirmooyinka Cumrada | ALHARAMAIN ELITE', description: 'Isbarbar dhig SIGNATURE iyo ELITE ee Soomaalida dibadda: 10 maalmood iyo 9 habeen, qiime cad qofkiiba iyo taageero gaar ah.' },
+    '/': { title: 'Cumro Janaayo 2027 oo loogu talagalay Soomaalida Dibadda | ALHARAMAIN ELITE', description: 'Safarka gaarka ah ee Janaayo: 10 maalmood iyo 9 habeen, $2,450 qofkiiba, hoy heer sare ah iyo Hyundai Staria gaar u ah kooxda. Duulimaadyada caalamiga ah kuma jiraan.' },
+    '/packages': { title: 'Safarka Cumrada Janaayo ee Soomaalida | ALHARAMAIN ELITE', description: 'Safarka gaarka ah ee Janaayo ee Muslimiinta Soomaalida dibadda: 10 maalmood iyo 9 habeen, $2,450 qofkiiba iyo Hyundai Staria gaar u ah kooxda.' },
     '/ramadan-umrah': { title: 'Cumrada Ramadaanka 2027 — $3,950 USD Qofkiiba | ALHARAMAIN ELITE', description: 'Cumrada Ramadaan 1448 AH ee qoysaska Soomaaliyeed dibadda: 13 maalmood iyo 12 habeen, diyaarinta duulimaadyada caalamiga ah iyo fiisaha Cumrada waa ku jiraan.' },
     '/family-friends': { title: 'Cumro Gaar ah oo Qoyska iyo Saaxiibbada ah | AlHaramain Elite', description: 'Qorshee safar Cumro oo gaar ah oo 10 maalmood iyo 9 habeen ah, adiga, qoyskaaga ama saaxiibbadaa. Waxaa loo habeeyey qoysaska Soomaaliyeed ee dibadda ku nool, iyadoo la helayo qorsheyn iyo qiime kuu gaar ah.' },
     
     '/packages/elite': { title: 'Safarka Gaarka ah ee Janaayo — $2,450 Marti Kasta', description: 'Safar Cumro oo 10 maalmood iyo 9 habeen ah, $2,450 marti kasta, leh hoy heer sare ah iyo Hyundai Staria gaar u ah kooxda.' },
+    '/january-umrah-2027': { title: 'Cumrada Janaayo 2027 ee Muslimiinta Soomaalida | ALHARAMAIN ELITE', description: 'Safar Cumro 10 maalmood iyo 9 habeen ah oo loogu talagalay Soomaalida dibadda. $2,450 qofkiiba iyo Hyundai Staria gaar u ah kooxda. Duulimaadyadu kuma jiraan.' },
     '/experience': { title: 'Khibradda Cumrada ee AlHaramain Elite', description: 'Baro sida Makkah, Madiinah, Jeddah, hoyga, gaadiidka iyo taageerada safarka loogu diyaariyo kooxo yaryar.' },
     '/womens-umrah': { title: 'Cumrada Haweenka ee Muslimiinta Soomaalida', description: 'Qorshayn Cumro oo loogu talagalay haweenka iyo kooxo yaryar, iyadoo la siinayo xiriir iyo taageero gaar ah.' },
     '/makkah': { title: 'Khibradda Cumrada ee Makkah | AlHaramain Elite', description: 'Qorshee joogitaan Makkah oo ay ku jiraan hoy, gaadiid iyo ziyaraat sida ku cad qorshaha safarka.' },
-    '/madinah': { title: 'Khibradda Cumrada ee Madiinah | AlHaramain Elite', description: 'Joogitaan Madiinah oo leh hoy iyo ziyaraat sida ku cad qorshaha. ELITE waxaa ku jira labada safar ee Haramain Train: Makkah ilaa Madiinah iyo Madiinah ilaa Madaarka Jeddah.' },
+    '/madinah': { title: 'Khibradda Cumrada ee Madiinah | AlHaramain Elite', description: 'Joogitaan Madiinah oo leh hoy iyo ziyaraat sida ku cad qorshaha. تتوفر سيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة في برنامج يناير.' },
     '/jeddah': { title: 'Khibradda Jeddah ee Xujayda Cumrada | AlHaramain Elite', description: 'Khibrad Jeddah oo qorshaysan, oo leh dhaqan, suuqyo iyo fursad lagu booqdo Suuqa Soomaalida marka uu ku jiro safarka.' },
     '/hotels': { title: 'Hoteellada Cumrada ee Makkah iyo Madiinah | AlHaramain Elite', description: 'Baro sida loo doorto loona xaqiijiyo hoteellada Makkah iyo Madiinah safar kasta.' },
-    '/transportation': { title: 'Gaadiidka Cumrada | AlHaramain Elite', description: 'Baro gaadiidka gaarka ah ee dhaqdhaqaaqyada ku jira jadwalka la xaqiijiyay iyo labada safar ee Haramain Train ee ELITE: Makkah ilaa Madiinah iyo Madiinah ilaa Madaarka Jeddah.' },
+    '/transportation': { title: 'Gaadiidka Cumrada | AlHaramain Elite', description: 'Baro gaadiidka الخاص الذي يتم ترتيبه للحركات المشمولة في البرنامج، بما في ذلك سيارة Hyundai Staria الخاصة بمجموعة يناير.' },
     '/about': { title: 'Ku Saabsan AlHaramain Elite | Cumrada Soomaalida', description: 'Wax ka baro AlHaramain Elite iyo diiradda ay saarto safarrada Cumrada ee Muslimiinta Soomaalida dibadda.' },
     '/reviews': { title: 'Khibradaha Martida | AlHaramain Elite', description: 'Khibradaha martida ee la xaqiijiyay waxaa halkan lagu daabici doonaa marka la helo.' },
     '/faq': { title: 'Su’aalaha Cumrada ee Inta Badan La Isweydiiyo | AlHaramain Elite', description: 'Jawaabo cad oo ku saabsan xirmooyinka Cumrada, duulimaadyada, taariikhda la filayo, kooxaha, lacag bixinta iyo gaadiidka.' },
@@ -82,12 +84,13 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
     '/umrah-from-europe': { title: 'Qorshaynta Cumrada ee Soomaalida Yurub | ALHARAMAIN ELITE', description: 'Qorshee safar Cumro oo 10 maalmood iyo 9 habeen ah oo loogu talagalay Soomaalida Yurub. Isbarbar dhig SIGNATURE iyo ELITE, isku dubbarid 5–8 marti, helna taageero gaar ah.' },
   },
   ar: {
-    '/': { title: 'باقات عمرة للمسلمين الصوماليين في الخارج | ALHARAMAIN ELITE', description: 'خطط لعمرة 10 أيام و9 ليالٍ. SIGNATURE بسعر 2,000 دولار وELITE بسعر 2,500 دولار للضيف، مع متابعة شخصية. الطيران غير مشمول.' },
-    '/packages': { title: 'قارن باقات العمرة للصوماليين | ALHARAMAIN ELITE', description: 'قارن بين SIGNATURE وELITE للمسلمين الصوماليين في الخارج لمدة 10 أيام و9 ليالٍ، بأسعار واضحة ومتابعة شخصية.' },
+    '/': { title: 'عمرة يناير 2027 للمسلمين الصوماليين | ALHARAMAIN ELITE', description: 'رحلة يناير الخاصة لمدة 10 أيام و9 ليالٍ بسعر 2,450 دولارًا للضيف، مع إقامة راقية وسيارة Hyundai Staria خاصة بالمجموعة. الطيران الدولي غير مشمول.' },
+    '/packages': { title: 'رحلة عمرة يناير للمسلمين الصوماليين | ALHARAMAIN ELITE', description: 'رحلة يناير الخاصة للمسلمين الصوماليين في الخارج: 10 أيام و9 ليالٍ، بسعر 2,450 دولارًا للضيف وسيارة Hyundai Staria خاصة بالمجموعة.' },
     '/ramadan-umrah': { title: 'عمرة رمضان 2027 — 3,950 دولارًا للضيف | ALHARAMAIN ELITE', description: 'عمرة رمضان 1448هـ للعائلات الصومالية في الخارج: 13 يومًا و12 ليلة، تشمل ترتيبات الطيران الدولي وتأشيرة العمرة.' },
     '/family-friends': { title: 'عمرة خاصة للعائلة والأصدقاء الصوماليين | AlHaramain Elite', description: 'خططوا لرحلة عمرة خاصة لمدة 10 أيام و9 ليالٍ للعائلة أو الأصدقاء، مع مراعاة احتياجات العائلات الصومالية في الخارج وتنسيق شخصي وعرض سعر مخصص.' },
     
     '/packages/elite': { title: 'رحلة يناير الخاصة — 2,450 دولارًا للضيف', description: 'رحلة عمرة لمدة 10 أيام و9 ليالٍ بسعر 2,450 دولارًا للضيف، مع إقامة فاخرة وسيارة Hyundai Staria خاصة بالمجموعة.' },
+    '/january-umrah-2027': { title: 'عمرة يناير 2027 للمسلمين الصوماليين | ALHARAMAIN ELITE', description: 'رحلة عمرة لمدة 10 أيام و9 ليالٍ بسعر 2,450 دولارًا للضيف، مع سيارة Hyundai Staria خاصة بالمجموعة. الطيران الدولي غير مشمول.' },
     '/experience': { title: 'تجربة العمرة مع AlHaramain Elite', description: 'اكتشف كيف نجمع بين مكة والمدينة وجدة والإقامة والتنقلات والدعم الشخصي في رحلة متكاملة.' },
     '/womens-umrah': { title: 'رحلات عمرة للنساء من المسلمات الصوماليات', description: 'تخطيط رحلات عمرة للمجموعات الصغيرة مع تواصل شخصي ودعم وترتيبات واضحة.' },
     '/makkah': { title: 'تجربة العمرة في مكة | AlHaramain Elite', description: 'خطط لإقامتك في مكة مع السكن والتنقلات والزيارات وفق برنامج الرحلة المؤكد.' },
