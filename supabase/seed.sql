@@ -1,7 +1,7 @@
 insert into public.packages (slug,name,price,currency,positioning,active) values
 ('signature','Signature',2000,'USD','Premium comfort and a complete Umrah journey.',false),
 ('elite','January Special',2450,'USD','January 2027 special: ELITE-level accommodation and a private Hyundai Staria arranged for the group.',true)
-on conflict (slug) do update set price=excluded.price, positioning=excluded.positioning, active=excluded.active;
+on conflict (slug) do update set name=excluded.name, price=excluded.price, positioning=excluded.positioning, active=excluded.active;
 
 insert into public.package_features (package_id,feature,sort_order) select p.id,v.feature,v.sort_order from public.packages p cross join (values
 ('Premium hotels in Makkah & Madinah',1),('Daily breakfast',2),('Private transportation as per itinerary',3),('Makkah ziyarat',4),('Madinah ziyarat',5),('Jeddah experience',6),('Museums & cultural experiences as applicable',7),('SIM card with internet',8),('Journey host / support',9),('Small group structure',10)
