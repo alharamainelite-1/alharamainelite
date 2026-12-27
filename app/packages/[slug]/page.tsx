@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import {headers} from 'next/headers';
 import {packages} from '@/lib/site';
 import {defaultLocale,isLocale} from '@/lib/i18n';
@@ -8,7 +8,7 @@ import type {Metadata} from 'next';
 import { SEO_PAGES, SITE_URL, localizedMetadata, localizedPath } from '@/lib/seo';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import ItineraryAccordion from '@/components/ItineraryAccordion';
-import {Check, Hotel, Utensils, Car, MapPinned, Smartphone, Headphones, Train, Plane, Globe2, ShieldCheck} from 'lucide-react';
+import {Check, Hotel, Utensils, Car, MapPinned, Smartphone, Headphones, Plane, Globe2, ShieldCheck} from 'lucide-react';
 
 export const dynamic='force-dynamic';
 export const revalidate=0;
@@ -19,6 +19,7 @@ const hero='https://images.pexels.com/photos/32839113/pexels-photo-32839113.jpeg
 
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}): Promise<Metadata> {
   const {slug}=await params;
+  if(slug==='signature') return {robots:{index:false,follow:true}};
   const path=`/packages/${slug}`;
   const base=SEO_PAGES[path];
   if(!base) return {};
@@ -54,7 +55,7 @@ const labels={
       ['Saudi tourist visa','Our team arranges the Saudi tourist visa application and follows it through, subject to eligibility and government approval.'],
       ['Travel health insurance','Travel health insurance arranged for your journey, subject to the policy terms, limits and exclusions.']
     ],
-    eliteExtra:[['Haramain Train — Makkah → Madinah','Included in ELITE on Day 7.'],['Haramain Train — Madinah → Jeddah Airport','Included in ELITE on Day 10.']],
+    eliteExtra:[['Private Hyundai Staria for the group','A private group vehicle is arranged for included journey movements.']],
     notList:['International flights','Personal expenses','Services not expressly confirmed in the final itinerary']
   },
   so:{
@@ -82,7 +83,7 @@ const labels={
       ['Fiisaha dalxiiska Sacuudiga','Kooxdayadu waxay kuu diyaarinaysaa codsiga fiisaha dalxiiska waxayna la soconaysaa habraaciisa, iyadoo ku xiran u-qalmitaanka iyo oggolaanshaha dowladda.'],
       ['Caymiska caafimaadka safarka','Caymis caafimaad oo safarkaaga loo diyaariyo, iyadoo la raacayo shuruudaha, xaddidaadaha iyo waxyaabaha ka reeban ee caymiska.']
     ],
-    eliteExtra:[['Haramain Train — Makkah → Madiinah','Waxa ku jira ELITE maalinta 7.'],['Haramain Train — Madiinah → Madaarka Jeddah','Waxa ku jira ELITE maalinta 10.']],
+    eliteExtra:[['Hyundai Staria gaar ah oo kooxda loo diyaariyay','Gaari gaar ah ayaa kooxda loogu diyaarinayaa dhaqdhaqaaqyada ku jira safarka.']],
     notList:['Duulimaadyada caalamiga ah','Kharashaadka gaarka ah','Adeegyada aan si cad loogu xaqiijin jadwalka ugu dambeeya']
   },
   ar:{
@@ -110,7 +111,7 @@ const labels={
       ['التأشيرة السياحية السعودية','يتولى فريقنا ترتيب طلب التأشيرة السياحية السعودية ومتابعته، وفق أهلية الضيف وموافقة الجهات المختصة.'],
       ['التأمين الصحي للسفر','نرتب التأمين الصحي للرحلة وفق شروط الوثيقة وحدود التغطية والاستثناءات.']
     ],
-    eliteExtra:[['قطار الحرمين — مكة → المدينة','مشمول في ELITE في اليوم 7.'],['قطار الحرمين — المدينة → مطار جدة','مشمول في ELITE في اليوم 10.']],
+    eliteExtra:[['سيارة Hyundai Staria خاصة بالمجموعة','يتم تخصيص سيارة خاصة بالمجموعة للتنقلات المشمولة في برنامج الرحلة.']],
     notList:['الرحلات الدولية','المصاريف الشخصية','الخدمات غير المؤكدة صراحة في البرنامج النهائي']
   }
 } as const;
@@ -125,9 +126,9 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
     eyebrow:'YOUR 10-DAY JOURNEY',title:'From Makkah to Madinah',intro:'Five days in Makkah, one full Jeddah experience with an evening return to Makkah, then four days in Madinah.',
     summary:['5 DAYS · MAKKAH','1 DAY · JEDDAH EXPERIENCE','4 DAYS · MADINAH'],
     transportTitle:'Private transport for included journey movements',
-    transportText:'Private transport is arranged for the transfers, Ziyarat, local movements and Jeddah Experience listed in your confirmed itinerary. ELITE includes the two stated Haramain Train journeys; private transport remains arranged for included local movements and visits.',
-    trainTitle:'ELITE · TWO HARAMAIN TRAIN JOURNEYS',
-    trainText:'Day 7: Makkah → Madinah. Day 10: Madinah → Jeddah Airport.',
+    transportText:'A private Hyundai Staria is arranged for the group for included transfers, Ziyarat, local movements and the Jeddah Experience listed in your confirmed itinerary.',
+    trainTitle:'PRIVATE HYUNDAI STARIA FOR THE GROUP',
+    trainText:'Private group transport for the included journey movements in the confirmed itinerary.',
     days:[
       ['Arrival in Makkah','Airport welcome and assistance','Private transport to Makkah','Hotel check-in and rest','Makkah'],
       ['Umrah','Umrah arrangements and guidance','Time for worship and personal rest','Journey team support','Makkah'],
@@ -135,10 +136,10 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
       ['Makkah Programme','Further Ziyarat and journey activities','Private transport','Personal worship and rest','Makkah'],
       ['Makkah Programme','Final full day in Makkah','Private transport for included activities','Prepare for the Jeddah Experience','Makkah'],
       ['Jeddah Experience','Travel from Makkah to Jeddah','Somali Market, shopping and selected cultural stops','Return to Makkah in the evening','Jeddah → Makkah'],
-      ['Makkah → Madinah','Prepare and depart from Makkah','SIGNATURE: private transport · ELITE: Haramain Train','Hotel check-in and rest in Madinah','Makkah → Madinah'],
+      ['Makkah → Madinah','Prepare and depart from Makkah','Private Hyundai Staria for the group','Hotel check-in and rest in Madinah','Makkah → Madinah'],
       ['Madinah Programme','Visit Masjid an-Nabawi and planned Ziyarat','Private transport for included movements','Time for worship and reflection','Madinah'],
       ['Madinah Programme','Continue planned Madinah visits','Private transport for included movements','Personal worship and rest','Madinah'],
-      ['Departure','Hotel check-out','SIGNATURE: private transport · ELITE: Haramain Train to Jeddah Airport','End of the journey','Madinah → Jeddah Airport']
+      ['Departure','Hotel check-out','Private Hyundai Staria for the group to Jeddah Airport','End of the journey','Madinah → Jeddah Airport']
     ],
     clarity:'Daily timings and activity order may be adjusted when needed for local or operational circumstances. The final confirmed itinerary takes priority.'
   },
@@ -147,9 +148,9 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
     eyebrow:'SAFARKA 10 MAALMOOD',title:'Makkah ilaa Madiinah',intro:'Shan maalmood Makkah, hal maalin Jeddah oo leh soo laabasho fiidkii, kadib afar maalmood Madiinah.',
     summary:['5 MAALMOOD · MAKKAH','1 MAALIN · KHIBRADDA JEDDAH','4 MAALMOOD · MADIINAH'],
     transportTitle:'Gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka',
-    transportText:'Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta, Ziyaraat-ka, dhaqdhaqaaqyada gudaha iyo Khibradda Jeddah ee ku jira jadwalka safarkaaga la xaqiijiyay. ELITE waxa kale oo ku jira labada safar ee Haramain Train ee la sheegay.',
-    trainTitle:'ELITE · LABA SAFAR OO HARAMAIN TRAIN AH',
-    trainText:'Maalinta 7: Makkah → Madiinah. Maalinta 10: Madiinah → Madaarka Jeddah.',
+    transportText:'Hyundai Staria gaar ah ayaa kooxda loogu diyaarinayaa wareejinta, Ziyaraat-ka, dhaqdhaqaaqyada gudaha iyo Khibradda Jeddah ee ku jira jadwalka safarkaaga la xaqiijiyay.',
+    trainTitle:'HYUNDAI STARIA GAAR U AH KO kooxda',
+    trainText:'Gaadiid gaar ah oo kooxda loogu diyaariyay dhaqdhaqaaqyada ku jira jadwalka safarka.',
     days:[
       ['Imaatinka Makkah','Soo dhoweyn iyo caawimo garoonka','Gaadiid gaar ah oo Makkah lagu aado','Gelitaanka hoteelka iyo nasasho','Makkah'],
       ['Cumro','Qorshaynta iyo hagidda Cumrada','Waqti cibaado iyo nasasho','Taageerada kooxda safarka','Makkah'],
@@ -157,10 +158,10 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
       ['Barnaamijka Makkah','Ziyaraat iyo hawlo safar oo dheeraad ah','Gaadiid gaar ah','Cibaado iyo nasasho','Makkah'],
       ['Barnaamijka Makkah','Maalinta ugu dambeysa ee buuxda Makkah','Gaadiid gaar ah','U diyaar garowga Khibradda Jeddah','Makkah'],
       ['Khibradda Jeddah','Makkah → Jeddah','Suuqa Soomaalida, dukaamaysi iyo goobo dhaqan oo la doortay','Fiidkii Makkah ku soo laabasho','Jeddah → Makkah'],
-      ['Makkah → Madiinah','U diyaar garowga iyo ka bixitaanka Makkah','SIGNATURE: gaadiid gaar ah · ELITE: Haramain Train','Gelitaanka hoteelka iyo nasasho Madiinah','Makkah → Madiinah'],
+      ['Makkah → Madiinah','U diyaar garowga iyo ka bixitaanka Makkah','Hyundai Staria gaar ah oo kooxda loo diyaariyay','Gelitaanka hoteelka iyo nasasho Madiinah','Makkah → Madiinah'],
       ['Barnaamijka Madiinah','Booqashada Masjidka Nabiga iyo Ziyaraat la qorsheeyay','Gaadiid gaar ah','Waqti cibaado iyo fikir','Madiinah'],
       ['Barnaamijka Madiinah','Sii wadista booqashooyinka Madiinah','Gaadiid gaar ah','Cibaado iyo nasasho','Madiinah'],
-      ['Bixitaanka','Ka bixitaanka hoteelka','SIGNATURE: gaadiid gaar ah · ELITE: Haramain Train ilaa Madaarka Jeddah','Dhammaadka safarka','Madiinah → Madaarka Jeddah']
+      ['Bixitaanka','Ka bixitaanka hoteelka','Hyundai Staria gaar ah oo kooxda u qaadaya Madaarka Jeddah','Dhammaadka safarka','Madiinah → Madaarka Jeddah']
     ],
     clarity:'Waqtiyada iyo kala horreynta hawlaha waa la beddeli karaa marka loo baahdo sababo maxalli ama hawlgal. Jadwalka ugu dambeeya ee la xaqiijiyay ayaa mudnaanta leh.'
   },
@@ -169,9 +170,9 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
     eyebrow:'رحلتك لمدة 10 أيام',title:'من مكة إلى المدينة',intro:'خمسة أيام في مكة، ويوم كامل لتجربة جدة مع العودة إلى مكة مساءً، ثم أربعة أيام في المدينة المنورة.',
     summary:['5 أيام · مكة','يوم واحد · تجربة جدة','4 أيام · المدينة'],
     transportTitle:'تنقلات خاصة للأنشطة المدرجة ضمن الرحلة',
-    transportText:'تُرتَّب تنقلات خاصة للانتقالات والزيارات والتنقلات المحلية وتجربة جدة الواردة في برنامج رحلتك المؤكد. وتشمل ELITE أيضًا رحلتي قطار الحرمين المحددتين في البرنامج.',
-    trainTitle:'ELITE · رحلتا قطار الحرمين',
-    trainText:'اليوم 7: مكة → المدينة. اليوم 10: المدينة → مطار جدة.',
+    transportText:'يتم تخصيص سيارة Hyundai Staria خاصة بالمجموعة للانتقالات والزيارات والتنقلات المحلية وتجربة جدة الواردة في برنامج الرحلة المؤكد.',
+    trainTitle:'سيارة Hyundai Staria خاصة بالمجموعة',
+    trainText:'تنقلات خاصة بالمجموعة للحركات المشمولة في برنامج الرحلة المؤكد.',
     days:[
       ['الوصول إلى مكة','استقبال ومساعدة في المطار','تنقلات خاصة إلى مكة','تسجيل الدخول إلى الفندق والراحة','مكة'],
       ['العمرة','ترتيب العمرة والإرشاد','وقت للعبادة والراحة الشخصية','دعم فريق الرحلة','مكة'],
@@ -179,10 +180,10 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
       ['برنامج مكة','زيارات وأنشطة إضافية ضمن الرحلة','تنقلات خاصة','وقت شخصي للعبادة والراحة','مكة'],
       ['برنامج مكة','آخر يوم كامل في مكة','تنقلات خاصة للأنشطة المدرجة','الاستعداد لتجربة جدة','مكة'],
       ['تجربة جدة','الانتقال من مكة إلى جدة','السوق الصومالي والتسوق ومواقع ثقافية مختارة','العودة إلى مكة مساءً','جدة → مكة'],
-      ['مكة → المدينة','الاستعداد والمغادرة من مكة','SIGNATURE: تنقلات خاصة · ELITE: قطار الحرمين','تسجيل الدخول والراحة في المدينة','مكة → المدينة'],
+      ['مكة → المدينة','الاستعداد والمغادرة من مكة','سيارة Hyundai Staria خاصة بالمجموعة','تسجيل الدخول والراحة في المدينة','مكة → المدينة'],
       ['برنامج المدينة','زيارة المسجد النبوي والزيارات المخطط لها','تنقلات خاصة للأنشطة المدرجة','وقت للعبادة والتأمل','المدينة'],
       ['برنامج المدينة','استكمال الزيارات المخطط لها','تنقلات خاصة للأنشطة المدرجة','وقت شخصي للعبادة والراحة','المدينة'],
-      ['المغادرة','تسجيل الخروج من الفندق','SIGNATURE: تنقلات خاصة · ELITE: قطار الحرمين إلى مطار جدة','نهاية الرحلة','المدينة → مطار جدة']
+      ['المغادرة','تسجيل الخروج من الفندق','سيارة Hyundai Staria خاصة بالمجموعة إلى مطار جدة','نهاية الرحلة','المدينة → مطار جدة']
     ],
     clarity:'قد يتم تعديل الأوقات وترتيب الأنشطة عند الحاجة بسبب الظروف المحلية أو التشغيلية. ويكون البرنامج النهائي المؤكد هو المرجع.'
   }
@@ -201,9 +202,9 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   const t=labels[l];
   const includedFeatures=slug==='elite'?[[t.eliteHotel,t.eliteHotelDesc] as const,...t.features.slice(1)]:t.features;
   const positioning=l==='ar'
-    ? (slug==='elite'?'مستوى أعلى من الإقامة والتجربة، مع قطار الحرمين حيث يناسب البرنامج.':'راحة راقية وتجربة عمرة متكاملة، مرتبة بعناية للمجموعات الصغيرة.')
+    ? (slug==='elite'?'مستوى إقامة أعلى مع سيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة.':'راحة راقية وتجربة عمرة متكاملة، مرتبة بعناية للمجموعات الصغيرة.')
     : l==='so'
-      ? (slug==='elite'?'Heer sare oo hoy iyo khibrad ah, oo ay ku jirto Haramain Train marka uu ku habboon yahay.':'Raaxo heer sare ah iyo safar Cumro oo dhammaystiran, si taxaddar leh loogu diyaariyay kooxo yaryar.')
+      ? (slug==='elite'?'Heer sare oo hoy ah iyo Hyundai Staria gaar ah oo kooxda loogu diyaariyay dhaqdhaqaaqyada safarka.':'Raaxo heer sare ah iyo safar Cumro oo dhammaystiran, si taxaddar leh loogu diyaariyay kooxo yaryar.')
       : p.positioning;
   const itinerary=itineraryCopy[l];
   let departures:any[]=[];
@@ -326,7 +327,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
 
               <div className='mt-10 rounded-2xl border border-gold/35 bg-white p-6'>
                 <div className='flex items-center gap-3'>
-                  <div className='flex h-10 w-10 items-center justify-center rounded-full bg-gold/15 text-gold'><Train size={20}/></div>
+                  <div className='flex h-10 w-10 items-center justify-center rounded-full bg-gold/15 text-gold'><Car size={20}/></div>
                   <h3 className='serif text-2xl text-forest'>{t.eliteTitle}</h3>
                 </div>
                 {slug==='elite'
