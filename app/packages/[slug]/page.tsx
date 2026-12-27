@@ -195,6 +195,7 @@ function departureLabel(date:string,locale:string){
 
 export default async function PackagePage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
+  if(slug==='signature') redirect('/packages');
   const p=packages[slug as 'signature'|'elite'];
   if(!p) notFound();
   const raw=(await headers()).get('x-he-locale');
