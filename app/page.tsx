@@ -25,11 +25,11 @@ const copy={
     premium:'Premium experience',higher:'Higher level',perGuest:'per guest',view:'View journey',
     signature:'Comfortable & meaningful',elite:'A higher level of comfort',
     signatureDesc:'Premium hotels, breakfast, private transportation, ziyarat, Jeddah experience, SIM and journey support.',
-    eliteDesc:'Luxury accommodation, breakfast, two Haramain Train journeys (Makkah to Madinah and Madinah to Jeddah Airport), private transport for included local movements, ziyarat, Jeddah experience, SIM and journey support.',
+    eliteDesc:'Luxury accommodation, breakfast, private Hyundai Staria for the group, ziyarat, Jeddah experience, SIM and journey support.',
     limitedJourneys:'LIMITED JOURNEYS',limitedJourneysText:'Only a limited number of journeys available.',upcoming:'Upcoming dates',viewAllDates:'View all dates',
     details:'A COMPLETE JOURNEY',detailsText:'Everything you need for a smooth, comfortable and meaningful journey.',
-    essentials:['Premium Hotels','Private Transportation','Haramain Train in ELITE','Jeddah Experience'],
-    essentialDescriptions:['Accommodation in Makkah and Madinah, with the hotel details confirmed in your final itinerary.','Private transport is arranged for the transfers and visits listed in your confirmed itinerary.','ELITE includes two Haramain Train journeys: Makkah to Madinah and Madinah to Jeddah Airport. SIGNATURE does not include the train.','Explore local markets, culture and shopping in Jeddah as part of your journey.'],
+    essentials:['Premium Hotels','Private Transportation','Hyundai Staria for the group','Jeddah Experience'],
+    essentialDescriptions:['Accommodation in Makkah and Madinah, with the hotel details confirmed in your final itinerary.','Private transport is arranged for the transfers and visits listed in your confirmed itinerary.','A private Hyundai Staria is arranged for the group for included journey movements.','Explore local markets, culture and shopping in Jeddah as part of your journey.'],
     reviews:'GUEST EXPERIENCES',reviewsTitle:'Real experiences. Real people.',
     empty:'Your experience can be next.',emptyText:'We do not publish invented testimonials. Once our first guests share verified feedback, their words and city will appear here.',
     destinations:'BEYOND UMRAH',destTitle:'Discover Makkah, Madinah & Jeddah',destText:'The sacred cities and the wider experience, thoughtfully arranged around your journey.',
@@ -44,11 +44,11 @@ const copy={
     premium:'Khibrad heer sare ah',higher:'Heer ka sarreeya',perGuest:'qofkiiba',view:'Eeg safarka',
     signature:'Raaxo & macne',elite:'Heer raaxo oo sarreeya',
     signatureDesc:'Hoteello heer sare ah, quraac, gaadiid gaar ah, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
-    eliteDesc:'Hoy luxury ah, quraac, laba safar oo Haramain Train ah (Makkah ilaa Madiinah iyo Madiinah ilaa Madaarka Jeddah), gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
+    eliteDesc:'Hoy luxury ah, quraac, Hyundai Staria gaar ah oo kooxda loo diyaariyay, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
     limitedJourneys:'SAFARRADA XADDIDAN',limitedJourneysText:'Kaliya tiro kooban oo safarro ah ayaa la heli karaa.',upcoming:'Taariikhaha soo socda',viewAllDates:'Eeg dhammaan taariikhaha',
     details:'SAFAR DHAMMEYSTIRAN',detailsText:'Wax kasta oo aad u baahan tahay safar fudud, raaxo leh oo macno leh.',
-    essentials:['Hoteello Heer Sare','Gaadiid Gaar ah','Haramain Train','Khibradda Jeddah'],
-    essentialDescriptions:['Hoyga Makkah iyo Madiinah, iyadoo faahfaahinta hoteellada lagu xaqiijinayo jadwalka ugu dambeeya.','Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta iyo booqashooyinka ku jira jadwalka safarkaaga la xaqiijiyay.','ELITE waxaa ku jira laba safar oo Haramain Train ah: Makkah ilaa Madiinah iyo Madiinah ilaa Madaarka Jeddah. SIGNATURE kuma jiro tareenka.','Sahami suuqyada, dhaqanka iyo wax iibsiga Jeddah oo qayb ka ah safarkaaga.'],
+    essentials:['Hoteello Heer Sare','Gaadiid Gaar ah','Hyundai Staria gaar u ah kooxda','Khibradda Jeddah'],
+    essentialDescriptions:['Hoyga Makkah iyo Madiinah, iyadoo faahfaahinta hoteellada lagu xaqiijinayo jadwalka ugu dambeeya.','Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta iyo booqashooyinka ku jira jadwalka safarkaaga la xaqiijiyay.','Hyundai Staria gaar ah ayaa kooxda loogu diyaarinayaa dhaqdhaqaaqyada safarka ee ku jira barnaamijka.','Sahami suuqyada, dhaqanka iyo wax iibsiga Jeddah oo qayb ka ah safarkaaga.'],
     reviews:'KHIBRADA MARTIDA',reviewsTitle:'Khibrado dhab ah. Dad dhab ah.',
     empty:'Khibraddaadu waxay noqon kartaa tan xigta.',emptyText:'Ma daabacno markhaatiyo la sameeyay. Marka martideenna ugu horreysa ay bixiyaan faallo la xaqiijiyay, magacooda iyo magaaladooda ayaa halkan kasoo muuqan doona.',
     destinations:'WAX KA BADAN CUMRO',destTitle:'Baro Makkah, Madiinah & Jeddah',destText:'Magaalooyinka barakeysan iyo khibradda ku xeeran, si taxaddar leh loogu habeeyay safarkaaga.',
@@ -63,11 +63,11 @@ const copy={
     premium:'تجربة راقية',higher:'مستوى أعلى',perGuest:'للضيف',view:'استكشف الرحلة',
     signature:'راحة ومعنى',elite:'مستوى أعلى من الراحة',
     signatureDesc:'فنادق راقية، إفطار، تنقلات خاصة، زيارات، تجربة جدة، شريحة إنترنت ودعم الرحلة.',
-    eliteDesc:'إقامة فاخرة وإفطار ورحلتا قطار الحرمين (من مكة إلى المدينة، ومن المدينة إلى مطار جدة)، مع تنقلات خاصة للحركات المحلية المدرجة في البرنامج والزيارات وتجربة جدة وشريحة إنترنت ودعم الرحلة.',
+    eliteDesc:'إقامة فاخرة وإفطار وسيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة، مع الزيارات وتجربة جدة وشريحة إنترنت ودعم الرحلة.',
     limitedJourneys:'رحلات محدودة',limitedJourneysText:'يتوفر عدد محدود فقط من الرحلات.',upcoming:'المواعيد القادمة',viewAllDates:'عرض جميع المواعيد',
     details:'رحلة متكاملة',detailsText:'كل ما تحتاجه لرحلة سلسة ومريحة وذات معنى.',
     essentials:['فنادق راقية','تنقلات خاصة','قطار الحرمين','تجربة جدة'],
-    essentialDescriptions:['إقامة في مكة والمدينة، مع تأكيد تفاصيل الفندق ضمن برنامج رحلتك النهائي.','تُرتَّب تنقلات خاصة للانتقالات والزيارات الواردة في برنامج رحلتك المؤكد.','تشمل ELITE رحلتي قطار الحرمين: من مكة إلى المدينة، ومن المدينة إلى مطار جدة. ولا يشمل القطار باقة SIGNATURE.','استكشف الأسواق والثقافة والتسوق في جدة كجزء من رحلتك.'],
+    essentialDescriptions:['إقامة في مكة والمدينة، مع تأكيد تفاصيل الفندق ضمن برنامج رحلتك النهائي.','تُرتَّب تنقلات خاصة للانتقالات والزيارات الواردة في برنامج رحلتك المؤكد.','يتم تخصيص سيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة في برنامج الرحلة.','استكشف الأسواق والثقافة والتسوق في جدة كجزء من رحلتك.'],
     reviews:'تجارب الضيوف',reviewsTitle:'تجارب حقيقية. أشخاص حقيقيون.',
     empty:'قد تكون تجربتك التالية.',emptyText:'لا ننشر شهادات مختلقة. عندما يشارك ضيوفنا الأوائل تجارب موثقة، سيظهر اسم الضيف ومدينته هنا.',
     destinations:'أكثر من العمرة',destTitle:'اكتشف مكة والمدينة وجدة',destText:'المدن المقدسة وما حول الرحلة، بترتيب مدروس يتناسب مع تجربتك.',
@@ -130,13 +130,12 @@ export default async function Home(){
   const serviceCards=[
     {label:c.essentials[0],description:c.essentialDescriptions[0],Icon:Hotel,image:serviceImages.hotel,href:'/hotels'},
     {label:c.essentials[1],description:c.essentialDescriptions[1],Icon:Car,image:serviceImages.transport,href:'/transportation'},
-    {label:c.essentials[2],description:c.essentialDescriptions[2],Icon:TrainFront,image:serviceImages.train,href:'/transportation'},
+    {label:c.essentials[2],description:c.essentialDescriptions[2],Icon:Car,image:serviceImages.transport,href:'/transportation'},
     {label:c.essentials[3],description:c.essentialDescriptions[3],Icon:MapPinned,image:serviceImages.jeddah,href:'/jeddah'},
   ] as const;
   const packageDepartures=upcomingDepartures.slice(0,4);
   const packages=[
-    {name:'SIGNATURE',price:'$2,000',tag:c.premium,title:c.signature,desc:c.signatureDesc,image:hero,href:'/packages/signature'},
-    {name:'ELITE',price:'$2,500',tag:c.higher,title:c.elite,desc:c.eliteDesc,image:madinahImage,href:'/packages/elite'}
+    {name:'JANUARY SPECIAL',price:'$2,450',tag:c.higher,title:c.elite,desc:c.eliteDesc,image:madinahImage,href:'/packages/elite'}
   ];
 
   return <div>
