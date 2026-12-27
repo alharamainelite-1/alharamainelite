@@ -51,6 +51,7 @@ export async function GET(req: Request) {
         publicDepartureQuery = publicDepartureQuery.eq('seasonal_key', 'ramadan-1448');
       } else {
         publicDepartureQuery = publicDepartureQuery.is('seasonal_key', null).not('package_id', 'is', null);
+        if (packageSlug === 'elite') publicDepartureQuery = publicDepartureQuery.gte('departure_date', '2027-01-01').lt('departure_date', '2027-02-01');
       }
 
       const { data, error } = await publicDepartureQuery;
@@ -102,6 +103,7 @@ export async function GET(req: Request) {
     } else {
       // The standard journey form must never receive seasonal departures.
       departureQuery = departureQuery.is('seasonal_key', null).eq('request_enabled', true).not('package_id', 'is', null);
+      if (packageSlug === 'elite') departureQuery = departureQuery.gte('departure_date', '2027-01-01').lt('departure_date', '2027-02-01');
     }
     const { data: departures, error } = await departureQuery;
 
