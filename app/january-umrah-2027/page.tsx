@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import {headers} from 'next/headers';
 import type {Metadata} from 'next';
 import {defaultLocale,isLocale} from '@/lib/i18n';
@@ -62,8 +63,12 @@ export default async function JanuaryUmrah2027(){
  const locale=isLocale(raw??undefined)?(raw??defaultLocale) as 'en'|'so'|'ar':defaultLocale;
  const t=content[locale];
  const requestUrl=localizedPath('/request-journey',locale)+'?package=elite';
+ const structuredData={'@context':'https://schema.org','@type':'Service','name':'January 2027 Umrah Special for Somali Muslims','serviceType':'Umrah travel package','provider':{'@type':'TravelAgency','name':'ALHARAMAIN ELITE','url':SITE_URL},'description':'10 days / 9 nights, USD 2,450 per guest. ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.','offers':{'@type':'Offer','price':'2450','priceCurrency':'USD','description':'Per guest; international flights excluded.'}};
  return <main>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData)}} />
   <section className="relative overflow-hidden bg-forest text-white">
+   <Image src="https://images.pexels.com/photos/18360295/pexels-photo-18360295.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="" fill priority sizes="100vw" className="object-cover opacity-20"/>
+   <div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/95 to-forest/75"/>
    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,162,39,.24),transparent_42%)]"/>
    <div className="container relative py-20 md:py-28">
     <div className="max-w-4xl">
