@@ -34,7 +34,7 @@ const labels={
     included:'What your journey includes',
     includedIntro:'Everything below is arranged as part of your confirmed journey, so you know exactly what you are paying for.',
     coreTitle:'Included in this journey',
-    eliteTitle:'ELITE — additional experience',
+    eliteTitle:'January Special — group transport',
     not:'Not included',
     notIntro:'International flights, personal expenses and any service not expressly confirmed in your final itinerary are not included.',
     ready:'Ready when you are',
@@ -62,7 +62,7 @@ const labels={
     included:'Waxa safarkaagu ku jiro',
     includedIntro:'Wax kasta oo hoos ku qoran waxaa lagu diyaarinayaa safarkaaga la xaqiijiyay, si aad si cad u ogaato waxa qiimahaagu daboolayo.',
     coreTitle:'Waxa safarkaaga ku jira',
-    eliteTitle:'ELITE — khibrad dheeraad ah',
+    eliteTitle:'Safarka gaarka ah ee Janaayo — gaadiidka kooxda',
     not:'Kuma jiraan',
     notIntro:'Duulimaadyada caalamiga ah, kharashaadka gaarka ah iyo adeeg kasta oo aan si cad loogu xaqiijin jadwalka ugu dambeeya kuma jiraan qiimaha safarka.',
     ready:'Markaad diyaar tahay',
@@ -90,7 +90,7 @@ const labels={
     included:'ما الذي تتضمنه رحلتك؟',
     includedIntro:'كل ما يلي يتم ترتيبه ضمن رحلتك المؤكدة، لتعرف بوضوح ما يشمله السعر.',
     coreTitle:'مشمول في هذه الرحلة',
-    eliteTitle:'ELITE — تجربة إضافية',
+    eliteTitle:'عرض يناير الخاص — تنقلات المجموعة',
     not:'غير مشمول',
     notIntro:'لا تشمل الأسعار الرحلات الدولية والمصاريف الشخصية وأي خدمة لم يتم تأكيدها صراحة في برنامج الرحلة النهائي.',
     ready:'عندما تكون مستعدًا',
@@ -118,7 +118,7 @@ const labels={
 
 
 type ItineraryDay=[string,string,string,string,string];
-type ItineraryCopy={available:string;eyebrow:string;title:string;intro:string;summary:string[];transportTitle:string;transportText:string;trainTitle:string;trainText:string;days:ItineraryDay[];clarity:string};
+type ItineraryCopy={available:string;eyebrow:string;title:string;intro:string;summary:string[];transportTitle:string;transportText:string;vehicleTitle:string;vehicleText:string;days:ItineraryDay[];clarity:string};
 
 const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
   en:{
@@ -127,8 +127,8 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
     summary:['5 DAYS · MAKKAH','1 DAY · JEDDAH EXPERIENCE','4 DAYS · MADINAH'],
     transportTitle:'Private transport for included journey movements',
     transportText:'A private Hyundai Staria is arranged for the group for included transfers, Ziyarat, local movements and the Jeddah Experience listed in your confirmed itinerary.',
-    trainTitle:'PRIVATE HYUNDAI STARIA FOR THE GROUP',
-    trainText:'Private group transport for the included journey movements in the confirmed itinerary.',
+    vehicleTitle:'PRIVATE HYUNDAI STARIA FOR THE GROUP',
+    vehicleText:'Private group transport for the included journey movements in the confirmed itinerary.',
     days:[
       ['Arrival in Makkah','Airport welcome and assistance','Private transport to Makkah','Hotel check-in and rest','Makkah'],
       ['Umrah','Umrah arrangements and guidance','Time for worship and personal rest','Journey team support','Makkah'],
@@ -210,7 +210,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   const itinerary=itineraryCopy[l];
   let departures:any[]=[];
   try{
-    const {data}=await getSupabaseAdmin().from('departures').select('id,departure_date,status').eq('status','OPEN').eq('request_enabled',true).not('package_id','is',null).gte('departure_date',riyadhToday()).order('departure_date',{ascending:true});
+    const {data}=await getSupabaseAdmin().from('departures').select('id,departure_date,status').is('seasonal_key',null).eq('status','OPEN').eq('request_enabled',true).not('package_id','is',null).gte('departure_date',riyadhToday()).order('departure_date',{ascending:true});
     departures=(data||[]).slice(0,8);
   }catch{departures=[]}
   const icons=[Hotel,Utensils,Car,MapPinned,MapPinned,Smartphone,Headphones,Globe2,ShieldCheck] as const;
@@ -285,8 +285,8 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
           summary={itinerary.summary}
           transportTitle={itinerary.transportTitle}
           transportText={itinerary.transportText}
-          trainTitle={itinerary.trainTitle}
-          trainText={itinerary.trainText}
+          vehicleTitle={itinerary.vehicleTitle}
+          vehicleText={itinerary.vehicleText}
           days={itinerary.days}
           clarity={itinerary.clarity}
         />
