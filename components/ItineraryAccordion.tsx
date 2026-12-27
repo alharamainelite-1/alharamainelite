@@ -14,13 +14,13 @@ type Props={
   summary:string[];
   transportTitle:string;
   transportText:string;
-  trainTitle:string;
-  trainText:string;
+  vehicleTitle:string;
+  vehicleText:string;
   days:Day[];
   clarity:string;
 };
 
-export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summary,transportTitle,transportText,trainTitle,trainText,days,clarity}:Props){
+export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summary,transportTitle,transportText,vehicleTitle,vehicleText,days,clarity}:Props){
   const [open,setOpen]=useState(false);
   const isAr=locale==='ar';
   const labels={
@@ -51,8 +51,8 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           <p className='mt-3 text-sm leading-7 text-forest/65'>{transportText}</p>
         </div>
         {slug==='elite'&&<div className='rounded-2xl bg-forest p-5 text-white'>
-          <div className='eyebrow text-gold'>{trainTitle}</div>
-          <p className='mt-3 text-sm leading-7 text-white/70'>{trainText}</p>
+          <div className='eyebrow text-gold'>{vehicleTitle}</div>
+          <p className='mt-3 text-sm leading-7 text-white/70'>{vehicleText}</p>
         </div>}
       </div>
 
