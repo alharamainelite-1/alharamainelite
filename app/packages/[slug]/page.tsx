@@ -149,8 +149,8 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
     summary:['5 MAALMOOD · MAKKAH','1 MAALIN · KHIBRADDA JEDDAH','4 MAALMOOD · MADIINAH'],
     transportTitle:'Gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka',
     transportText:'Hyundai Staria gaar ah ayaa kooxda loogu diyaarinayaa wareejinta, Ziyaraat-ka, dhaqdhaqaaqyada gudaha iyo Khibradda Jeddah ee ku jira jadwalka safarkaaga la xaqiijiyay.',
-    trainTitle:'HYUNDAI STARIA GAAR U AH KOXDA',
-    trainText:'Gaadiid gaar ah oo kooxda loogu diyaariyay dhaqdhaqaaqyada ku jira jadwalka safarka.',
+    vehicleTitle:'HYUNDAI STARIA GAAR U AH KOXDA',
+    vehicleText:'Gaadiid gaar ah oo kooxda loogu diyaariyay dhaqdhaqaaqyada ku jira jadwalka safarka.',
     days:[
       ['Imaatinka Makkah','Soo dhoweyn iyo caawimo garoonka','Gaadiid gaar ah oo Makkah lagu aado','Gelitaanka hoteelka iyo nasasho','Makkah'],
       ['Cumro','Qorshaynta iyo hagidda Cumrada','Waqti cibaado iyo nasasho','Taageerada kooxda safarka','Makkah'],
