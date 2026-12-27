@@ -17,12 +17,12 @@ const content={
  en:{
   eyebrow:'JANUARY 2027 · SOMALI UMRAH JOURNEY',
   title:'A meaningful Umrah journey for Somali Muslims abroad.',
-  intro:'A thoughtfully arranged 10-day / 9-night journey for Somali families and travellers living in the USA, UK, Canada, Europe and Australia.',
-  price:'$2,450',per:'per guest',duration:'10 days / 9 nights',flights:'International flights are not included',
+  intro:'A thoughtfully arranged 13-day / 12-night journey for Somali families and travellers living in the USA, UK, Canada, Europe and Australia.',
+  price:'$2,450',per:'per guest',duration:'13 days / 12 nights',flights:'International flights are not included',
   includedTitle:'Your January Special includes',
   included:['Premium accommodation in Makkah and Madinah','Daily breakfast','Private Hyundai Staria arranged for the group for included journey movements','Makkah and Madinah Ziyarat','A Jeddah experience, including Somali-market shopping where scheduled in the confirmed itinerary','SIM card with internet','Journey coordination and support','Saudi tourist visa application arrangements, subject to eligibility and official approval','Travel health insurance, subject to policy terms, limits and exclusions'],
   timingTitle:'Your expected travel period',
-  timing:'Share your preferred January travel period in the request form. Specific departure dates will be shared only after they are confirmed by our team.',
+  timing:'Planned departures: January 1, 5, 10, 15 and 20, 2027. Select your preferred date in the request form. Final availability is confirmed by our team.',
   processTitle:'A request is the first step',
   process:'Submitting a journey request does not confirm a booking, issue a flight ticket or guarantee visa approval. Our team will review your details, check the arrangements and contact you before any booking is confirmed.',
   cta:'Request the January journey',secondary:'View the journey details',
@@ -31,12 +31,12 @@ const content={
  so:{
   eyebrow:'JANAAYO 2027 · SAFARKA CUMRADA EE SOOMAALIDA',
   title:'Safar Cumro oo qiimo leh oo loogu talagalay Muslimiinta Soomaaliyeed ee dibadda ku nool.',
-  intro:'Safar si taxaddar leh loo qorsheeyay oo ah 10 maalmood iyo 9 habeen, kuna habboon qoysaska iyo dadka Soomaaliyeed ee ku nool USA, UK, Canada, Yurub iyo Australia.',
-  price:'$2,450',per:'qofkiiba',duration:'10 maalmood / 9 habeen',flights:'Duulimaadyada caalamiga ah kuma jiraan',
+  intro:'Safar si taxaddar leh loo qorsheeyay oo ah 13 maalmood iyo 12 habeen, kuna habboon qoysaska iyo dadka Soomaaliyeed ee ku nool USA, UK, Canada, Yurub iyo Australia.',
+  price:'$2,450',per:'qofkiiba',duration:'13 maalmood / 12 habeen',flights:'Duulimaadyada caalamiga ah kuma jiraan',
   includedTitle:'Waxa ku jira Safarka Gaarka ah ee Janaayo',
   included:['Hoteello heer sare ah oo ku yaal Makkah iyo Madiinah','Quraac maalinle ah','Hyundai Staria gaar ah oo kooxda loogu diyaariyo dhaqdhaqaaqyada safarka ee ku jira barnaamijka','Ziyaaro Makkah iyo Madiinah','Khibradda Jeddah, oo ay ku jirto booqashada Suuqa Soomaalida marka lagu daro jadwalka la xaqiijiyay','SIM card leh internet','Isku-duwid iyo taageero inta safarka lagu jiro','Diyaarinta codsiga fiisaha dalxiiska Sacuudiga, iyadoo ku xiran u-qalmitaanka iyo oggolaanshaha rasmiga ah','Caymiska caafimaadka safarka, iyadoo la raacayo shuruudaha, xaddidaadaha iyo waxyaabaha ka reeban caymiska'],
   timingTitle:'Muddada safarka ee aad filayso',
-  timing:'Foomka codsiga ku sheeg muddada Janaayo ee aad doorbidayso. Taariikhaha saxda ah waxaa la wadaagi doonaa kaddib marka kooxdayadu xaqiijiso.',
+  timing:'Taariikhaha qorshaysan waa 1, 5, 10, 15 iyo 20 Janaayo 2027. Ka dooro taariikhda aad doorbidayso foomka codsiga. Kooxdayadu waxay xaqiijin doontaa helitaanka ugu dambeeya.',
   processTitle:'Codsigu waa tallaabada koowaad',
   process:'Dirista codsiga safarku ma xaqiijinayso booking, ma soo saarayso tigidh duulimaad, mana dammaanad qaaddo fiiso. Kooxdayadu waxay dib u eegaysaa faahfaahintaada, hubinaysaa qabanqaabada, kadibna way kula soo xiriiraysaa ka hor xaqiijinta booking-ka.',
   cta:'Codso safarka Janaayo',secondary:'Eeg faahfaahinta safarka',
@@ -45,12 +45,12 @@ const content={
  ar:{
   eyebrow:'يناير 2027 · رحلة عمرة للمسلمين الصوماليين',
   title:'رحلة عمرة هادفة للمسلمين الصوماليين المقيمين في الخارج.',
-  intro:'رحلة مدروسة لمدة 10 أيام و9 ليالٍ للعائلات والمسافرين الصوماليين المقيمين في الولايات المتحدة والمملكة المتحدة وكندا وأوروبا وأستراليا.',
-  price:'2,450 دولارًا',per:'للضيف الواحد',duration:'10 أيام / 9 ليالٍ',flights:'الرحلات الدولية غير مشمولة',
+  intro:'رحلة مدروسة لمدة 13 يومًا و12 ليلة للعائلات والمسافرين الصوماليين المقيمين في الولايات المتحدة والمملكة المتحدة وكندا وأوروبا وأستراليا.',
+  price:'2,450 دولارًا',per:'للضيف الواحد',duration:'13 يومًا / 12 ليلة',flights:'الرحلات الدولية غير مشمولة',
   includedTitle:'يشمل عرض يناير الخاص',
   included:['إقامة راقية في مكة والمدينة','إفطار يومي','سيارة Hyundai Staria خاصة بالمجموعة للتنقلات الواردة في البرنامج','زيارات مكة والمدينة','تجربة جدة، بما فيها التسوق في السوق الصومالي عند إدراجه في البرنامج المؤكد','شريحة اتصال مع إنترنت','تنسيق ودعم طوال الرحلة','ترتيبات طلب التأشيرة السياحية السعودية وفق الأهلية والموافقة الرسمية','تأمين صحي للسفر وفق شروط الوثيقة وحدود التغطية والاستثناءات'],
   timingTitle:'فترة السفر المتوقعة',
-  timing:'شاركنا فترة السفر التي تفضلها في نموذج الطلب. لن نعلن مواعيد محددة إلا بعد اعتمادها من فريقنا.',
+  timing:'مواعيد الانطلاق المخططة: 1 و5 و10 و15 و20 يناير 2027. اختر الموعد المناسب في نموذج الطلب، ويؤكد فريقنا التوافر النهائي.',
   processTitle:'الطلب هو الخطوة الأولى',
   process:'إرسال طلب الرحلة لا يعني تأكيد الحجز أو إصدار تذكرة طيران أو ضمان الموافقة على التأشيرة. سيراجع فريقنا التفاصيل ويتحقق من الترتيبات ويتواصل معك قبل تأكيد أي حجز.',
   cta:'اطلب رحلة يناير',secondary:'عرض تفاصيل الرحلة',
@@ -63,7 +63,7 @@ export default async function JanuaryUmrah2027(){
  const locale=isLocale(raw??undefined)?(raw??defaultLocale) as 'en'|'so'|'ar':defaultLocale;
  const t=content[locale];
  const requestUrl=localizedPath('/request-journey',locale)+'?package=elite&source=january-2027';
- const structuredData={'@context':'https://schema.org','@type':'Service','name':'January 2027 Umrah Special for Somali Muslims','serviceType':'Umrah travel package','provider':{'@type':'TravelAgency','name':'ALHARAMAIN ELITE','url':SITE_URL},'description':'10 days / 9 nights, USD 2,450 per guest. ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.','offers':{'@type':'Offer','price':'2450','priceCurrency':'USD','description':'Per guest; international flights excluded.'}};
+ const structuredData={'@context':'https://schema.org','@type':'Service','name':'January 2027 Umrah Special for Somali Muslims','serviceType':'Umrah travel package','provider':{'@type':'TravelAgency','name':'ALHARAMAIN ELITE','url':SITE_URL},'description':'13 days / 12 nights, USD 2,450 per guest. ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.','offers':{'@type':'Offer','price':'2450','priceCurrency':'USD','description':'Per guest; international flights excluded.'}};
  return <main>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData)}} />
   <section className="relative overflow-hidden bg-forest text-white">
@@ -101,6 +101,6 @@ export default async function JanuaryUmrah2027(){
    </div>
    <div className="container mt-6"><div className="rounded-2xl bg-forest p-6 text-white md:p-8"><p className="leading-7 text-white/75">{t.note}</p><Link href={requestUrl} className="btn mt-6 bg-gold text-forest">{t.cta}</Link></div></div>
   </section>
-  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Service','name':'January 2027 Umrah Special for Somali Muslims','description':'A 10-day / 9-night January Umrah journey for Somali Muslims abroad, with ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.','provider':{'@type':'Organization','name':'ALHARAMAIN ELITE','url':SITE_URL},'offers':{'@type':'Offer','price':'2450','priceCurrency':'USD','url':SITE_URL+'/january-umrah-2027'}})}} />
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Service','name':'January 2027 Umrah Special for Somali Muslims','description':'A 13-day / 12-night January Umrah journey for Somali Muslims abroad, with ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.','provider':{'@type':'Organization','name':'ALHARAMAIN ELITE','url':SITE_URL},'offers':{'@type':'Offer','price':'2450','priceCurrency':'USD','url':SITE_URL+'/january-umrah-2027'}})}} />
  </main>;
 }
