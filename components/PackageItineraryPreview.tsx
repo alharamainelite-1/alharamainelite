@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import Link from 'next/link';
 import {ChevronDown,Check,Car} from 'lucide-react';
-import {localizedPath} from '@/lib/i18n';
+import {localizedPath} from '@/lib/seo';
 
 type Props={
   locale:'en'|'so'|'ar';
