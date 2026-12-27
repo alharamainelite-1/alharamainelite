@@ -195,11 +195,11 @@ function departureLabel(date:string,locale:string){
 
 export default async function PackagePage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
-  if(slug==='signature') redirect('/packages');
-  const p=packages[slug as 'signature'|'elite'];
-  if(!p) notFound();
   const raw=(await headers()).get('x-he-locale');
   const l=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
+  if(slug==='signature') redirect(localizedPath('/packages',l));
+  const p=packages[slug as 'signature'|'elite'];
+  if(!p) notFound();
   const t=labels[l];
   const includedFeatures=slug==='elite'?[[t.eliteHotel,t.eliteHotelDesc] as const,...t.features.slice(1)]:t.features;
   const positioning=l==='ar'
