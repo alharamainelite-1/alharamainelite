@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import Link from 'next/link';
 import {ChevronDown,Check,Car} from 'lucide-react';
+import {localizedPath} from '@/lib/i18n';
 
 type Props={
   locale:'en'|'so'|'ar';
@@ -49,7 +50,7 @@ export default function PackageItineraryPreview({locale,slug}:Props){
           <span className='ml-auto text-end text-forest/60'>{title}</span>
         </div>)}
       </div>
-      <Link href={'/packages/'+slug} className='mt-4 block text-center text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4'>{t.details}</Link>
+      <Link href={localizedPath('/packages/'+slug,locale)} className='mt-4 block text-center text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4'>{t.details}</Link>
       {open&&<button type='button' onClick={()=>setOpen(false)} className='mt-3 block w-full text-center text-xs text-forest/45'>{t.close}</button>}
     </div>}
   </div>;
