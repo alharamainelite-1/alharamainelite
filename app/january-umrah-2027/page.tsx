@@ -96,5 +96,6 @@ export default async function JanuaryUmrah2027(){
    </div>
    <div className="container mt-6"><div className="rounded-2xl bg-forest p-6 text-white md:p-8"><p className="leading-7 text-white/75">{t.note}</p><Link href={requestUrl} className="btn mt-6 bg-gold text-forest">{t.cta}</Link></div></div>
   </section>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Service','name':'January 2027 Umrah Special for Somali Muslims','description':'A 10-day / 9-night January Umrah journey for Somali Muslims abroad, with ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.','provider':{'@type':'Organization','name':'ALHARAMAIN ELITE','url':SITE_URL},'offers':{'@type':'Offer','price':'2450','priceCurrency':'USD','url':SITE_URL+'/january-umrah-2027'}})}} />
  </main>;
 }
