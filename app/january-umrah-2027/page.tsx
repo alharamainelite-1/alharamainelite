@@ -4,7 +4,7 @@ import type {Metadata} from 'next';
 import {defaultLocale,isLocale} from '@/lib/i18n';
 import {SEO_PAGES,SITE_URL,localizedMetadata,localizedPath} from '@/lib/seo';
 
-export const dynamic='force-static';
+export const dynamic='force-dynamic';
 
 export async function generateMetadata():Promise<Metadata>{
   const raw=(await headers()).get('x-he-locale');
