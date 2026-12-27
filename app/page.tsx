@@ -83,7 +83,7 @@ export default async function Home(){
   const t=messages[locale].home;
   const nav=messages[locale].nav;
   const localPath=(path:string)=>localizedPath(path,locale);
-  const durationLabel=locale==='ar'?'10 أيام / 9 ليالٍ':locale==='so'?'10 maalmood / 9 habeen':'10 days / 9 nights';
+  const durationLabel=locale==='ar'?'13 يومًا / 12 ليلة':locale==='so'?'13 maalmood / 12 habeen':'13 days / 12 nights';
   const c=copy[locale];
   const ramadanFeature={
     en:{eyebrow:'SEASONAL FEATURE · RAMADAN 1448 AH',title:'Make this Ramadan a journey to remember',description:'A thoughtfully coordinated Ramadan Umrah experience for Somali families and Muslims living abroad.',price:'$3,950',per:'per guest',duration:'13 days / 12 nights',includes:'International flights and Umrah visa arrangements included',jeddah:'Includes a visit to the Somali Market in Jeddah',connectivity:'Local internet SIM or eSIM included',cta:'Explore Ramadan Umrah',note:'Send a request to discuss your preferred dates. Your request is not a confirmed booking.'},
@@ -258,7 +258,7 @@ export default async function Home(){
     <section className="border-y border-forest/10 bg-[#f7f3ea] py-8">
       <div className="container grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          ['10','DAYS / 9 NIGHTS','10 أيام / 9 ليالٍ','10 MAALMOOD / 9 HABEEN'],
+          ['13','DAYS / 12 NIGHTS','13 يومًا / 12 ليلة','13 MAALMOOD / 12 HABEEN'],
           ['5–8','GUESTS / GROUP','ضيوف / مجموعة','MARTI / KOX'],
           ['3','LANGUAGES','لغات','Luqadood'],
           ['1','JANUARY SPECIAL JOURNEY','رحلة يناير الخاصة','HAL SAFAR OO GAAR AH OO JANAAYO']
