@@ -1,0 +1,100 @@
+import Link from 'next/link';
+import {headers} from 'next/headers';
+import type {Metadata} from 'next';
+import {defaultLocale,isLocale} from '@/lib/i18n';
+import {SEO_PAGES,SITE_URL,localizedMetadata,localizedPath} from '@/lib/seo';
+
+export const dynamic='force-static';
+
+export async function generateMetadata():Promise<Metadata>{
+  const raw=(await headers()).get('x-he-locale');
+  const locale=raw==='so'||raw==='ar'?raw:'en';
+  return localizedMetadata('/january-umrah-2027',locale,SEO_PAGES['/january-umrah-2027']);
+}
+
+const content={
+ en:{
+  eyebrow:'JANUARY 2027 · SOMALI UMRAH JOURNEY',
+  title:'A meaningful Umrah journey for Somali Muslims abroad.',
+  intro:'A thoughtfully arranged 10-day / 9-night journey for Somali families and travellers living in the USA, UK, Canada, Europe and Australia.',
+  price:'$2,450',per:'per guest',duration:'10 days / 9 nights',flights:'International flights are not included',
+  includedTitle:'Your January Special includes',
+  included:['ELITE-level accommodation in Makkah and Madinah','Daily breakfast','Private Hyundai Staria arranged for the group for included journey movements','Makkah and Madinah Ziyarat','A Jeddah experience, including Somali-market shopping where scheduled in the confirmed itinerary','SIM card with internet','Journey coordination and support','Saudi tourist visa application arrangements, subject to eligibility and official approval','Travel health insurance, subject to policy terms, limits and exclusions'],
+  timingTitle:'Your expected travel period',
+  timing:'Share your preferred January travel period in the request form. Specific departure dates will be shared only after they are confirmed by our team.',
+  processTitle:'A request is the first step',
+  process:'Submitting a journey request does not confirm a booking, issue a flight ticket or guarantee visa approval. Our team will review your details, check the arrangements and contact you before any booking is confirmed.',
+  cta:'Request the January journey',secondary:'View the journey details',
+  note:'The final itinerary and included arrangements are confirmed with each guest before payment and booking confirmation.'
+ },
+ so:{
+  eyebrow:'JANAAYO 2027 · SAFARKA CUMRADA EE SOOMAALIDA',
+  title:'Safar Cumro oo qiimo leh oo loogu talagalay Muslimiinta Soomaaliyeed ee dibadda ku nool.',
+  intro:'Safar si taxaddar leh loo qorsheeyay oo ah 10 maalmood iyo 9 habeen, kuna habboon qoysaska iyo dadka Soomaaliyeed ee ku nool USA, UK, Canada, Yurub iyo Australia.',
+  price:'$2,450',per:'qofkiiba',duration:'10 maalmood / 9 habeen',flights:'Duulimaadyada caalamiga ah kuma jiraan',
+  includedTitle:'Waxa ku jira Safarka Gaarka ah ee Janaayo',
+  included:['Hoteello heerka ELITE ah oo ku yaal Makkah iyo Madiinah','Quraac maalinle ah','Hyundai Staria gaar ah oo kooxda loogu diyaariyo dhaqdhaqaaqyada safarka ee ku jira barnaamijka','Ziyaaro Makkah iyo Madiinah','Khibradda Jeddah, oo ay ku jirto booqashada Suuqa Soomaalida marka lagu daro jadwalka la xaqiijiyay','SIM card leh internet','Isku-duwid iyo taageero inta safarka lagu jiro','Diyaarinta codsiga fiisaha dalxiiska Sacuudiga, iyadoo ku xiran u-qalmitaanka iyo oggolaanshaha rasmiga ah','Caymiska caafimaadka safarka, iyadoo la raacayo shuruudaha, xaddidaadaha iyo waxyaabaha ka reeban caymiska'],
+  timingTitle:'Muddada safarka ee aad filayso',
+  timing:'Foomka codsiga ku sheeg muddada Janaayo ee aad doorbidayso. Taariikhaha saxda ah waxaa la wadaagi doonaa kaddib marka kooxdayadu xaqiijiso.',
+  processTitle:'Codsigu waa tallaabada koowaad',
+  process:'Dirista codsiga safarku ma xaqiijinayso booking, ma soo saarayso tigidh duulimaad, mana dammaanad qaaddo fiiso. Kooxdayadu waxay dib u eegaysaa faahfaahintaada, hubinaysaa qabanqaabada, kadibna way kula soo xiriiraysaa ka hor xaqiijinta booking-ka.',
+  cta:'Codso safarka Janaayo',secondary:'Eeg faahfaahinta safarka',
+  note:'Jadwalka ugu dambeeya iyo adeegyada ku jira waxaa marti kasta lala xaqiijinayaa ka hor lacag-bixinta iyo xaqiijinta booking-ka.'
+ },
+ ar:{
+  eyebrow:'يناير 2027 · رحلة عمرة للمسلمين الصوماليين',
+  title:'رحلة عمرة هادفة للمسلمين الصوماليين المقيمين في الخارج.',
+  intro:'رحلة مدروسة لمدة 10 أيام و9 ليالٍ للعائلات والمسافرين الصوماليين المقيمين في الولايات المتحدة والمملكة المتحدة وكندا وأوروبا وأستراليا.',
+  price:'2,450 دولارًا',per:'للضيف الواحد',duration:'10 أيام / 9 ليالٍ',flights:'الرحلات الدولية غير مشمولة',
+  includedTitle:'يشمل عرض يناير الخاص',
+  included:['إقامة بمستوى ELITE في مكة والمدينة','إفطار يومي','سيارة Hyundai Staria خاصة بالمجموعة للتنقلات الواردة في البرنامج','زيارات مكة والمدينة','تجربة جدة، بما فيها التسوق في السوق الصومالي عند إدراجه في البرنامج المؤكد','شريحة اتصال مع إنترنت','تنسيق ودعم طوال الرحلة','ترتيبات طلب التأشيرة السياحية السعودية وفق الأهلية والموافقة الرسمية','تأمين صحي للسفر وفق شروط الوثيقة وحدود التغطية والاستثناءات'],
+  timingTitle:'فترة السفر المتوقعة',
+  timing:'شاركنا فترة السفر التي تفضلها في نموذج الطلب. لن نعلن مواعيد محددة إلا بعد اعتمادها من فريقنا.',
+  processTitle:'الطلب هو الخطوة الأولى',
+  process:'إرسال طلب الرحلة لا يعني تأكيد الحجز أو إصدار تذكرة طيران أو ضمان الموافقة على التأشيرة. سيراجع فريقنا التفاصيل ويتحقق من الترتيبات ويتواصل معك قبل تأكيد أي حجز.',
+  cta:'اطلب رحلة يناير',secondary:'عرض تفاصيل الرحلة',
+  note:'يتم تأكيد البرنامج النهائي والخدمات المشمولة مع كل ضيف قبل الدفع وتأكيد الحجز.'
+ }
+} as const;
+
+export default async function JanuaryUmrah2027(){
+ const raw=(await headers()).get('x-he-locale');
+ const locale=isLocale(raw??undefined)?(raw??defaultLocale) as 'en'|'so'|'ar':defaultLocale;
+ const t=content[locale];
+ const requestUrl=localizedPath('/request-journey',locale)+'?package=elite';
+ return <main>
+  <section className="relative overflow-hidden bg-forest text-white">
+   <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,162,39,.24),transparent_42%)]"/>
+   <div className="container relative py-20 md:py-28">
+    <div className="max-w-4xl">
+     <div className="eyebrow text-gold">{t.eyebrow}</div>
+     <h1 className="serif mt-5 text-5xl leading-tight md:text-7xl">{t.title}</h1>
+     <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">{t.intro}</p>
+     <div className="mt-8 flex flex-wrap items-end gap-5">
+      <div><div className="serif text-5xl text-gold">{t.price}</div><div className="mt-1 text-sm text-white/65">{t.per}</div></div>
+      <div className="text-sm text-white/75">{t.duration}<br/>{t.flights}</div>
+     </div>
+     <div className="mt-9 flex flex-wrap gap-3">
+      <Link href={requestUrl} className="btn bg-gold text-forest">{t.cta}</Link>
+      <a href="#included" className="btn border border-white/30 text-white">{t.secondary}</a>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="included" className="section bg-ivory">
+   <div className="container grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+    <div><div className="eyebrow">ALHARAMAIN ELITE</div><h2 className="serif mt-3 text-4xl text-forest md:text-5xl">{t.includedTitle}</h2></div>
+    <div className="grid gap-3 sm:grid-cols-2">
+     {t.included.map((item,i)=><div key={i} className="flex gap-3 rounded-2xl border border-forest/10 bg-white p-5 text-sm leading-6 text-forest/75"><span className="mt-1 text-gold">✓</span><span>{item}</span></div>)}
+    </div>
+   </div>
+  </section>
+  <section className="section">
+   <div className="container grid gap-6 md:grid-cols-2">
+    <div className="card p-7 md:p-9"><div className="eyebrow">{t.timingTitle}</div><p className="mt-4 leading-7 text-forest/65">{t.timing}</p></div>
+    <div className="card p-7 md:p-9"><div className="eyebrow">{t.processTitle}</div><p className="mt-4 leading-7 text-forest/65">{t.process}</p></div>
+   </div>
+   <div className="container mt-6"><div className="rounded-2xl bg-forest p-6 text-white md:p-8"><p className="leading-7 text-white/75">{t.note}</p><Link href={requestUrl} className="btn mt-6 bg-gold text-forest">{t.cta}</Link></div></div>
+  </section>
+ </main>;
+}
