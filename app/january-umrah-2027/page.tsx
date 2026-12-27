@@ -20,7 +20,7 @@ const content={
   intro:'A thoughtfully arranged 10-day / 9-night journey for Somali families and travellers living in the USA, UK, Canada, Europe and Australia.',
   price:'$2,450',per:'per guest',duration:'10 days / 9 nights',flights:'International flights are not included',
   includedTitle:'Your January Special includes',
-  included:['ELITE-level accommodation in Makkah and Madinah','Daily breakfast','Private Hyundai Staria arranged for the group for included journey movements','Makkah and Madinah Ziyarat','A Jeddah experience, including Somali-market shopping where scheduled in the confirmed itinerary','SIM card with internet','Journey coordination and support','Saudi tourist visa application arrangements, subject to eligibility and official approval','Travel health insurance, subject to policy terms, limits and exclusions'],
+  included:['Premium accommodation in Makkah and Madinah','Daily breakfast','Private Hyundai Staria arranged for the group for included journey movements','Makkah and Madinah Ziyarat','A Jeddah experience, including Somali-market shopping where scheduled in the confirmed itinerary','SIM card with internet','Journey coordination and support','Saudi tourist visa application arrangements, subject to eligibility and official approval','Travel health insurance, subject to policy terms, limits and exclusions'],
   timingTitle:'Your expected travel period',
   timing:'Share your preferred January travel period in the request form. Specific departure dates will be shared only after they are confirmed by our team.',
   processTitle:'A request is the first step',
@@ -34,7 +34,7 @@ const content={
   intro:'Safar si taxaddar leh loo qorsheeyay oo ah 10 maalmood iyo 9 habeen, kuna habboon qoysaska iyo dadka Soomaaliyeed ee ku nool USA, UK, Canada, Yurub iyo Australia.',
   price:'$2,450',per:'qofkiiba',duration:'10 maalmood / 9 habeen',flights:'Duulimaadyada caalamiga ah kuma jiraan',
   includedTitle:'Waxa ku jira Safarka Gaarka ah ee Janaayo',
-  included:['Hoteello heerka ELITE ah oo ku yaal Makkah iyo Madiinah','Quraac maalinle ah','Hyundai Staria gaar ah oo kooxda loogu diyaariyo dhaqdhaqaaqyada safarka ee ku jira barnaamijka','Ziyaaro Makkah iyo Madiinah','Khibradda Jeddah, oo ay ku jirto booqashada Suuqa Soomaalida marka lagu daro jadwalka la xaqiijiyay','SIM card leh internet','Isku-duwid iyo taageero inta safarka lagu jiro','Diyaarinta codsiga fiisaha dalxiiska Sacuudiga, iyadoo ku xiran u-qalmitaanka iyo oggolaanshaha rasmiga ah','Caymiska caafimaadka safarka, iyadoo la raacayo shuruudaha, xaddidaadaha iyo waxyaabaha ka reeban caymiska'],
+  included:['Hoteello heer sare ah oo ku yaal Makkah iyo Madiinah','Quraac maalinle ah','Hyundai Staria gaar ah oo kooxda loogu diyaariyo dhaqdhaqaaqyada safarka ee ku jira barnaamijka','Ziyaaro Makkah iyo Madiinah','Khibradda Jeddah, oo ay ku jirto booqashada Suuqa Soomaalida marka lagu daro jadwalka la xaqiijiyay','SIM card leh internet','Isku-duwid iyo taageero inta safarka lagu jiro','Diyaarinta codsiga fiisaha dalxiiska Sacuudiga, iyadoo ku xiran u-qalmitaanka iyo oggolaanshaha rasmiga ah','Caymiska caafimaadka safarka, iyadoo la raacayo shuruudaha, xaddidaadaha iyo waxyaabaha ka reeban caymiska'],
   timingTitle:'Muddada safarka ee aad filayso',
   timing:'Foomka codsiga ku sheeg muddada Janaayo ee aad doorbidayso. Taariikhaha saxda ah waxaa la wadaagi doonaa kaddib marka kooxdayadu xaqiijiso.',
   processTitle:'Codsigu waa tallaabada koowaad',
@@ -48,7 +48,7 @@ const content={
   intro:'رحلة مدروسة لمدة 10 أيام و9 ليالٍ للعائلات والمسافرين الصوماليين المقيمين في الولايات المتحدة والمملكة المتحدة وكندا وأوروبا وأستراليا.',
   price:'2,450 دولارًا',per:'للضيف الواحد',duration:'10 أيام / 9 ليالٍ',flights:'الرحلات الدولية غير مشمولة',
   includedTitle:'يشمل عرض يناير الخاص',
-  included:['إقامة بمستوى ELITE في مكة والمدينة','إفطار يومي','سيارة Hyundai Staria خاصة بالمجموعة للتنقلات الواردة في البرنامج','زيارات مكة والمدينة','تجربة جدة، بما فيها التسوق في السوق الصومالي عند إدراجه في البرنامج المؤكد','شريحة اتصال مع إنترنت','تنسيق ودعم طوال الرحلة','ترتيبات طلب التأشيرة السياحية السعودية وفق الأهلية والموافقة الرسمية','تأمين صحي للسفر وفق شروط الوثيقة وحدود التغطية والاستثناءات'],
+  included:['إقامة راقية في مكة والمدينة','إفطار يومي','سيارة Hyundai Staria خاصة بالمجموعة للتنقلات الواردة في البرنامج','زيارات مكة والمدينة','تجربة جدة، بما فيها التسوق في السوق الصومالي عند إدراجه في البرنامج المؤكد','شريحة اتصال مع إنترنت','تنسيق ودعم طوال الرحلة','ترتيبات طلب التأشيرة السياحية السعودية وفق الأهلية والموافقة الرسمية','تأمين صحي للسفر وفق شروط الوثيقة وحدود التغطية والاستثناءات'],
   timingTitle:'فترة السفر المتوقعة',
   timing:'شاركنا فترة السفر التي تفضلها في نموذج الطلب. لن نعلن مواعيد محددة إلا بعد اعتمادها من فريقنا.',
   processTitle:'الطلب هو الخطوة الأولى',
@@ -62,7 +62,7 @@ export default async function JanuaryUmrah2027(){
  const raw=(await headers()).get('x-he-locale');
  const locale=isLocale(raw??undefined)?(raw??defaultLocale) as 'en'|'so'|'ar':defaultLocale;
  const t=content[locale];
- const requestUrl=localizedPath('/request-journey',locale)+'?package=elite';
+ const requestUrl=localizedPath('/request-journey',locale)+'?package=elite&source=january-2027';
  const structuredData={'@context':'https://schema.org','@type':'Service','name':'January 2027 Umrah Special for Somali Muslims','serviceType':'Umrah travel package','provider':{'@type':'TravelAgency','name':'ALHARAMAIN ELITE','url':SITE_URL},'description':'10 days / 9 nights, USD 2,450 per guest. ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.','offers':{'@type':'Offer','price':'2450','priceCurrency':'USD','description':'Per guest; international flights excluded.'}};
  return <main>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData)}} />
