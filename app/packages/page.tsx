@@ -56,7 +56,7 @@ export default async function Packages(){
   const l=isLocale(raw ?? undefined)?(raw ?? defaultLocale) as 'en' | 'so' | 'ar':defaultLocale;
   const t=copy[l];
   let departures:{id:string;departure_date:string}[]=[];
-  try{const {data,error}=await getSupabaseAdmin().from('departures').select('id,departure_date').is('seasonal_key',null).eq('status','OPEN').gte('departure_date',riyadhToday()).order('departure_date',{ascending:true}).limit(8);if(error)throw error;departures=data||[];}catch(error){console.error('public_package_departures_load_failed',error);}
+  try{const {data,error}=await getSupabaseAdmin().from('departures').select('id,departure_date').is('seasonal_key',null).eq('status','OPEN').eq('request_enabled',true).not('package_id','is',null).gte('departure_date',riyadhToday()).order('departure_date',{ascending:true}).limit(8);if(error)throw error;departures=data||[];}catch(error){console.error('public_package_departures_load_failed',error);}
   const notBoxes=l==='ar'?['الرحلات الدولية','المصاريف الشخصية','الخدمات غير المؤكدة']:l==='so'?['Duulimaadyada caalamiga ah','Kharashaadka gaarka ah','Adeegyada aan la xaqiijin']:['International flights','Personal expenses','Unconfirmed services'];
   const cards=[
     {p:packages.elite,image:images.elite,best:t.eliteBest,extra:[t.eliteHotel,...t.features.slice(1),...t.eliteExtra]},
@@ -77,7 +77,7 @@ export default async function Packages(){
             <div className="mt-7 grid gap-3 border-t border-forest/10 pt-7 sm:grid-cols-2">{extra.map(f=><div key={f} className="flex gap-3 text-sm leading-6 text-forest/75"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"/>{f}</div>)}</div>
             <PackageItineraryPreview locale={l} slug={p.slug as 'signature'|'elite'}/>
             <div className="mt-7 rounded-2xl border border-gold/25 bg-[#f7f3ea] p-5"><div className="text-xs font-bold uppercase tracking-[.12em] text-[#9b6a10]">{t.availableDepartures}</div>{departures.length?<div className="mt-3 flex flex-wrap gap-2">{departures.map(d=><TrackedLink key={d.id} href={localizedPath('/request-journey',l)+'?package='+p.slug+'&departure='+encodeURIComponent(d.id)} eventName="package_selection" eventParams={{package:p.slug,source:"packages-departure-date"}} className="rounded-xl border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-gold">{departureLabel(d.departure_date,l)}</TrackedLink>)}</div>:<p className="mt-2 text-sm leading-6 text-forest/60">{t.noDepartures}</p>}</div>
-            <TrackedLink href={localizedPath('/packages/'+p.slug,l)} eventName="package_selection" eventParams={{package:p.slug,source:"packages-page"}} className="btn btn-primary mt-8 w-full">{t.request}</TrackedLink>
+            <TrackedLink href={localizedPath('/january-umrah-2027',l)} eventName="package_selection" eventParams={{package:p.slug,source:"packages-page"}} className="btn btn-primary mt-8 w-full">{t.request}</TrackedLink>
           </div>
         </article>)}
         <article className="overflow-hidden rounded-[28px] border border-gold/50 bg-white shadow-[0_28px_90px_rgba(6,63,53,.09)]">
