@@ -219,7 +219,7 @@ export default async function PackagePage({params}:{params:Promise<{slug:string}
   const itinerary=itineraryCopy[l];
   let departures:any[]=[];
   try{
-    const {data}=await getSupabaseAdmin().from('departures').select('id,departure_date,status').is('seasonal_key',null).eq('status','OPEN').eq('request_enabled',true).not('package_id','is',null).gte('departure_date','2027-01-01').lt('departure_date','2027-02-01').gte('departure_date',riyadhToday()).order('departure_date',{ascending:true});
+    const {data}=await getSupabaseAdmin().from('departures').select('id,departure_date,status').is('seasonal_key',null).eq('status','OPEN').eq('request_enabled',true).not('package_id','is',null).in('departure_date',['2027-01-01','2027-01-05','2027-01-10','2027-01-15','2027-01-20']).gte('departure_date',riyadhToday()).order('departure_date',{ascending:true});
     departures=(data||[]).slice(0,8);
   }catch{departures=[]}
   const icons=[Hotel,Utensils,Car,MapPinned,MapPinned,Smartphone,Headphones,Globe2,ShieldCheck] as const;
