@@ -340,3 +340,26 @@ Vercel runtime error aggregation for the previous 7 days showed three failures a
 ---
 
 **Evidence policy:** This document deliberately does not invent search volumes, keyword difficulty, traffic, rankings, testimonials, bookings, or demographic estimates. All values not explicitly sourced above remain Not Verified.
+
+
+## Live SERP and competitor snapshot — 28 December 2026
+
+**Method and limitations:** Manual organic-result review for Somali Umrah, Somali diaspora Umrah and January 2027 Umrah queries. This is a qualitative SERP snapshot, not a keyword-volume, difficulty, traffic or ranking report. Those metrics remain Not Verified until the ALHARAMAIN ELITE Search Console property and a keyword research source are connected.
+
+### Relevant competing pages observed
+
+- **Hoggaan Travels — diaspora Umrah:** explicitly addresses Somalis living in the USA, Canada, UK and Europe. Its page separates three customer journeys: sending parents from Mogadishu, joining an existing group in Makkah with one's own visa and ticket, and travelling together as a family. This is a close intent competitor for diaspora searches. https://www.hoggaantravels.com/en/umrah/diaspora
+- **Hoggaan Travels — current group offer:** the indexed homepage advertises a January 2027 group departure from Mogadishu, seven days, business-class airfare, visa, hotels and train transport at a different price point. This is not an apples-to-apples comparison with ALHARAMAIN ELITE's ten-day offer where international flights are excluded. https://www.hoggaantravels.com/en
+- **Ummah Travels:** a Minnesota-based agency that describes service to Somali communities in the Midwest and wider USA, with family/group Umrah, visa assistance and Somali/English support. This supports location-specific intent around Minneapolis and nearby cities. https://ummahtravels.org/
+- **Scout Travel Solution:** publishes November–January Umrah offers from Somalia, including flight, hotel, transport, Ziyarah and support. Its origin and duration differ from the ALHARAMAIN ELITE diaspora offer. https://scouttravel.so/umrah/normal
+
+### Strategic implications
+
+1. Make the diaspora audience explicit in titles, H1s, introductory copy and FAQs: **Somali Muslims living abroad**, **Somali families in the USA, UK, Canada, Europe and Australia**. Do not target an undifferentiated “Muslim community” audience.
+2. Explain the travel-origin model clearly. The January offer is for Somali diaspora guests arranging their international flights independently; it is not a Mogadishu-origin flight-inclusive package. State that flights are excluded above the fold and in FAQs.
+3. Build helpful content around the three real customer paths seen in the SERP: travelling as a family from abroad, joining the group in Saudi Arabia, and coordinating travel for relatives. Do not claim a join-in option or separate ground-only price until operations approves it.
+4. Use city pages only where there is genuine local relevance and distinct useful content. Minneapolis is supported by a visible Somali-serving competitor; other city pages must be assessed with Search Console and demand data before expansion.
+5. Differentiate through the confirmed ten-day / nine-night journey, fixed **USD $2,450 per guest** price, private Hyundai Staria for the group, Jeddah Somali-market experience where scheduled, and clear request-first confirmation process.
+6. Never compare the $2,450 price directly with flight-inclusive offers as if they were equivalent. Compare duration, origin, flight inclusion, hotels, transport and visa scope transparently.
+7. Continue to mark keyword volumes, difficulty, rankings and expected traffic as **Not Verified**. Do not manufacture estimates from visible SERP results.
+
