@@ -3,7 +3,7 @@ import Image from 'next/image';
 import {headers} from 'next/headers';
 import {defaultLocale,isLocale,messages} from '@/lib/i18n';
 import {getSupabaseAdmin,getSupabasePublicServer} from '@/lib/supabase/server';
-import {ArrowRight,ShieldCheck,Users,HeartHandshake,Hotel,TrainFront,Car,MapPinned,Star} from 'lucide-react';
+import {ArrowRight,ShieldCheck,Users,HeartHandshake,Hotel,Car,MapPinned,Star} from 'lucide-react';
 import {SectionHeading} from '@/components/ui/SectionHeading';
 import {SITE_URL,localizedPath} from '@/lib/seo';
 import TrackedLink from '@/components/marketing/TrackedLink';
@@ -14,19 +14,18 @@ const jeddahImage='https://images.pexels.com/photos/34744920/pexels-photo-347449
 const serviceImages={
   hotel:'https://content.skyscnr.com/available/2085004568/2085004568_WxH.jpg',
   transport:'https://sayartii.com/uploads/cars/17592186052033/d9acc57eb466bb72fe2341d9aa65911a5e072973_med.jpg',
-  train:'https://image.idntimes.com/post/20250219/cara-naik-kereta-cepat-haramain-apa-saja-cara-naik-kereta-cepat-haramain-haramain-express-tiba-di-stasiun-tujuan-9cde86371d7fc78c91ae80a6ffab250e-3d3be380aeea0bc392a046548d082d21.jpg?tr=w-1200',
   jeddah:'https://scenenow.com/Content/editor_api/images/Artboard%208%20%281%29-cab2d0df-6870-4b32-88c8-3cc934ad4964.jpg'
 };
 
 const copy={
   en:{
-    journeys:'OUR UMRAH JOURNEYS',choose:'CHOOSE THE JOURNEY THAT FITS YOUR PEOPLE.',packageIntro:'Two clear journeys. Transparent pricing. Thoughtful arrangements for small groups.',
+    journeys:'OUR UMRAH JOURNEYS',choose:'CHOOSE THE JOURNEY THAT FITS YOUR PEOPLE.',packageIntro:'One January Special journey. Transparent pricing. Thoughtful arrangements for Somali families abroad.',
     familyFriendsLabel:'PRIVATE GROUP JOURNEY',familyFriendsTitle:'Umrah together, your way',familyFriendsDesc:'Planning Umrah with family or friends? Tell us about your group and preferred travel period. We will prepare a tailored proposal based on your needs—without a fixed package price.',familyFriendsCta:'Request a private group quote',
     premium:'Premium experience',higher:'Higher level',perGuest:'per guest',view:'View journey',
     signature:'Comfortable & meaningful',elite:'January Special — premium comfort',
     signatureDesc:'Premium hotels, breakfast, private transportation, ziyarat, Jeddah experience, SIM and journey support.',
     eliteDesc:'Luxury accommodation, breakfast, private Hyundai Staria for the group, ziyarat, Jeddah experience, SIM and journey support.',
-    limitedJourneys:'LIMITED JOURNEYS',limitedJourneysText:'Only a limited number of journeys available.',upcoming:'Upcoming dates',viewAllDates:'View all dates',
+    limitedJourneys:'EXPECTED TRAVEL PERIOD',limitedJourneysText:'Share your preferred January period; our team will confirm availability before booking.',upcoming:'Upcoming dates',viewAllDates:'View all dates',
     details:'A COMPLETE JOURNEY',detailsText:'Everything you need for a smooth, comfortable and meaningful journey.',
     essentials:['Premium Hotels','Private Transportation','Hyundai Staria for the group','Jeddah Experience'],
     essentialDescriptions:['Accommodation in Makkah and Madinah, with the hotel details confirmed in your final itinerary.','Private transport is arranged for the transfers and visits listed in your confirmed itinerary.','A private Hyundai Staria is arranged for the group for included journey movements.','Explore local markets, culture and shopping in Jeddah as part of your journey.'],
@@ -39,13 +38,13 @@ const copy={
     highlights:['Premium service','Small groups','Personal support','Thoughtful planning'],statsTitle:'OUR JOURNEY SO FAR',completed:'Completed journeys',served:'Guests served',launching:'We are now welcoming our first journeys'
   },
   so:{
-    journeys:'SAFARRADEENNA CUMRADA',choose:'DOORO SAFARKA KU HABBOON DADKAAGA.',packageIntro:'Laba safar oo cad. Qiime cad. Qorshe taxaddar leh oo loogu talagalay kooxo yaryar.',
+    journeys:'SAFARRADEENNA CUMRADA',choose:'DOORO SAFARKA KU HABBOON DADKAAGA.',packageIntro:'Hal safar oo gaar ah Janaayo. Qiime cad. Qorshe taxaddar leh oo loogu talagalay qoysaska Soomaaliyeed ee dibadda.',
     familyFriendsLabel:'SAFAR GAAR AH OO QOYSKA IYO ASXAABTA',familyFriendsTitle:'Cumro wadajir ah, sida aad rabtaan',familyFriendsDesc:'Ma qorshaynaysaan Cumro qoys ama saaxiibbo? Noo sheeg tirada kooxda iyo muddada safarka aad doorbidaysaan. Waxaan idiin diyaarin doonnaa soo-jeedin ku habboon baahiyihiinna, qiimahana si gaar ah ayaa loo xisaabinayaa.',familyFriendsCta:'Codso qiimeyn koox gaar ah',
     premium:'Khibrad heer sare ah',higher:'Heer ka sarreeya',perGuest:'qofkiiba',view:'Eeg safarka',
     signature:'Raaxo & macne',elite:'Safarka gaarka ah ee Janaayo',
     signatureDesc:'Hoteello heer sare ah, quraac, gaadiid gaar ah, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
     eliteDesc:'Hoy luxury ah, quraac, Hyundai Staria gaar ah oo kooxda loo diyaariyay, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
-    limitedJourneys:'SAFARRADA XADDIDAN',limitedJourneysText:'Kaliya tiro kooban oo safarro ah ayaa la heli karaa.',upcoming:'Taariikhaha soo socda',viewAllDates:'Eeg dhammaan taariikhaha',
+    limitedJourneys:'MUDDADA SAFARKA EE LA FILAYO',limitedJourneysText:'Sheeg muddada Janaayo ee aad doorbidayso; kooxdayadu waxay xaqiijin doontaa helitaanka ka hor booking-ka.',upcoming:'Taariikhaha soo socda',viewAllDates:'Eeg dhammaan taariikhaha',
     details:'SAFAR DHAMMEYSTIRAN',detailsText:'Wax kasta oo aad u baahan tahay safar fudud, raaxo leh oo macno leh.',
     essentials:['Hoteello Heer Sare','Gaadiid Gaar ah','Hyundai Staria gaar u ah kooxda','Khibradda Jeddah'],
     essentialDescriptions:['Hoyga Makkah iyo Madiinah, iyadoo faahfaahinta hoteellada lagu xaqiijinayo jadwalka ugu dambeeya.','Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta iyo booqashooyinka ku jira jadwalka safarkaaga la xaqiijiyay.','Hyundai Staria gaar ah ayaa kooxda loogu diyaarinayaa dhaqdhaqaaqyada safarka ee ku jira barnaamijka.','Sahami suuqyada, dhaqanka iyo wax iibsiga Jeddah oo qayb ka ah safarkaaga.'],
@@ -58,13 +57,13 @@ const copy={
     highlights:['Adeeg heer sare ah','Kooxo yaryar','Taageero qofeed','Qorshe taxaddar leh'],statsTitle:'SAFARKEENNA ILLAA HADDANA',completed:'Safarro la dhammeeyay',served:'Marti la adeegay',launching:'Hadda waxaan soo dhoweynaynaa safarradii ugu horreeyay'
   },
   ar:{
-    journeys:'رحلات العمرة لدينا',choose:'اختر الرحلة التي تناسب مجموعتك.',packageIntro:'رحلتان واضحتان. أسعار شفافة. وترتيبات مدروسة للمجموعات الصغيرة.',
+    journeys:'رحلات العمرة لدينا',choose:'اختر الرحلة التي تناسب مجموعتك.',packageIntro:'عرض يناير الخاص برحلة واحدة وسعر واضح وترتيبات مدروسة للعائلات الصومالية في الخارج.',
     familyFriendsLabel:'رحلة خاصة للمجموعة',familyFriendsTitle:'عمرة تجمع العائلة والأصدقاء',familyFriendsDesc:'هل تخططون للعمرة مع العائلة أو الأصدقاء؟ أخبرونا عن مجموعتكم والفترة المتوقعة للسفر، وسنعد لكم عرضًا يناسب احتياجاتكم، مع تسعير مخصص بدلًا من سعر باقة ثابت.',familyFriendsCta:'اطلب عرضًا خاصًا للمجموعة',
     premium:'تجربة راقية',higher:'مستوى أعلى',perGuest:'للضيف',view:'استكشف الرحلة',
     signature:'راحة ومعنى',elite:'عرض يناير الخاص',
     signatureDesc:'فنادق راقية، إفطار، تنقلات خاصة، زيارات، تجربة جدة، شريحة إنترنت ودعم الرحلة.',
     eliteDesc:'إقامة فاخرة وإفطار وسيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة، مع الزيارات وتجربة جدة وشريحة إنترنت ودعم الرحلة.',
-    limitedJourneys:'رحلات محدودة',limitedJourneysText:'يتوفر عدد محدود فقط من الرحلات.',upcoming:'المواعيد القادمة',viewAllDates:'عرض جميع المواعيد',
+    limitedJourneys:'فترة السفر المتوقعة',limitedJourneysText:'شاركنا فترة يناير التي تفضلها، وسيتحقق فريقنا من التوافر قبل تأكيد الحجز.',upcoming:'المواعيد القادمة',viewAllDates:'عرض جميع المواعيد',
     details:'رحلة متكاملة',detailsText:'كل ما تحتاجه لرحلة سلسة ومريحة وذات معنى.',
     essentials:['فنادق راقية','تنقلات خاصة','سيارة Hyundai Staria للمجموعة','تجربة جدة'],
     essentialDescriptions:['إقامة في مكة والمدينة، مع تأكيد تفاصيل الفندق ضمن برنامج رحلتك النهائي.','تُرتَّب تنقلات خاصة للانتقالات والزيارات الواردة في برنامج رحلتك المؤكد.','يتم تخصيص سيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة في برنامج الرحلة.','استكشف الأسواق والثقافة والتسوق في جدة كجزء من رحلتك.'],
@@ -135,7 +134,7 @@ export default async function Home(){
   ] as const;
   const packageDepartures=upcomingDepartures.slice(0,4);
   const packages=[
-    {name:'JANUARY SPECIAL',price:'$2,450',tag:c.higher,title:c.elite,desc:c.eliteDesc,image:madinahImage,href:'/packages/elite'}
+    {name:'JANUARY SPECIAL',price:'$2,450',tag:c.higher,title:c.elite,desc:c.eliteDesc,image:madinahImage,href:'/january-umrah-2027'}
   ];
 
   return <div>
