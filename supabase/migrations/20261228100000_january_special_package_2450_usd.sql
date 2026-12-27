@@ -9,7 +9,7 @@ where slug = 'signature';
 
 -- Prevent any previously linked SIGNATURE departures from remaining requestable.
 update public.departures d
-set status = 'CLOSED'
+set status = 'CLOSED', request_enabled = false
 where d.package_id = (select id from public.packages where slug = 'signature');
 
 -- Replace the obsolete train feature on the retained ELITE package record.
@@ -20,6 +20,7 @@ where pf.package_id = (select id from public.packages where slug = 'elite')
 
 update public.packages
 set
+  name = 'January Special',
   price = 2450,
   currency = 'USD',
   active = true,
