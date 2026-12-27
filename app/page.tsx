@@ -22,8 +22,8 @@ const copy={
     journeys:'OUR UMRAH JOURNEYS',choose:'CHOOSE THE JOURNEY THAT FITS YOUR PEOPLE.',packageIntro:'One January Special journey. Transparent pricing. Thoughtful arrangements for Somali families abroad.',
     familyFriendsLabel:'PRIVATE GROUP JOURNEY',familyFriendsTitle:'Umrah together, your way',familyFriendsDesc:'Planning Umrah with family or friends? Tell us about your group and preferred travel period. We will prepare a tailored proposal based on your needs—without a fixed package price.',familyFriendsCta:'Request a private group quote',
     premium:'Premium experience',higher:'Higher level',perGuest:'per guest',view:'View journey',
-    signature:'Comfortable & meaningful',elite:'January Special — premium comfort',
-    signatureDesc:'Premium hotels, breakfast, private transportation, ziyarat, Jeddah experience, SIM and journey support.',
+    elite:'January Special — premium comfort',
+    
     eliteDesc:'Luxury accommodation, breakfast, private Hyundai Staria for the group, ziyarat, Jeddah experience, SIM and journey support.',
     limitedJourneys:'EXPECTED TRAVEL PERIOD',limitedJourneysText:'Share your preferred January period; our team will confirm availability before booking.',upcoming:'Upcoming dates',viewAllDates:'View all dates',
     details:'A COMPLETE JOURNEY',detailsText:'Everything you need for a smooth, comfortable and meaningful journey.',
@@ -41,8 +41,8 @@ const copy={
     journeys:'SAFARRADEENNA CUMRADA',choose:'DOORO SAFARKA KU HABBOON DADKAAGA.',packageIntro:'Hal safar oo gaar ah Janaayo. Qiime cad. Qorshe taxaddar leh oo loogu talagalay qoysaska Soomaaliyeed ee dibadda.',
     familyFriendsLabel:'SAFAR GAAR AH OO QOYSKA IYO ASXAABTA',familyFriendsTitle:'Cumro wadajir ah, sida aad rabtaan',familyFriendsDesc:'Ma qorshaynaysaan Cumro qoys ama saaxiibbo? Noo sheeg tirada kooxda iyo muddada safarka aad doorbidaysaan. Waxaan idiin diyaarin doonnaa soo-jeedin ku habboon baahiyihiinna, qiimahana si gaar ah ayaa loo xisaabinayaa.',familyFriendsCta:'Codso qiimeyn koox gaar ah',
     premium:'Khibrad heer sare ah',higher:'Heer ka sarreeya',perGuest:'qofkiiba',view:'Eeg safarka',
-    signature:'Raaxo & macne',elite:'Safarka gaarka ah ee Janaayo',
-    signatureDesc:'Hoteello heer sare ah, quraac, gaadiid gaar ah, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
+    elite:'Safarka gaarka ah ee Janaayo',
+    
     eliteDesc:'Hoy luxury ah, quraac, Hyundai Staria gaar ah oo kooxda loo diyaariyay, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
     limitedJourneys:'MUDDADA SAFARKA EE LA FILAYO',limitedJourneysText:'Sheeg muddada Janaayo ee aad doorbidayso; kooxdayadu waxay xaqiijin doontaa helitaanka ka hor booking-ka.',upcoming:'Taariikhaha soo socda',viewAllDates:'Eeg dhammaan taariikhaha',
     details:'SAFAR DHAMMEYSTIRAN',detailsText:'Wax kasta oo aad u baahan tahay safar fudud, raaxo leh oo macno leh.',
@@ -60,8 +60,8 @@ const copy={
     journeys:'رحلات العمرة لدينا',choose:'اختر الرحلة التي تناسب مجموعتك.',packageIntro:'عرض يناير الخاص برحلة واحدة وسعر واضح وترتيبات مدروسة للعائلات الصومالية في الخارج.',
     familyFriendsLabel:'رحلة خاصة للمجموعة',familyFriendsTitle:'عمرة تجمع العائلة والأصدقاء',familyFriendsDesc:'هل تخططون للعمرة مع العائلة أو الأصدقاء؟ أخبرونا عن مجموعتكم والفترة المتوقعة للسفر، وسنعد لكم عرضًا يناسب احتياجاتكم، مع تسعير مخصص بدلًا من سعر باقة ثابت.',familyFriendsCta:'اطلب عرضًا خاصًا للمجموعة',
     premium:'تجربة راقية',higher:'مستوى أعلى',perGuest:'للضيف',view:'استكشف الرحلة',
-    signature:'راحة ومعنى',elite:'عرض يناير الخاص',
-    signatureDesc:'فنادق راقية، إفطار، تنقلات خاصة، زيارات، تجربة جدة، شريحة إنترنت ودعم الرحلة.',
+    elite:'عرض يناير الخاص',
+    
     eliteDesc:'إقامة فاخرة وإفطار وسيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة، مع الزيارات وتجربة جدة وشريحة إنترنت ودعم الرحلة.',
     limitedJourneys:'فترة السفر المتوقعة',limitedJourneysText:'شاركنا فترة يناير التي تفضلها، وسيتحقق فريقنا من التوافر قبل تأكيد الحجز.',upcoming:'المواعيد القادمة',viewAllDates:'عرض جميع المواعيد',
     details:'رحلة متكاملة',detailsText:'كل ما تحتاجه لرحلة سلسة ومريحة وذات معنى.',
