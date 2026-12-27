@@ -17,7 +17,7 @@ function dayLabel(date:string,locale:string){return new Intl.DateTimeFormat(loca
 
 export function JourneyRequestForm(){
  const params=useSearchParams();const router=useRouter();const idempotencyKey=useRef<string>('');const startedTracked=useRef(false);
- const sourceParam=params.get('source')||'public';const leadSource=sourceParam==='womens-umrah'?'WOMENS_UMRAH':'PUBLIC';const initial='elite';
+ const sourceParam=params.get('source')||'public';const leadSource=sourceParam==='womens-umrah'?'WOMENS_UMRAH':'PUBLIC';
  const[locale,setLocale]=useState<'en'|'so'|'ar'>('en');const[pkg,setPkg]=useState<'signature'|'elite'>('elite');
  const rawGuests=Number(params.get('guests')||siteConfig.groupMin);const[guests,setGuests]=useState(Math.min(8,Math.max(1,Number.isFinite(rawGuests)?rawGuests:siteConfig.groupMin)));
  const[departures,setDepartures]=useState<Departure[]>([]);const requestedDeparture=params.get('departure')||'';const[selectedDeparture,setSelectedDeparture]=useState(requestedDeparture);
