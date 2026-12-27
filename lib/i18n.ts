@@ -18,7 +18,7 @@ export const messages = {
     home: {
       eyebrow: 'A JOURNEY WORTH REMEMBERING.',
       title: 'PREMIUM UMRAH JOURNEYS FOR SOMALI MUSLIMS ABROAD.',
-      intro: 'Thoughtfully arranged 10-day / 9-night Umrah journeys for Somali individuals, families and friends living in the UK, USA, Canada, Europe and Australia.',
+      intro: 'A thoughtfully arranged 13-day / 12-night January Umrah journey for Somali Muslims living in the UK, USA, Canada, Europe and Australia.',
       sub: 'The January Special is $2,450 per guest. International flights are not included. Share your expected travel period and our team will guide your next steps.',
       explore: 'Explore your journey',
       packages: 'View packages',
