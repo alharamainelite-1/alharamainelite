@@ -1,16 +1,16 @@
 # January 2027 Umrah — Internal SEO Content Draft
 
-**Status:** Internal campaign specification updated with management-approved price and core package inclusions — NOT APPROVED FOR PUBLICATION  
+**Status:** Internal campaign specification updated with management-approved price, duration, departure dates and core inclusions — awaiting production release  
 **Prepared:** 28 December 2026  
 **Audience:** Somali Muslims and Somali families living in the USA, UK, Canada, Europe and Australia  
 **Proposed URL:** /january-umrah-2027  
 **Primary language:** English  
-**Somali version:** To be written and reviewed by a native Somali editor after English facts are approved.
+**Somali version:** Drafted for the site; native Somali editorial review is still recommended.
 
 ## Management-approved January offer (28 December 2026)
 
 - Public offer price: **USD $2,450 per guest** (replaces the former $2,500 price for this January campaign).
-- Duration: **10 days / 9 nights**.
+- Duration: **13 days / 12 nights**.
 - International flights: **not included**.
 - Accommodation: retain the ELITE hotel level in Makkah and Madinah.
 - Daily breakfast: included.
@@ -18,23 +18,22 @@
 - Haramain Train: **removed**; do not mention either train journey in the January offer, itinerary, structured data or marketing.
 - Retain: Makkah and Madinah Ziyarat, Jeddah experience including Somali-market shopping as scheduled, SIM with internet, journey support, Saudi tourist visa application arrangements subject to eligibility and official approval, and travel health insurance subject to policy terms, limits and exclusions.
 - Signature ($2,000) is to be hidden temporarily from public package discovery; preserve its underlying record/configuration for possible reactivation.
-- January departure dates and return dates are **not yet approved**. Do not present placeholder dates as available.
+- Approved January departure dates: **1, 5, 10, 15 and 20 January 2027**. Expected return dates are 12 nights after each departure (13, 17, 22, 27 January and 1 February respectively); confirm operational availability before final booking.
 - A journey request is not a confirmed booking, flight ticket or visa approval; management must review and confirm arrangements.
 
-## Remaining publication gate
+## Remaining release gate
 
-Do not publish this page until management confirms:
-- Approved departure dates and expected return dates, or explicitly approves publishing without specific dates and using an expected travel period only.
-- The final public page layout and request flow.
-- Any operational details not stated above (including group size and vehicle capacity); do not invent them.
+- Apply and verify the prepared Supabase migration so the five approved departure records are linked to the January Special and request-enabled.
+- Verify the production build, request flow, public date selector and final page content before release.
+- Do not invent vehicle capacity or availability beyond the confirmed group arrangements.
 
-The public website currently has January 2027 departure placeholders in the database, but they are marked request_enabled=false and have no package_id. They must not be represented as available departures.
+The live database currently contains four disabled January placeholders (1, 10, 15 and 20 January); the migration adds 5 January, updates all five to 12 nights, and links them to the January Special.
 
 ## Proposed metadata (draft only)
 
 **Title:** January Umrah 2027 for Somali Muslims | ALHARAMAIN ELITE
 
-**Meta description:** Join a premium January 2027 Umrah journey for Somali Muslims and families abroad. 10 days / 9 nights, $2,450 per guest, with private Hyundai Staria group transport. Flights excluded.
+**Meta description:** Join a premium January 2027 Umrah journey for Somali Muslims and families abroad. 13 days / 12 nights, $2,450 per guest, with private Hyundai Staria group transport. Flights excluded.
 
 Do not include an unapproved price, date, inclusion, or availability claim in the title or description.
 
@@ -56,7 +55,7 @@ H1: January 2027 Umrah for Somali Muslims and Families
 
 ### January 2027 ELITE special journey — $2,450 per guest
 
-A 10-day / 9-night premium Umrah journey for Somali Muslims and families living abroad. The January offer retains the ELITE accommodation level in Makkah and Madinah, daily breakfast, Makkah and Madinah Ziyarat, a Jeddah experience with Somali-market shopping as scheduled, a SIM card with internet, journey support, Saudi tourist visa application arrangements subject to eligibility and official approval, and travel health insurance subject to policy terms, limits and exclusions. Included ground movements are arranged in a private Hyundai Staria for the group. Haramain Train is not part of this January offer. International flights are not included.
+A 13-day / 12-night premium Umrah journey for Somali Muslims and families living abroad. The January offer retains the ELITE accommodation level in Makkah and Madinah, daily breakfast, Makkah and Madinah Ziyarat, a Jeddah experience with Somali-market shopping as scheduled, a SIM card with internet, journey support, Saudi tourist visa application arrangements subject to eligibility and official approval, and travel health insurance subject to policy terms, limits and exclusions. Included ground movements are arranged in a private Hyundai Staria for the group. Haramain Train is not part of this January offer. International flights are not included.
 
 The price is USD $2,450 per guest. The team will confirm the expected travel period, operational arrangements and final itinerary before accepting a booking. Do not publish unapproved departure dates or imply that a request confirms a booking.
 
@@ -102,4 +101,4 @@ If January travel arrangements are approved and available, the team can explain 
 - Conversion CTA must not imply that a package or departure is currently available.
 - Somali translation must be reviewed for natural grammar, spelling and intent before publication.
 
-**Publication status: HOLD — price and core inclusions approved; travel dates and final publication approval still required. Keyword volume, trend and difficulty remain Not Verified.**
+**Publication status: HOLD for production release — price, 13-day / 12-night duration, five departure dates and core inclusions are approved. Apply and verify the database migration and final production QA before release. Keyword volume, trend and difficulty remain Not Verified.**
