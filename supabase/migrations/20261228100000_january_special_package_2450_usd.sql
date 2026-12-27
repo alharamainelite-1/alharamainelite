@@ -11,7 +11,9 @@ update public.departures
 set status = 'CLOSED',
     request_enabled = false,
     updated_at = now()
-where package_id = (select id from public.packages where slug = 'signature');
+where package_id = (select id from public.packages where slug = 'signature')
+  and status = 'OPEN'
+  and departure_date >= current_date;
 
 -- Replace the obsolete train feature on the retained ELITE package record.
 update public.package_features
