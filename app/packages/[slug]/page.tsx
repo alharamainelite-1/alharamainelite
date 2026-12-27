@@ -40,7 +40,7 @@ const labels={
     ready:'Ready when you are',
     request:'Request this journey',
     compare:'Compare journeys',
-    duration:'10 days / 9 nights',
+    duration:'13 days / 12 nights',
     flights:'International flights are not included',
     eliteHotel:'Luxury hotels in Makkah & Madinah',
     eliteHotelDesc:'A higher accommodation level in Makkah and Madinah, confirmed in your final itinerary.',
@@ -68,7 +68,7 @@ const labels={
     ready:'Markaad diyaar tahay',
     request:'Codso safarkan',
     compare:'Is barbar dhig safarrada',
-    duration:'10 maalmood / 9 habeen',
+    duration:'13 maalmood / 12 habeen',
     flights:'Duulimaadyada caalamiga ah kuma jiraan',
     eliteHotel:'Hoteello luxury ah oo ku yaal Makkah iyo Madiinah',
     eliteHotelDesc:'Hoy heer sare ah oo Makkah iyo Madiinah ah, sida lagu xaqiijiyo jadwalka ugu dambeeya.',
@@ -96,7 +96,7 @@ const labels={
     ready:'عندما تكون مستعدًا',
     request:'اطلب هذه الرحلة',
     compare:'مقارنة الرحلات',
-    duration:'10 أيام / 9 ليالٍ',
+    duration:'13 يومًا / 12 ليلة',
     flights:'الرحلات الدولية غير مشمولة',
     eliteHotel:'فنادق فاخرة في مكة والمدينة',
     eliteHotelDesc:'مستوى إقامة أعلى في مكة والمدينة، وفق ما يتم تأكيده في برنامج رحلتك النهائي.',
@@ -123,8 +123,8 @@ type ItineraryCopy={available:string;eyebrow:string;title:string;intro:string;su
 const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
   en:{
     available:'Available departures',
-    eyebrow:'YOUR 10-DAY JOURNEY',title:'From Makkah to Madinah',intro:'Five days in Makkah, one full Jeddah experience with an evening return to Makkah, then four days in Madinah.',
-    summary:['5 DAYS · MAKKAH','1 DAY · JEDDAH EXPERIENCE','4 DAYS · MADINAH'],
+    eyebrow:'YOUR 13-DAY JOURNEY',title:'From Makkah to Madinah',intro:'Six nights in Makkah, including a Jeddah day experience, followed by six nights in Madinah.',
+    summary:['6 NIGHTS · MAKKAH','JEDDAH EXPERIENCE','6 NIGHTS · MADINAH'],
     transportTitle:'Private transport for included journey movements',
     transportText:'A private Hyundai Staria is arranged for the group for included transfers, Ziyarat, local movements and the Jeddah Experience listed in your confirmed itinerary.',
     vehicleTitle:'PRIVATE HYUNDAI STARIA FOR THE GROUP',
@@ -139,14 +139,17 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
       ['Makkah → Madinah','Prepare and depart from Makkah','Private Hyundai Staria for the group','Hotel check-in and rest in Madinah','Makkah → Madinah'],
       ['Madinah Programme','Visit Masjid an-Nabawi and planned Ziyarat','Private transport for included movements','Time for worship and reflection','Madinah'],
       ['Madinah Programme','Continue planned Madinah visits','Private transport for included movements','Personal worship and rest','Madinah'],
+      ['Madinah Programme','Further planned visits and time for worship','Private group transport for included movements','Personal rest','Madinah'],
+      ['Madinah at Leisure','A balanced day for worship and personal time','Private group transport if listed in the itinerary','Prepare for departure','Madinah'],
+      ['Final Madinah Day','Last full day in Madinah','Personal worship and final arrangements','Prepare for hotel check-out','Madinah'],
       ['Departure','Hotel check-out','Private Hyundai Staria for the group to Jeddah Airport','End of the journey','Madinah → Jeddah Airport']
     ],
     clarity:'Daily timings and activity order may be adjusted when needed for local or operational circumstances. The final confirmed itinerary takes priority.'
   },
   so:{
     available:'Taariikhaha la heli karo',
-    eyebrow:'SAFARKA 10 MAALMOOD',title:'Makkah ilaa Madiinah',intro:'Shan maalmood Makkah, hal maalin Jeddah oo leh soo laabasho fiidkii, kadib afar maalmood Madiinah.',
-    summary:['5 MAALMOOD · MAKKAH','1 MAALIN · KHIBRADDA JEDDAH','4 MAALMOOD · MADIINAH'],
+    eyebrow:'SAFARKA 13 MAALMOOD',title:'Makkah ilaa Madiinah',intro:'Lix habeen Makkah oo ay ku jirto booqashada Jeddah, kadib lix habeen Madiinah.',
+    summary:['6 HABEEN · MAKKAH','KHIBRADDA JEDDAH','6 HABEEN · MADIINAH'],
     transportTitle:'Gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka',
     transportText:'Hyundai Staria gaar ah ayaa kooxda loogu diyaarinayaa wareejinta, Ziyaraat-ka, dhaqdhaqaaqyada gudaha iyo Khibradda Jeddah ee ku jira jadwalka safarkaaga la xaqiijiyay.',
     vehicleTitle:'HYUNDAI STARIA GAAR U AH KOXDA',
@@ -161,14 +164,17 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
       ['Makkah → Madiinah','U diyaar garowga iyo ka bixitaanka Makkah','Hyundai Staria gaar ah oo kooxda loo diyaariyay','Gelitaanka hoteelka iyo nasasho Madiinah','Makkah → Madiinah'],
       ['Barnaamijka Madiinah','Booqashada Masjidka Nabiga iyo Ziyaraat la qorsheeyay','Gaadiid gaar ah','Waqti cibaado iyo fikir','Madiinah'],
       ['Barnaamijka Madiinah','Sii wadista booqashooyinka Madiinah','Gaadiid gaar ah','Cibaado iyo nasasho','Madiinah'],
+      ['Barnaamijka Madiinah','Booqashooyin dheeraad ah iyo waqti cibaado','Gaadiid gaar ah oo hawlaha ku jira','Nasasho qofeed','Madiinah'],
+      ['Nasasho Madiinah','Maalin dheellitiran oo cibaado iyo waqti qofeed ah','Gaadiid gaar ah haddii jadwalku ku daro','U diyaar garowga bixitaanka','Madiinah'],
+      ['Maalinta ugu dambeysa Madiinah','Maalinta buuxda ee ugu dambeysa Madiinah','Cibaado iyo qabanqaabada ugu dambeysa','U diyaar garowga ka bixitaanka hoteelka','Madiinah'],
       ['Bixitaanka','Ka bixitaanka hoteelka','Hyundai Staria gaar ah oo kooxda u qaadaya Madaarka Jeddah','Dhammaadka safarka','Madiinah → Madaarka Jeddah']
     ],
     clarity:'Waqtiyada iyo kala horreynta hawlaha waa la beddeli karaa marka loo baahdo sababo maxalli ama hawlgal. Jadwalka ugu dambeeya ee la xaqiijiyay ayaa mudnaanta leh.'
   },
   ar:{
     available:'مواعيد الانطلاق المتاحة',
-    eyebrow:'رحلتك لمدة 10 أيام',title:'من مكة إلى المدينة',intro:'خمسة أيام في مكة، ويوم كامل لتجربة جدة مع العودة إلى مكة مساءً، ثم أربعة أيام في المدينة المنورة.',
-    summary:['5 أيام · مكة','يوم واحد · تجربة جدة','4 أيام · المدينة'],
+    eyebrow:'رحلتك لمدة 13 يومًا',title:'من مكة إلى المدينة',intro:'ست ليالٍ في مكة تتخللها زيارة جدة، ثم ست ليالٍ في المدينة المنورة.',
+    summary:['6 ليالٍ · مكة','تجربة جدة','6 ليالٍ · المدينة'],
     transportTitle:'تنقلات خاصة للأنشطة المدرجة ضمن الرحلة',
     transportText:'يتم تخصيص سيارة Hyundai Staria خاصة بالمجموعة للانتقالات والزيارات والتنقلات المحلية وتجربة جدة الواردة في برنامج الرحلة المؤكد.',
     vehicleTitle:'سيارة Hyundai Staria خاصة بالمجموعة',
@@ -183,6 +189,9 @@ const itineraryCopy:Record<'en'|'so'|'ar',ItineraryCopy>={
       ['مكة → المدينة','الاستعداد والمغادرة من مكة','سيارة Hyundai Staria خاصة بالمجموعة','تسجيل الدخول والراحة في المدينة','مكة → المدينة'],
       ['برنامج المدينة','زيارة المسجد النبوي والزيارات المخطط لها','تنقلات خاصة للأنشطة المدرجة','وقت للعبادة والتأمل','المدينة'],
       ['برنامج المدينة','استكمال الزيارات المخطط لها','تنقلات خاصة للأنشطة المدرجة','وقت شخصي للعبادة والراحة','المدينة'],
+      ['برنامج المدينة','زيارات إضافية ووقت للعبادة','تنقلات خاصة للأنشطة المدرجة','راحة شخصية','المدينة'],
+      ['وقت حر في المدينة','يوم متوازن للعبادة والوقت الشخصي','تنقلات خاصة إذا وردت في البرنامج','الاستعداد للمغادرة','المدينة'],
+      ['اليوم الأخير في المدينة','آخر يوم كامل في المدينة','العبادة والترتيبات النهائية','الاستعداد لمغادرة الفندق','المدينة'],
       ['المغادرة','تسجيل الخروج من الفندق','سيارة Hyundai Staria خاصة بالمجموعة إلى مطار جدة','نهاية الرحلة','المدينة → مطار جدة']
     ],
     clarity:'قد يتم تعديل الأوقات وترتيب الأنشطة عند الحاجة بسبب الظروف المحلية أو التشغيلية. ويكون البرنامج النهائي المؤكد هو المرجع.'
