@@ -92,7 +92,7 @@ begin
       raise exception 'January Special package configuration was not updated';
     end if;
 
-    if (select count(*) from public.departures where departure_date in (date '2027-01-01',date '2027-01-05',date '2027-01-10',date '2027-01-15',date '2027-01-20') and request_enabled = true and duration_nights = 12) <> 5 then
+    if (select count(*) from public.departures where departure_date in (date '2027-01-01',date '2027-01-05',date '2027-01-10',date '2027-01-15',date '2027-01-20') and request_enabled = true and status = 'OPEN' and duration_nights = 12 and package_id = (select id from public.packages where slug = 'elite') and expected_return_date = departure_date + 12) <> 5 then
       raise exception 'All five January 2027 departures must be requestable for 12 nights';
     end if;
 
