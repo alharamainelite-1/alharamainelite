@@ -1,6 +1,6 @@
 insert into public.packages (slug,name,price,currency,positioning,active) values
 ('signature','Signature',2000,'USD','Premium comfort and a complete Umrah journey.',false),
-('elite','January Special',2450,'USD','January 2027 special: ELITE-level accommodation and a private Hyundai Staria arranged for the group.',true)
+('elite','January Special',2450,'USD','January 2027 special: premium accommodation and a private Hyundai Staria arranged for the group.',true)
 on conflict (slug) do update set name=excluded.name, price=excluded.price, positioning=excluded.positioning, active=excluded.active;
 
 insert into public.package_features (package_id,feature,sort_order) select p.id,v.feature,v.sort_order from public.packages p cross join (values
