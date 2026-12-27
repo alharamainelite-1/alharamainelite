@@ -14,7 +14,7 @@ function departureLabel(date:string,locale:string){return new Intl.DateTimeForma
 function riyadhToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 
 const images={
-  signature:'https://images.pexels.com/photos/32839113/pexels-photo-32839113.jpeg?auto=compress&cs=tinysrgb&w=2200',
+  
   elite:'https://images.pexels.com/photos/18360295/pexels-photo-18360295.jpeg?auto=compress&cs=tinysrgb&w=1800',
 };
 
@@ -63,7 +63,7 @@ export default async function Packages(){
   ];
   return <div>
     <section className="relative overflow-hidden bg-forest text-white">
-      <div className="absolute inset-0"><img src={images.signature} alt="" className="h-full w-full object-cover opacity-25"/><div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/90 to-forest/55"/></div>
+      <div className="absolute inset-0"><div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/90 to-forest/55"/></div>
       <div className="container relative py-24 md:py-32"><div className="max-w-4xl"><div className="eyebrow">{t.eyebrow}</div><h1 className="serif mt-5 text-5xl leading-[.98] md:text-7xl">{t.title}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">{t.intro}</p><div className="mt-8 flex flex-wrap gap-3"><Link href={localizedPath("/request-journey",l)} className="btn bg-gold text-forest">{t.request}</Link><a href="#compare" className="btn border border-white/35 text-white">{t.compare}</a></div></div></div>
     </section>
     <section className="section"><div className="container">
