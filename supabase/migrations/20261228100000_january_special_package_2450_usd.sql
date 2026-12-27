@@ -29,31 +29,34 @@ set name = 'January Special',
     updated_at = now()
 where slug = 'elite';
 
--- Fail safely if the expected public package state is not achieved.
+-- Fail safely on an existing populated package catalog, while allowing a fresh
+-- database to receive the approved values from supabase/seed.sql after migrations.
 do $$
 begin
-  if not exists (
-    select 1 from public.packages
-    where slug = 'elite' and name = 'January Special'
-      and active = true and price = 2450 and currency = 'USD'
-  ) then
-    raise exception 'January Special package configuration was not updated';
-  end if;
+  if exists (select 1 from public.packages) then
+    if not exists (
+      select 1 from public.packages
+      where slug = 'elite' and name = 'January Special'
+        and active = true and price = 2450 and currency = 'USD'
+    ) then
+      raise exception 'January Special package configuration was not updated';
+    end if;
 
-  if exists (
-    select 1 from public.packages
-    where slug = 'signature' and active = true
-  ) then
-    raise exception 'SIGNATURE package must remain inactive during the January campaign';
-  end if;
+    if exists (
+      select 1 from public.packages
+      where slug = 'signature' and active = true
+    ) then
+      raise exception 'SIGNATURE package must remain inactive during the January campaign';
+    end if;
 
-  if exists (
-    select 1
-    from public.package_features pf
-    join public.packages p on p.id = pf.package_id
-    where p.slug = 'elite' and pf.feature ilike '%train%'
-  ) then
-    raise exception 'ELITE package must not retain train features for the January campaign';
+    if exists (
+      select 1
+      from public.package_features pf
+      join public.packages p on p.id = pf.package_id
+      where p.slug = 'elite' and pf.feature ilike '%train%'
+    ) then
+      raise exception 'ELITE package must not retain train features for the January campaign';
+    end if;
   end if;
 end;
 $$;
