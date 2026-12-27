@@ -21,7 +21,7 @@ export default function EuropePage() {
       intro: 'A premium, small-group Umrah planning experience for Somali Muslims living across Europe. Explore two transparent journeys, coordinate relatives across countries and share your expected travel period in English or Somali.',
       cities: ['Stockholm', 'Gothenburg', 'Malmö', 'Copenhagen', 'Amsterdam', 'Rotterdam', 'The Hague', 'Tilburg', 'Frankfurt', 'Rome', 'Milan', 'Turin', 'Oslo', 'Helsinki'],
       metaTitle: 'Umrah Planning for Somali Muslims in Europe | ALHARAMAIN ELITE',
-      metaDescription: 'Plan the January Special Umrah journey for Somali Muslims in Europe: 10 days / 9 nights, $2,450 per guest. Share your expected travel period.',
+      metaDescription: 'Plan the January Special Umrah journey for Somali Muslims in Europe: 13 days / 12 nights, $2,450 per guest. Share your expected travel period.',
       localized: {
         so: {
           title: 'Qorshaynta Cumrada ee Soomaalida Ku Nool Yurub',
