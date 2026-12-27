@@ -3,19 +3,19 @@ import type { Metadata } from 'next';
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alharamainelite.com';
 
 export const SEO_PAGES: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Umrah Packages for Somali Muslims Abroad | ALHARAMAIN ELITE', description: 'Plan a 10-day, 9-night Umrah. SIGNATURE is $2,000 and ELITE is $2,500 per guest, with personal support. International flights are not included.' },
-  '/packages': { title: 'Compare Umrah Packages for Somali Muslims | ALHARAMAIN ELITE', description: 'Compare SIGNATURE and ELITE Umrah journeys for Somali Muslims abroad: 10 days / 9 nights, clear per-guest prices and personal support.' },
+  '/': { title: 'Umrah Packages for Somali Muslims Abroad | ALHARAMAIN ELITE', description: 'Plan a 10-day, 9-night Umrah. January Special is $2,450 per guest, with personal support. International flights are not included.' },
+  '/packages': { title: 'Compare Umrah Packages for Somali Muslims | ALHARAMAIN ELITE', description: 'Explore the January Special Umrah journey for Somali Muslims abroad: 10 days / 9 nights, $2,450 per guest and private Hyundai Staria group transport.' },
   '/ramadan-umrah': { title: 'Somali Ramadan Umrah Package 2027 — $3,950 | ALHARAMAIN ELITE', description: 'A 13-day / 12-night Ramadan Umrah journey for Somali Muslims and families abroad, with international flight and Umrah visa arrangements included. Request your journey.' },
   '/family-friends': { title: 'Private Family & Friends Umrah for Somali Families | AlHaramain Elite', description: 'Plan a private 10-day, 9-night Umrah journey for your family or friends. Designed with Somali families abroad in mind, with personal coordination and a tailored quote.' },
-  '/packages/signature': { title: 'SIGNATURE Umrah Journey — $2,000 per Guest', description: 'A 10-day / 9-night SIGNATURE Umrah journey at $2,000 per guest, with premium accommodation, breakfast, private transportation, ziyarat, Jeddah experience and journey support.' },
-  '/packages/elite': { title: 'ELITE Umrah Journey — $2,500 per Guest', description: 'A 10-day / 9-night ELITE Umrah journey at $2,500 per guest, with luxury accommodation and two Haramain Train journeys: Makkah to Madinah and Madinah to Jeddah Airport.' },
+  
+  '/packages/elite': { title: 'January Special Umrah Journey — $2,450 per Guest', description: 'A 10-day / 9-night January Special Umrah journey at $2,450 per guest, with luxury accommodation and private Hyundai Staria group transport. International flights are not included.' },
   '/experience': { title: 'The AlHaramain Elite Umrah Experience', description: 'Explore how AlHaramain Elite brings together Makkah, Madinah, Jeddah, accommodation, transportation and personal journey support for small groups.' },
   '/womens-umrah': { title: "Women's Umrah Journeys for Somali Travelers", description: 'Explore AlHaramain Elite Women’s Umrah planning for small groups, with clear packages, personal communication and support confirmed in the final itinerary.' },
   '/makkah': { title: 'Makkah Umrah Experience | AlHaramain Elite', description: 'Plan a thoughtful Makkah stay with accommodation, transportation and ziyarat arranged according to the confirmed Umrah itinerary.' },
-  '/madinah': { title: 'Madinah Umrah Experience | AlHaramain Elite', description: 'Explore a planned Madinah stay with accommodation and ziyarat. ELITE includes Haramain Train journeys from Makkah to Madinah and Madinah to Jeddah Airport.' },
+  '/madinah': { title: 'Madinah Umrah Experience | AlHaramain Elite', description: 'Explore a planned Madinah stay with accommodation and ziyarat, with private group transport arranged as part of the January Special itinerary.' },
   '/jeddah': { title: 'Jeddah Experience for Umrah Travelers | AlHaramain Elite', description: 'Discover a planned Jeddah experience with culture, shopping and an opportunity to visit the Somali Market where included in the journey.' },
   '/hotels': { title: 'Umrah Hotels in Makkah and Madinah | AlHaramain Elite', description: 'Learn how AlHaramain Elite selects and confirms accommodation in Makkah and Madinah for each journey.' },
-  '/transportation': { title: 'Umrah Transportation | AlHaramain Elite', description: 'Learn about private transport for confirmed journey movements and the two Haramain Train journeys included in ELITE: Makkah to Madinah and Madinah to Jeddah Airport.' },
+  '/transportation': { title: 'Umrah Transportation | AlHaramain Elite', description: 'Learn about private transport for confirmed journey movements, including the private Hyundai Staria arranged for the January Special group.' },
   '/about': { title: 'About AlHaramain Elite | Somali Umrah Travel', description: 'Learn about AlHaramain Elite and its focus on premium Umrah journeys for Somali Muslims living in the diaspora.' },
   '/reviews': { title: 'Guest Experiences | AlHaramain Elite', description: 'Verified guest experiences from AlHaramain Elite will be published here when available.' },
   '/faq': { title: 'Umrah FAQ | AlHaramain Elite', description: 'Clear answers about AlHaramain Elite Umrah packages, flights, expected travel dates, groups, payment, transportation and Haramain Train.' },
@@ -57,8 +57,8 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
     '/packages': { title: 'Isbarbar dhig Xirmooyinka Cumrada | ALHARAMAIN ELITE', description: 'Isbarbar dhig SIGNATURE iyo ELITE ee Soomaalida dibadda: 10 maalmood iyo 9 habeen, qiime cad qofkiiba iyo taageero gaar ah.' },
     '/ramadan-umrah': { title: 'Cumrada Ramadaanka 2027 — $3,950 USD Qofkiiba | ALHARAMAIN ELITE', description: 'Cumrada Ramadaan 1448 AH ee qoysaska Soomaaliyeed dibadda: 13 maalmood iyo 12 habeen, diyaarinta duulimaadyada caalamiga ah iyo fiisaha Cumrada waa ku jiraan.' },
     '/family-friends': { title: 'Cumro Gaar ah oo Qoyska iyo Saaxiibbada ah | AlHaramain Elite', description: 'Qorshee safar Cumro oo gaar ah oo 10 maalmood iyo 9 habeen ah, adiga, qoyskaaga ama saaxiibbadaa. Waxaa loo habeeyey qoysaska Soomaaliyeed ee dibadda ku nool, iyadoo la helayo qorsheyn iyo qiime kuu gaar ah.' },
-    '/packages/signature': { title: 'SIGNATURE Cumro — $2,000 Marti Kasta', description: 'Safar Cumro oo 10 maalmood iyo 9 habeen ah, $2,000 marti kasta, oo leh hoy tayo leh, quraac, gaadiid gaar ah, ziyaraat iyo taageero.' },
-    '/packages/elite': { title: 'ELITE Cumro — $2,500 Marti Kasta', description: 'Safar Cumro oo 10 maalmood iyo 9 habeen ah, $2,500 marti kasta, leh hoy luxury ah iyo laba safar oo Haramain Train ah: Makkah ilaa Madiinah iyo Madiinah ilaa Madaarka Jeddah.' },
+    
+    '/packages/elite': { title: 'Safarka Gaarka ah ee Janaayo — $2,450 Marti Kasta', description: 'Safar Cumro oo 10 maalmood iyo 9 habeen ah, $2,450 marti kasta, leh hoy heer sare ah iyo Hyundai Staria gaar u ah kooxda.' },
     '/experience': { title: 'Khibradda Cumrada ee AlHaramain Elite', description: 'Baro sida Makkah, Madiinah, Jeddah, hoyga, gaadiidka iyo taageerada safarka loogu diyaariyo kooxo yaryar.' },
     '/womens-umrah': { title: 'Cumrada Haweenka ee Muslimiinta Soomaalida', description: 'Qorshayn Cumro oo loogu talagalay haweenka iyo kooxo yaryar, iyadoo la siinayo xiriir iyo taageero gaar ah.' },
     '/makkah': { title: 'Khibradda Cumrada ee Makkah | AlHaramain Elite', description: 'Qorshee joogitaan Makkah oo ay ku jiraan hoy, gaadiid iyo ziyaraat sida ku cad qorshaha safarka.' },
@@ -86,8 +86,8 @@ const LOCALIZED_SEO: Record<'so' | 'ar', Record<string, { title: string; descrip
     '/packages': { title: 'قارن باقات العمرة للصوماليين | ALHARAMAIN ELITE', description: 'قارن بين SIGNATURE وELITE للمسلمين الصوماليين في الخارج لمدة 10 أيام و9 ليالٍ، بأسعار واضحة ومتابعة شخصية.' },
     '/ramadan-umrah': { title: 'عمرة رمضان 2027 — 3,950 دولارًا للضيف | ALHARAMAIN ELITE', description: 'عمرة رمضان 1448هـ للعائلات الصومالية في الخارج: 13 يومًا و12 ليلة، تشمل ترتيبات الطيران الدولي وتأشيرة العمرة.' },
     '/family-friends': { title: 'عمرة خاصة للعائلة والأصدقاء الصوماليين | AlHaramain Elite', description: 'خططوا لرحلة عمرة خاصة لمدة 10 أيام و9 ليالٍ للعائلة أو الأصدقاء، مع مراعاة احتياجات العائلات الصومالية في الخارج وتنسيق شخصي وعرض سعر مخصص.' },
-    '/packages/signature': { title: 'عمرة SIGNATURE — 2,000 دولار لكل ضيف', description: 'رحلة عمرة لمدة 10 أيام و9 ليالٍ بسعر 2,000 دولار لكل ضيف، مع إقامة راقية وإفطار وتنقلات وزيارات ودعم.' },
-    '/packages/elite': { title: 'عمرة ELITE — 2,500 دولار لكل ضيف', description: 'رحلة عمرة لمدة 10 أيام و9 ليالٍ بسعر 2,500 دولار لكل ضيف، مع إقامة فاخرة ورحلتي قطار الحرمين من مكة إلى المدينة ومن المدينة إلى مطار جدة.' },
+    
+    '/packages/elite': { title: 'رحلة يناير الخاصة — 2,450 دولارًا للضيف', description: 'رحلة عمرة لمدة 10 أيام و9 ليالٍ بسعر 2,450 دولارًا للضيف، مع إقامة فاخرة وسيارة Hyundai Staria خاصة بالمجموعة.' },
     '/experience': { title: 'تجربة العمرة مع AlHaramain Elite', description: 'اكتشف كيف نجمع بين مكة والمدينة وجدة والإقامة والتنقلات والدعم الشخصي في رحلة متكاملة.' },
     '/womens-umrah': { title: 'رحلات عمرة للنساء من المسلمات الصوماليات', description: 'تخطيط رحلات عمرة للمجموعات الصغيرة مع تواصل شخصي ودعم وترتيبات واضحة.' },
     '/makkah': { title: 'تجربة العمرة في مكة | AlHaramain Elite', description: 'خطط لإقامتك في مكة مع السكن والتنقلات والزيارات وفق برنامج الرحلة المؤكد.' },
