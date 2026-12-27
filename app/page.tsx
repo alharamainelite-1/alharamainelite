@@ -262,7 +262,7 @@ export default async function Home(){
           ['10','DAYS / 9 NIGHTS','10 أيام / 9 ليالٍ','10 MAALMOOD / 9 HABEEN'],
           ['5–8','GUESTS / GROUP','ضيوف / مجموعة','MARTI / KOX'],
           ['3','LANGUAGES','لغات','Luqadood'],
-          ['2','PREMIUM JOURNEYS','رحلتان مميزتان','2 SAFAR OO HEER SARE AH']
+          ['1','JANUARY SPECIAL JOURNEY','رحلة يناير الخاصة','HAL SAFAR OO GAAR AH OO JANAAYO']
         ].map(([value,en,ar,so])=><div key={value+en} className="card bg-white p-6">
           <div className="serif text-4xl text-forest">{value}</div>
           <div className="mt-2 text-xs font-bold uppercase tracking-[.16em] text-forest/60">{locale==='ar'?ar:locale==='so'?so:en}</div>
