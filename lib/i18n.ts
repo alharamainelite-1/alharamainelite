@@ -31,7 +31,7 @@ export const messages = {
       madeText: 'Whether you live in the UK, USA, Canada, Europe or Australia, you can expect clear communication, thoughtful hospitality and a journey planned with Somali individuals, families and travelers in mind.',
       packagesEyebrow: 'Our Umrah journeys',
       packagesTitle: 'ONE JANUARY SPECIAL JOURNEY.',
-      packagesText: 'The January Special is 10 days / 9 nights at $2,450 per guest. International flights are not included.',
+      packagesText: 'The January Special is 13 days / 12 nights at $2,450 per guest. International flights are not included.',
       essentialsEyebrow: 'What the journey can include',
       essentialsTitle: 'THE ESSENTIALS, THOUGHTFULLY ARRANGED.',
       essentialsText: 'Your confirmed itinerary will set out the exact hotels, transport and activities for your journey.',
@@ -72,7 +72,7 @@ export const messages = {
     home: {
       eyebrow: 'SAFAR AAD XUSUUSAN DOONTO.',
       title: 'CUMRO HEER SARE AH OO LOOGU TALAGALAY SOOMAALIDA DIBADDA.',
-      intro: 'Safarro Cumro oo 10 maalmood iyo 9 habeen ah, looguna talagalay shakhsiyaadka, qoysaska iyo saaxiibbada Soomaaliyeed ee ku nool UK, USA, Canada, Yurub iyo Australia.',
+      intro: 'Safarro Cumro oo 13 maalmood iyo 12 habeen ah, looguna talagalay shakhsiyaadka, qoysaska iyo saaxiibbada Soomaaliyeed ee ku nool UK, USA, Canada, Yurub iyo Australia.',
       sub: 'Safarka gaarka ah ee Janaayo waa $2,450 qofkiiba. Duulimaadyada caalamiga ah kuma jiraan. Noo sheeg muddada aad filayso, kooxdayaduna way ku hagaysaa tallaabooyinka xiga.',
       explore: 'Sahami safarkaaga',
       packages: 'Eeg Xirmooyinka',
@@ -85,7 +85,7 @@ export const messages = {
       madeText: 'Haddii aad ku nooshahay UK, USA, Canada, Yurub ama Australia, waxaad heli doontaa isgaarsiin cad, martigelin taxaddar leh iyo safar loo qorsheeyey iyadoo la fahmayo baahiyaha shakhsiyaadka iyo qoysaska Soomaaliyeed.',
       packagesEyebrow: 'Safarrada Cumrada',
       packagesTitle: 'HAL SAFAR OO GAAR U AH JANAAYO.',
-      packagesText: 'Safarka gaarka ah ee Janaayo waa 10 maalmood / 9 habeen, qiimihiisuna waa $2,450 qofkiiba. Duulimaadyada caalamiga ah kuma jiraan.',
+      packagesText: 'Safarka gaarka ah ee Janaayo waa 13 maalmood / 12 habeen, qiimihiisuna waa $2,450 qofkiiba. Duulimaadyada caalamiga ah kuma jiraan.',
       essentialsEyebrow: 'Waxyaabaha safarku ka koobnaan karo',
       essentialsTitle: 'FAAHFAAHINTA MUHIIMKA AH, SI TAXADDAR LEH LOO QORSHEEYEY.',
       essentialsText: 'Qorshahaaga la xaqiijiyay ayaa qeexaya hoteellada, gaadiidka iyo hawlaha saxda ah ee safarkaaga.',
@@ -126,7 +126,7 @@ export const messages = {
     home: {
       eyebrow: 'رحلة تستحق أن تُتذكّر.',
       title: 'رحلات عمرة راقية للمسلمين الصوماليين في الخارج.',
-      intro: 'رحلات عمرة لمدة 10 أيام و9 ليالٍ، صُممت للأفراد والعائلات والأصدقاء من المسلمين الصوماليين المقيمين في المملكة المتحدة والولايات المتحدة وكندا وأوروبا وأستراليا.',
+      intro: 'رحلات عمرة لمدة 13 يومًا و12 ليلة، صُممت للأفراد والعائلات والأصدقاء من المسلمين الصوماليين المقيمين في المملكة المتحدة والولايات المتحدة وكندا وأوروبا وأستراليا.',
       sub: 'عرض يناير الخاص بسعر 2,450 دولارًا للضيف. الرحلات الدولية غير مشمولة. شاركنا الفترة المتوقعة للسفر وسيرشدك فريقنا إلى الخطوات التالية.',
       explore: 'استكشف رحلتك',
       packages: 'استكشف الباقات',
@@ -139,7 +139,7 @@ export const messages = {
       madeText: 'سواء كنت تقيم في المملكة المتحدة أو الولايات المتحدة أو كندا أو أوروبا أو أستراليا، ستجد تواصلًا واضحًا وضيافة مدروسة ورحلة خُططت مع فهم لاحتياجات المسلمين الصوماليين وأسرهم.',
       packagesEyebrow: 'رحلات العمرة لدينا',
       packagesTitle: 'طريقتان لرحلتك.',
-      packagesText: 'كلتا الرحلتين 10 أيام / 9 ليالٍ. الرحلات الدولية غير مشمولة. الأسعار واضحة لكل ضيف.',
+      packagesText: 'عرض يناير الخاص لمدة 13 يومًا و12 ليلة بسعر 2,450 دولارًا للضيف. الرحلات الدولية غير مشمولة.',
       essentialsEyebrow: 'ما يمكن أن تتضمنه الرحلة',
       essentialsTitle: 'التفاصيل الأساسية، بترتيب مدروس.',
       essentialsText: 'سيحدد برنامج الرحلة المؤكد الفنادق ووسائل النقل والأنشطة الخاصة برحلتك.',
@@ -176,7 +176,7 @@ export function isLocale(value: string | undefined): value is Locale {
 export const pageCopy = {
   en: {
     packages: {
-      eyebrow:'Our Umrah journeys', title:'ONE JANUARY SPECIAL JOURNEY.', intro:'The January Special offers the ELITE accommodation level, private Hyundai Staria group transport and a clear price of $2,450 per guest for 10 days / 9 nights.',
+      eyebrow:'Our Umrah journeys', title:'ONE JANUARY SPECIAL JOURNEY.', intro:'The January Special offers the ELITE accommodation level, private Hyundai Staria group transport and a clear price of $2,450 per guest for 13 days / 12 nights.',
       processTitle:'From interest to a confirmed journey', processText:'Choose your journey, select your guest count and share your expected travel date or period. We review your request with you, confirm the details and then provide payment instructions by bank transfer. Your request is not a booking until we confirm it.', view:'View'
     },
     experience:{eyebrow:'The experience',title:'EVERY DETAIL, CONSIDERED.',intro:'The journey brings together the holy cities, comfortable stays, transportation, ziyarat and cultural experiences with clear planning and personal support.',explore:'Explore'},
@@ -193,7 +193,7 @@ export const pageCopy = {
     contact:{eyebrow:'Contact',title:'LET’S TALK ABOUT YOUR JOURNEY.',intro:'Tell us your expected travel period, preferred journey and group details. Our team will review your request and contact you personally on WhatsApp.',cta:'Contact us on WhatsApp'}
   },
   so: {
-    packages:{eyebrow:'Safarrada Cumrada',title:'QIIMO CAD. SAFAR SI TAXADDAR LEH LOO QORSHEEYEY.',intro:'Laba xirmo oo si cad loo qeexay, mid kasta 10 maalmood / 9 habeen, oo loogu talagalay kooxaha yaryar. Duulimaadyada caalamiga ah kuma jiraan.',processTitle:'Hab Cad Oo Loo Codsado Safarka',processText:'Dooro xirmada iyo tirada martida, nala wadaag taariikhda ama muddada aad filayso inaad safarto, kadibna dir codsigaaga. Kooxdayadu waxay kula soo xiriiri doontaa WhatsApp si loo hubiyo loona xaqiijiyo faahfaahinta. Lacag-bixintu waxay ku dhacaysaa wareejin bangi kadib marka faahfaahinta la xaqiijiyo.',view:'Eeg'},
+    packages:{eyebrow:'Safarrada Cumrada',title:'QIIMO CAD. SAFAR SI TAXADDAR LEH LOO QORSHEEYEY.',intro:'Laba xirmo oo si cad loo qeexay, mid kasta 13 maalmood / 12 habeen, oo loogu talagalay kooxaha yaryar. Duulimaadyada caalamiga ah kuma jiraan.',processTitle:'Hab Cad Oo Loo Codsado Safarka',processText:'Dooro xirmada iyo tirada martida, nala wadaag taariikhda ama muddada aad filayso inaad safarto, kadibna dir codsigaaga. Kooxdayadu waxay kula soo xiriiri doontaa WhatsApp si loo hubiyo loona xaqiijiyo faahfaahinta. Lacag-bixintu waxay ku dhacaysaa wareejin bangi kadib marka faahfaahinta la xaqiijiyo.',view:'Eeg'},
     experience:{eyebrow:'Khibradda',title:'FAAHFAAHIN KASTA, SI TAXADDAR LEH LOO QORSHEEYEY.',intro:'Safarku wuxuu isku daraa magaalooyinka barakeysan, hoy raaxo leh, gaadiid, ziyaraat iyo khibrado dhaqan oo leh qorshe cad iyo taageero qofeed.',explore:'Sahami'},
     women:{eyebrow:'Cumrada Haweenka',title:'DARYEEL, RAAXO IYO TAAGEERO.',intro:'Waxaan fahamsanahay in haweenku qiimeeyaan caddayn, asturnaan iyo taageero dheeraad ah marka ay qorsheynayaan Cumrada. Habka kooxaha yaryar wuxuu siinayaa safarka jawi deggan oo si wanaagsan loo qorsheeyey.',items:[['Qabanqaabo raaxo leh','Faahfaahinta wax ku oolka ah waxaa lagu qorsheeyaa iyadoo raaxada maskaxda lagu hayo.'],['Qorshe asturnaan leh','Isgaarsiin cad oo ku saabsan hoyga iyo jadwalka.'],['Koox yar','Deegaan qofeed oo ka duwan safarrada kooxaha waaweyn.'],['Taageero marka loo baahdo','Caawimo waxaa lagu diyaarin karaa sida ku cad jadwalka la xaqiijiyay.'],['Isgaarsiin ku habboon haweenka','Taageero ku habboon haweenka marka ay hawlgalku oggol yahay.'],['Filashooyin cad','Ma ballanqaadno adeeg aan lagu xaqiijin jadwalkaaga.']]},
     makkah:{eyebrow:'Makkah',title:'WAQTI IYO XASILLONI MAGAALADA BARAKAYSAN.',intro:'Joogitaankaaga Makkah waxaa lagu qorsheeyaa jadwalkaaga la xaqiijiyay, iyadoo hoy, gaadiid gaar ah iyo ziyaraat lagu diyaarinayo safarka aad dooratay.',items:[['Hoy','Hoy heer sare ama luxury ah sida heerka safarka iyo jadwalka la xaqiijiyay.'],['Ziyaraat','Ziyaraat Makkah oo hagitaan leh sida qayb ka mid ah qorshaha.'],['Taageero','Caawimo iyo gaadiid ku salaysan jadwalkaaga la xaqiijiyay.']]},
@@ -208,7 +208,7 @@ export const pageCopy = {
     contact:{eyebrow:'La xiriir',title:'AAN KA WADA HADALNO SAFARKAAGA.',intro:'Noo sheeg muddada aad filayso, safarka aad rabto iyo faahfaahinta kooxda. Kooxdayadu way dib u eegi doontaa oo WhatsApp ayay si gaar ah kula soo xiriiri doontaa.',cta:'Nagala xiriir WhatsApp'}
   },
   ar: {
-    packages:{eyebrow:'رحلات العمرة لدينا',title:'أسعار واضحة. رحلات مدروسة.',intro:'تجربتان واضحتان لمدة 10 أيام / 9 ليالٍ للمجموعات الصغيرة. الرحلات الدولية غير مشمولة.',processTitle:'خطوات واضحة لطلب الرحلة',processText:'اختر رحلتك وعدد الضيوف، وشاركنا الفترة المتوقعة للسفر، ثم أرسل طلب الرحلة. سيتواصل معك فريقنا عبر واتساب لتأكيد التفاصيل. يتم الدفع عن طريق التحويل البنكي بعد تأكيد التفاصيل.',view:'استكشف'},
+    packages:{eyebrow:'رحلات العمرة لدينا',title:'أسعار واضحة. رحلات مدروسة.',intro:'تجربتان واضحتان لمدة 13 يومًا / 12 ليلة للمجموعات الصغيرة. الرحلات الدولية غير مشمولة.',processTitle:'خطوات واضحة لطلب الرحلة',processText:'اختر رحلتك وعدد الضيوف، وشاركنا الفترة المتوقعة للسفر، ثم أرسل طلب الرحلة. سيتواصل معك فريقنا عبر واتساب لتأكيد التفاصيل. يتم الدفع عن طريق التحويل البنكي بعد تأكيد التفاصيل.',view:'استكشف'},
     experience:{eyebrow:'التجربة',title:'كل تفصيل، بعناية.',intro:'تجمع الرحلة بين المدن المقدسة والإقامة المريحة والتنقلات والزيارات والتجارب الثقافية مع تخطيط واضح ودعم شخصي.',explore:'استكشف'},
     women:{eyebrow:'عمرة النساء',title:'بعناية. براحة. وبشكل شخصي.',intro:'ندرك أن النساء قد يقدّرن مزيدًا من الوضوح والخصوصية والدعم عند التخطيط للعمرة. نهج المجموعات الصغيرة يجعل التجربة أكثر هدوءًا وتنظيمًا.',items:[['ترتيبات تراعي الراحة','يتم التخطيط للتفاصيل العملية مع مراعاة الراحة.'],['تخطيط يراعي الخصوصية','تواصل واضح حول السكن والبرنامج.'],['مجموعات صغيرة','بيئة أكثر خصوصية من الرحلات الجماعية الكبيرة.'],['الدعم عند الحاجة','يمكن ترتيب المساعدة وفق البرنامج المؤكد والتوفر التشغيلي.'],['تواصل مناسب للنساء','دعم مناسب للنساء عندما يكون متاحًا تشغيليًا.'],['توقعات واضحة','لا نقدم وعودًا بخدمات لم يتم تأكيدها.']]},
     makkah:{eyebrow:'مكة المكرمة',title:'وقت في المدينة المقدسة.',intro:'يتم التخطيط لإقامتك في مكة وفق برنامجك المؤكد، مع السكن والتنقلات الخاصة والزيارات حسب الرحلة المختارة.',items:[['الإقامة','إقامة راقية أو فاخرة وفق مستوى الرحلة والبرنامج المؤكد.'],['الزيارات','زيارات مكية بإرشاد ضمن برنامج الرحلة.'],['الدعم','مساعدة عملية وتنقلات وفق برنامجك المؤكد.']]},
