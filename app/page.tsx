@@ -25,7 +25,7 @@ const copy={
     elite:'January Special — premium comfort',
     
     eliteDesc:'Luxury accommodation, breakfast, private Hyundai Staria for the group, ziyarat, Jeddah experience, SIM and journey support.',
-    limitedJourneys:'EXPECTED TRAVEL PERIOD',limitedJourneysText:'Share your preferred January period; our team will confirm availability before booking.',upcoming:'Upcoming dates',viewAllDates:'View all dates',
+    limitedJourneys:'JANUARY 2027 DEPARTURES',limitedJourneysText:'Choose from January 1, 5, 10, 15 or 20. Our team confirms availability before booking.',upcoming:'Upcoming dates',viewAllDates:'View all dates',
     details:'A COMPLETE JOURNEY',detailsText:'Everything you need for a smooth, comfortable and meaningful journey.',
     essentials:['Premium Hotels','Private Transportation','Hyundai Staria for the group','Jeddah Experience'],
     essentialDescriptions:['Accommodation in Makkah and Madinah, with the hotel details confirmed in your final itinerary.','Private transport is arranged for the transfers and visits listed in your confirmed itinerary.','A private Hyundai Staria is arranged for the group for included journey movements.','Explore local markets, culture and shopping in Jeddah as part of your journey.'],
@@ -44,7 +44,7 @@ const copy={
     elite:'Safarka gaarka ah ee Janaayo',
     
     eliteDesc:'Hoy luxury ah, quraac, Hyundai Staria gaar ah oo kooxda loo diyaariyay, ziyaraat, khibradda Jeddah, SIM iyo taageero safar.',
-    limitedJourneys:'MUDDADA SAFARKA EE LA FILAYO',limitedJourneysText:'Sheeg muddada Janaayo ee aad doorbidayso; kooxdayadu waxay xaqiijin doontaa helitaanka ka hor booking-ka.',upcoming:'Taariikhaha soo socda',viewAllDates:'Eeg dhammaan taariikhaha',
+    limitedJourneys:'TAARIIKHAHA BIXITAANKA JANAAYO 2027',limitedJourneysText:'Dooro 1, 5, 10, 15 ama 20 Janaayo. Kooxdayadu waxay xaqiijin doontaa helitaanka ka hor booking-ka.',upcoming:'Taariikhaha soo socda',viewAllDates:'Eeg dhammaan taariikhaha',
     details:'SAFAR DHAMMEYSTIRAN',detailsText:'Wax kasta oo aad u baahan tahay safar fudud, raaxo leh oo macno leh.',
     essentials:['Hoteello Heer Sare','Gaadiid Gaar ah','Hyundai Staria gaar u ah kooxda','Khibradda Jeddah'],
     essentialDescriptions:['Hoyga Makkah iyo Madiinah, iyadoo faahfaahinta hoteellada lagu xaqiijinayo jadwalka ugu dambeeya.','Gaadiid gaar ah ayaa loo qorsheeyaa wareejinta iyo booqashooyinka ku jira jadwalka safarkaaga la xaqiijiyay.','Hyundai Staria gaar ah ayaa kooxda loogu diyaarinayaa dhaqdhaqaaqyada safarka ee ku jira barnaamijka.','Sahami suuqyada, dhaqanka iyo wax iibsiga Jeddah oo qayb ka ah safarkaaga.'],
@@ -63,7 +63,7 @@ const copy={
     elite:'عرض يناير الخاص',
     
     eliteDesc:'إقامة فاخرة وإفطار وسيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة، مع الزيارات وتجربة جدة وشريحة إنترنت ودعم الرحلة.',
-    limitedJourneys:'فترة السفر المتوقعة',limitedJourneysText:'شاركنا فترة يناير التي تفضلها، وسيتحقق فريقنا من التوافر قبل تأكيد الحجز.',upcoming:'المواعيد القادمة',viewAllDates:'عرض جميع المواعيد',
+    limitedJourneys:'مواعيد الانطلاق في يناير 2027',limitedJourneysText:'اختر 1 أو 5 أو 10 أو 15 أو 20 يناير. يؤكد فريقنا التوافر قبل تأكيد الحجز.',upcoming:'المواعيد القادمة',viewAllDates:'عرض جميع المواعيد',
     details:'رحلة متكاملة',detailsText:'كل ما تحتاجه لرحلة سلسة ومريحة وذات معنى.',
     essentials:['فنادق راقية','تنقلات خاصة','سيارة Hyundai Staria للمجموعة','تجربة جدة'],
     essentialDescriptions:['إقامة في مكة والمدينة، مع تأكيد تفاصيل الفندق ضمن برنامج رحلتك النهائي.','تُرتَّب تنقلات خاصة للانتقالات والزيارات الواردة في برنامج رحلتك المؤكد.','يتم تخصيص سيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة في برنامج الرحلة.','استكشف الأسواق والثقافة والتسوق في جدة كجزء من رحلتك.'],
