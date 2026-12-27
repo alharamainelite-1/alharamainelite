@@ -68,7 +68,7 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           <div>
             <div className='flex flex-wrap items-center gap-2'>
               <h3 className='serif text-2xl text-forest'>{dayTitle}</h3>
-              {groupVehicle&&<span className='rounded-full bg-gold/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-forest'>{trainTitle}</span>}
+              {groupVehicle&&<span className='rounded-full bg-gold/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-forest'>{vehicleTitle}</span>}
             </div>
             <ul className='mt-3 space-y-2 text-sm leading-6 text-forest/65'>
               {[a,b,c].map((x,i)=><li key={i} className='flex gap-2'><Check size={16} className='mt-1 shrink-0 text-gold'/><span>{x}</span></li>)}
@@ -76,7 +76,7 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           </div>
           <div className='rounded-2xl bg-[#f7f3ea] p-4'>
             <div className='flex items-center gap-2 text-xs font-semibold text-forest'><Icon size={17} className='text-gold'/>{place}</div>
-            <div className='mt-3 text-xs leading-5 text-forest/55'>{groupVehicle?trainTitle:transportTitle}</div>
+            <div className='mt-3 text-xs leading-5 text-forest/55'>{groupVehicle?vehicleTitle:transportTitle}</div>
           </div>
         </article>;
       })}
