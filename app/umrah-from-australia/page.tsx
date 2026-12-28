@@ -18,7 +18,7 @@ export default function AustraliaPage(){
     intro: 'A premium, small-group Umrah planning experience for Somali Muslims living in Australia. Compare the two published journeys, coordinate family members across cities and share your expected travel period in English or Somali.',
     cities: ['Sydney','Melbourne','Brisbane'],
     metaTitle: 'Umrah from Australia for Somali Muslims | ALHARAMAIN ELITE',
-    metaDescription: 'Plan a 10-day / 9-night Umrah journey for Somali Muslims in Australia. Compare SIGNATURE and ELITE, coordinate your group and share an expected travel period.',
+    metaDescription: 'Plan the January Special Umrah journey for Somali Muslims in Australia: 13 days / 12 nights, $2,450 per guest. Share your expected travel period.',
     localized:{
       so:{
         title:'Cumro laga bilaabo Australia oo loogu talagalay Muslimiinta Soomaalida',

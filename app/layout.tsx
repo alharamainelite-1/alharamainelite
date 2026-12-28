@@ -62,19 +62,11 @@ const umrahServiceSchema = {
     itemListElement: [
       {
         '@type': 'Offer',
-        name: 'SIGNATURE Umrah Journey',
-        price: '2000',
+        name: 'January 2027 Special Umrah Journey for Somali Muslims',
+        description: '13 days / 12 nights, USD 2,450 per guest. ELITE-level accommodation and private Hyundai Staria group transport. International flights are not included.',
+        price: '2450',
         priceCurrency: 'USD',
-        url: SITE_URL + '/packages/signature',
-        availability: 'https://schema.org/InStock',
-      },
-      {
-        '@type': 'Offer',
-        name: 'ELITE Umrah Journey',
-        price: '2500',
-        priceCurrency: 'USD',
-        url: SITE_URL + '/packages/elite',
-        availability: 'https://schema.org/InStock',
+        url: SITE_URL + '/january-umrah-2027',
       },
       {
         '@type': 'Offer',

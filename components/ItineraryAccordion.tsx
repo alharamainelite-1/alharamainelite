@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {ChevronDown,Check,Train,Plane,MapPinned} from 'lucide-react';
+import {ChevronDown,Check,Car,Plane,MapPinned} from 'lucide-react';
 
 type Day=[string,string,string,string,string];
 
@@ -14,13 +14,13 @@ type Props={
   summary:string[];
   transportTitle:string;
   transportText:string;
-  trainTitle:string;
-  trainText:string;
+  vehicleTitle:string;
+  vehicleText:string;
   days:Day[];
   clarity:string;
 };
 
-export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summary,transportTitle,transportText,trainTitle,trainText,days,clarity}:Props){
+export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summary,transportTitle,transportText,vehicleTitle,vehicleText,days,clarity}:Props){
   const [open,setOpen]=useState(false);
   const isAr=locale==='ar';
   const labels={
@@ -51,15 +51,15 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           <p className='mt-3 text-sm leading-7 text-forest/65'>{transportText}</p>
         </div>
         {slug==='elite'&&<div className='rounded-2xl bg-forest p-5 text-white'>
-          <div className='eyebrow text-gold'>{trainTitle}</div>
-          <p className='mt-3 text-sm leading-7 text-white/70'>{trainText}</p>
+          <div className='eyebrow text-gold'>{vehicleTitle}</div>
+          <p className='mt-3 text-sm leading-7 text-white/70'>{vehicleText}</p>
         </div>}
       </div>
 
       {days.map((item,index)=>{
         const [dayTitle,a,b,c,place]=item;
-        const train=slug==='elite'&&(index===6||index===9);
-        const Icon=train?Train:index===0||index===9?Plane:MapPinned;
+        const groupVehicle=slug==='elite'&&(index===6||index===9);
+        const Icon=groupVehicle?Car:index===0||index===9?Plane:MapPinned;
         return <article key={dayTitle+index} className='grid gap-5 border-b border-forest/10 p-5 last:border-0 md:grid-cols-[82px_1fr_190px] md:items-center md:p-7'>
           <div className='flex items-center gap-4 md:block'>
             <div className='flex h-12 w-12 items-center justify-center rounded-full bg-forest text-gold'><span className='text-sm font-bold'>{index+1}</span></div>
@@ -68,7 +68,7 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           <div>
             <div className='flex flex-wrap items-center gap-2'>
               <h3 className='serif text-2xl text-forest'>{dayTitle}</h3>
-              {train&&<span className='rounded-full bg-gold/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-forest'>{trainTitle}</span>}
+              {groupVehicle&&<span className='rounded-full bg-gold/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-forest'>{vehicleTitle}</span>}
             </div>
             <ul className='mt-3 space-y-2 text-sm leading-6 text-forest/65'>
               {[a,b,c].map((x,i)=><li key={i} className='flex gap-2'><Check size={16} className='mt-1 shrink-0 text-gold'/><span>{x}</span></li>)}
@@ -76,7 +76,7 @@ export default function ItineraryAccordion({locale,slug,eyebrow,title,intro,summ
           </div>
           <div className='rounded-2xl bg-[#f7f3ea] p-4'>
             <div className='flex items-center gap-2 text-xs font-semibold text-forest'><Icon size={17} className='text-gold'/>{place}</div>
-            <div className='mt-3 text-xs leading-5 text-forest/55'>{train?trainTitle:transportTitle}</div>
+            <div className='mt-3 text-xs leading-5 text-forest/55'>{groupVehicle?vehicleTitle:transportTitle}</div>
           </div>
         </article>;
       })}

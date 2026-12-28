@@ -16,7 +16,7 @@ function languageAlternates(path: string) {
 }
 
 const routes = [
-  '', 'packages', 'packages/signature', 'packages/elite', 'ramadan-umrah', 'family-friends',
+  '', 'packages', 'packages/elite', 'january-umrah-2027', 'ramadan-umrah', 'family-friends',
   'umrah-from-uk', 'umrah-from-usa', 'umrah-from-canada', 'umrah-from-australia', 'umrah-from-europe',
   'umrah-from-city', 'experience', 'womens-umrah', 'makkah', 'madinah',
   'jeddah', 'hotels', 'transportation', 'about', 'reviews', 'faq',

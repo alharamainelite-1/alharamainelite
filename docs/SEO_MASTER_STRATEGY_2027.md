@@ -1,7 +1,7 @@
 # ALHARAMAIN ELITE — SEO Master Strategy 2027
 
 **Status:** Working strategy / evidence register  
-**Prepared:** 26 December 2026 (Asia/Riyadh)  
+**Prepared:** 28 December 2026 (Asia/Riyadh)  
 **Repository:** alharamainelite-1/alharamainelite  
 **Production domain:** https://www.alharamainelite.com  
 **SEO languages:** English (80%) and Somali (20%). Arabic remains a supported interface language, not an SEO campaign language.
@@ -9,7 +9,7 @@
 ## 1. Executive decisions
 
 1. Prioritize the existing Ramadan page at /ramadan-umrah and its Somali counterpart at /so/ramadan-umrah. Do not create duplicate Ramadan country pages before Search Console, GA4, and lead data are available.
-2. Do not publish January 2027 commercial claims or create a public January offer page until management approves the package, inclusions, dates, and availability. An internal draft can be prepared.
+2. Publish the management-approved January 2027 Special at USD $2,450 per guest, 10 days / 9 nights, with ELITE-level accommodation and private Hyundai Staria group transport. Do not publish unapproved departure dates or claim availability.
 3. Keep the English homepage as the default entry point. Keep Arabic UI routes functional but exclude them from the SEO sitemap and mark their metadata noindex,follow; do not remove the Arabic interface.
 4. Do not create more city pages. The repository already contains 35 city routes generated from one shared template. Leave the existing routes unchanged for now; do not noindex, consolidate, or remove them until the correct Search Console and commercial data can show whether any already perform. Validate demand, usefulness, and conversion value before expanding or investing further.
 5. Do not use demographic population figures as a proxy for keyword demand. All keyword search volumes and difficulty values remain Not Verified until Google Ads Keyword Planner, Search Console, or another reputable keyword dataset is connected.
@@ -29,13 +29,14 @@
 ### Existing SEO routes
 
 Existing relevant routes include:
-- /, /packages, /packages/signature, /packages/elite
+- /, /packages, /packages/elite, /january-umrah-2027
+- /packages/signature remains a legacy route redirected to /packages and excluded from public sitemap discovery; its underlying package record is preserved but inactive.
 - /ramadan-umrah
 - /umrah-from-usa, /umrah-from-uk, /umrah-from-canada, /umrah-from-australia, /umrah-from-europe
 - /umrah-from-city and 35 city detail routes
 - /guides and diaspora guide articles
 
-The requested /january-umrah-2027 route does not currently exist. It is not created or published in this change set.
+The /january-umrah-2027 route is created in the January campaign branch with English, Somali and Arabic UI copy; only English and Somali are indexable. Arabic remains noindex.
 
 ### Existing technical findings
 
@@ -94,9 +95,20 @@ Expected travel dates (not guarantees):
 
 The existing Ramadan page currently lists accommodation and a broad item labelled “Approved Umrah services”. The Ramadan package row in Supabase confirms the USD 3,950 price, 13 days / 12 nights, active status, seasonal status, and flight/visa flags, but the packages table has no accommodation/inclusions fields. These two page claims are therefore not independently verified by the package record or the approved facts in this brief. Keep them out of newly drafted content until management confirms the exact inclusion wording; review the existing page before release.
 
-### January 2027
+### January 2027 — approved January Special
 
-No management-approved January campaign price, inclusions, availability, or departure promise was provided in this brief. Do not publish those claims. A read-only database check found four January 2027 departure rows marked OPEN, but all four have request_enabled = false and package_id = null. The homepage and general departures API previously did not filter these fields, so they could surface as misleading date options. This branch now requires request_enabled = true and a non-null package_id in both places; no database rows were changed.
+- Price: **USD $2,450 per guest** (management approved 28 December 2026; replaces the prior $2,500 public offer price for this January campaign).
+- Duration: **10 days / 9 nights**.
+- International flights are not included.
+- ELITE-level accommodation in Makkah and Madinah and daily breakfast.
+- Private Hyundai Staria arranged for the group for the included transfers, Ziyarat, local movements and Jeddah experience. Do not mention Haramain Train as an inclusion in this offer.
+- Makkah and Madinah Ziyarat; Jeddah experience including Somali Market shopping where scheduled; SIM with internet; journey coordination and support.
+- Saudi tourist visa application arrangements subject to eligibility and official approval; travel health insurance subject to policy terms, limits and exclusions.
+- SIGNATURE ($2,000) is temporarily hidden from public discovery; preserve the record for possible reactivation.
+- No specific January departure dates have been approved. The form accepts an expected travel period; do not show inactive placeholders as bookable.
+- A journey request is not a confirmed booking, flight ticket or visa approval.
+
+The January campaign branch adds `/january-umrah-2027`, updates the public offer and request estimate to $2,450, replaces train messaging with the private group vehicle, and adds a Supabase migration to set SIGNATURE inactive and update ELITE price/currency/positioning. The migration must be applied through the normal release process; no production database mutation was made during branch preparation.
 
 ## 4. Keyword research register
 
@@ -109,7 +121,7 @@ No management-approved January campaign price, inclusions, availability, or depa
 | Core Somali Umrah | Umrah for Somalis; Umrah packages for Somali Muslims; Somali Umrah travel agency; Somali Umrah group; Umrah for Somali families; premium Umrah for Somalis | Commercial / transactional | /, /packages | Not Verified |
 | Ramadan 2027 | Somali Ramadan Umrah 2027; Ramadan Umrah package for Somalis; Somali Ramadan Umrah group; Ramadan Umrah for Somali families; premium Ramadan Umrah for Somalis | Transactional | /ramadan-umrah | Not Verified |
 | Ramadan from country | Ramadan Umrah from USA for Somalis; Ramadan Umrah from UK for Somalis; Ramadan Umrah from Canada for Somalis; Ramadan Umrah from Norway for Somalis; Ramadan Umrah from Australia for Somalis | Transactional / local planning | Existing country pages only after content and data review; otherwise section on Ramadan page | Not Verified |
-| January 2027 | Somali January Umrah 2027; January Umrah package for Somalis; January Umrah for Somali families; winter Umrah for Somalis | Commercial / seasonal | Draft only: /january-umrah-2027 | Not Verified; commercial approval pending |
+| January 2027 | Somali January Umrah 2027; January Umrah package for Somalis; January Umrah for Somali families; winter Umrah for Somalis; Somali Umrah package $2,450 | Commercial / seasonal | /january-umrah-2027 | Not Verified; price and inclusions approved, dates pending |
 | City modifiers | Somali Umrah from Minneapolis; Somali Umrah from St Paul; Somali Umrah from Columbus Ohio; Somali Umrah from Seattle; Somali Umrah from St Cloud; Somali Umrah from Columbia Heights; Somali Umrah from Rochester; Somali Umrah from London; Somali Umrah from Brent; Somali Umrah from Ealing; Somali Umrah from Enfield; Somali Umrah from Birmingham; Somali Umrah from Bristol; Somali Umrah from Manchester; Somali Umrah from Newham; Somali Umrah from Leicester; Somali Umrah from Toronto; Somali Umrah from Edmonton; Somali Umrah from Ottawa; Somali Umrah from Oslo; Somali Umrah from Melbourne | Local transactional | Existing city pages only after validation | Not Verified |
 
 ### Somali clusters — provisional wording requiring native review
@@ -328,3 +340,26 @@ Vercel runtime error aggregation for the previous 7 days showed three failures a
 ---
 
 **Evidence policy:** This document deliberately does not invent search volumes, keyword difficulty, traffic, rankings, testimonials, bookings, or demographic estimates. All values not explicitly sourced above remain Not Verified.
+
+
+## Live SERP and competitor snapshot — 28 December 2026
+
+**Method and limitations:** Manual organic-result review for Somali Umrah, Somali diaspora Umrah and January 2027 Umrah queries. This is a qualitative SERP snapshot, not a keyword-volume, difficulty, traffic or ranking report. Those metrics remain Not Verified until the ALHARAMAIN ELITE Search Console property and a keyword research source are connected.
+
+### Relevant competing pages observed
+
+- **Hoggaan Travels — diaspora Umrah:** explicitly addresses Somalis living in the USA, Canada, UK and Europe. Its page separates three customer journeys: sending parents from Mogadishu, joining an existing group in Makkah with one's own visa and ticket, and travelling together as a family. This is a close intent competitor for diaspora searches. https://www.hoggaantravels.com/en/umrah/diaspora
+- **Hoggaan Travels — current group offer:** the indexed homepage advertises a January 2027 group departure from Mogadishu, seven days, business-class airfare, visa, hotels and train transport at a different price point. This is not an apples-to-apples comparison with ALHARAMAIN ELITE's ten-day offer where international flights are excluded. https://www.hoggaantravels.com/en
+- **Ummah Travels:** a Minnesota-based agency that describes service to Somali communities in the Midwest and wider USA, with family/group Umrah, visa assistance and Somali/English support. This supports location-specific intent around Minneapolis and nearby cities. https://ummahtravels.org/
+- **Scout Travel Solution:** publishes November–January Umrah offers from Somalia, including flight, hotel, transport, Ziyarah and support. Its origin and duration differ from the ALHARAMAIN ELITE diaspora offer. https://scouttravel.so/umrah/normal
+
+### Strategic implications
+
+1. Make the diaspora audience explicit in titles, H1s, introductory copy and FAQs: **Somali Muslims living abroad**, **Somali families in the USA, UK, Canada, Europe and Australia**. Do not target an undifferentiated “Muslim community” audience.
+2. Explain the travel-origin model clearly. The January offer is for Somali diaspora guests arranging their international flights independently; it is not a Mogadishu-origin flight-inclusive package. State that flights are excluded above the fold and in FAQs.
+3. Build helpful content around the three real customer paths seen in the SERP: travelling as a family from abroad, joining the group in Saudi Arabia, and coordinating travel for relatives. Do not claim a join-in option or separate ground-only price until operations approves it.
+4. Use city pages only where there is genuine local relevance and distinct useful content. Minneapolis is supported by a visible Somali-serving competitor; other city pages must be assessed with Search Console and demand data before expansion.
+5. Differentiate through the confirmed ten-day / nine-night journey, fixed **USD $2,450 per guest** price, private Hyundai Staria for the group, Jeddah Somali-market experience where scheduled, and clear request-first confirmation process.
+6. Never compare the $2,450 price directly with flight-inclusive offers as if they were equivalent. Compare duration, origin, flight inclusion, hotels, transport and visa scope transparently.
+7. Continue to mark keyword volumes, difficulty, rankings and expected traffic as **Not Verified**. Do not manufacture estimates from visible SERP results.
+
