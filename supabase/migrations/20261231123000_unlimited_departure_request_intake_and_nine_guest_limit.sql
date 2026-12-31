@@ -213,3 +213,40 @@ $function$;
 COMMENT ON FUNCTION public.create_journey_request_without_idempotency(
   text, text, text, text, text, text, text, integer, date, date, date, text, text, text, text, uuid
 ) IS 'Accepts 1–9 guests for every package. Departure request intake is unlimited; operational group and resource capacity is managed separately.';
+
+
+-- Keep the package-level trigger aligned with the public 1–9 guest request contract.
+-- Private bookings without a public package retain their existing eight-guest limit.
+CREATE OR REPLACE FUNCTION public.validate_package_guest_count()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = pg_catalog, public
+AS $function$
+DECLARE
+  v_package_slug text;
+  v_max_guests integer;
+BEGIN
+  IF new.package_id IS NULL AND TG_TABLE_NAME = 'bookings' THEN
+    v_max_guests := 8;
+  ELSE
+    SELECT p.slug INTO v_package_slug
+    FROM public.packages p
+    WHERE p.id = new.package_id;
+
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'Selected package is unavailable.' USING errcode = '23503';
+    END IF;
+
+    v_max_guests := 9;
+  END IF;
+
+  IF new.guest_count IS NULL OR new.guest_count < 1 OR new.guest_count > v_max_guests THEN
+    RAISE EXCEPTION 'Guest count exceeds the limit for this package.' USING errcode = '23514';
+  END IF;
+
+  RETURN new;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.validate_package_guest_count() FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.validate_package_guest_count() TO service_role;
