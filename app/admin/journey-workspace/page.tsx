@@ -17,8 +17,8 @@ export default async function JourneyCoordinatorWorkspace() {
     groupFile: 'ملف المجموعة والرحلة', unspecifiedDate: 'موعد غير محدد', assignedGuests: 'الضيوف المسندون', totalTasks: 'إجمالي المهام', needsFollowUp: 'مهام تحتاج متابعة',
     task: 'المهمة', dateTime: 'التاريخ والوقت', status: 'الحالة', operationalTask: 'مهمة تشغيلية', unspecified: 'غير محددة',
     groupDetails: 'تفاصيل المجموعة وإسناد الحجوزات', operationsSchedule: 'المهام والجدول التشغيلي', supplierRequests: 'طلبات الموردين',
-    noGroups: 'لا توجد مجموعات مسندة إلى حسابك بعد. اطلب من مدير العمليات إسناد مجموعة لك.',
-    upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: 'لا توجد مهام قادمة مسجلة.',
+    noGroups: '{copy.noGroups}',
+    upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: '{copy.noUpcoming}',
   } : {
     title: 'Journey Coordinator Workspace', description: 'A focused workspace for assigned groups, guest counts and execution tasks linked to each journey. Group changes and booking approvals remain governed by existing admin roles.',
     loadError: 'Some journey or task data could not be loaded. Review database permissions and error logs before taking operational action.',
@@ -191,15 +191,15 @@ export default async function JourneyCoordinatorWorkspace() {
               {groupTasks.length > 0 && (
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full min-w-[560px] text-sm">
-                    <thead className="border-b border-forest/10 text-right text-xs text-forest/50">
+                    <thead className={"border-b border-forest/10 text-xs text-forest/50 " + (isArabic ? "text-right" : "text-left")}>
                       <tr><th className="py-2">{copy.task}</th><th className="py-2">{copy.dateTime}</th><th className="py-2">{copy.status}</th></tr>
                     </thead>
                     <tbody>
                       {groupTasks.slice(0, 5).map((task) => (
                         <tr key={task.id} className="border-b border-forest/5 last:border-0">
-                          <td className="py-3">{task.task_type || task.task_id || 'مهمة تشغيلية'}</td>
+                          <td className="py-3">{task.task_type || task.task_id || copy.operationalTask}</td>
                           <td className="py-3">{task.date || '—'} {task.start_time || ''}{task.end_time ? ' – ' + task.end_time : ''}</td>
-                          <td className="py-3">{task.status || 'غير محددة'}</td>
+                          <td className="py-3">{task.status || copy.unspecified}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -216,7 +216,7 @@ export default async function JourneyCoordinatorWorkspace() {
         })}
         {groups.length === 0 && (
           <div className="card p-8 text-center text-sm text-forest/55">
-            لا توجد مجموعات مسندة إلى حسابك بعد. اطلب من مدير العمليات إسناد مجموعة لك.
+            {copy.noGroups}
           </div>
         )}
       </div>
@@ -225,18 +225,18 @@ export default async function JourneyCoordinatorWorkspace() {
         <h2 className="serif text-2xl text-forest">{copy.upcomingTitle}</h2>
         <div className="card mt-4 overflow-x-auto">
           <table className="w-full min-w-[620px] text-sm">
-            <thead className="border-b border-forest/10 bg-[#faf8f2] text-right">
+            <thead className={"border-b border-forest/10 bg-[#faf8f2] " + (isArabic ? "text-right" : "text-left")}>
               <tr><th className="px-4 py-3">{copy.task}</th><th className="px-4 py-3">{copy.group}</th><th className="px-4 py-3">{copy.date}</th><th className="px-4 py-3">{copy.status}</th></tr>
             </thead>
             <tbody>
               {upcomingTasks.length === 0 ? (
-                <tr><td colSpan={4} className="px-4 py-8 text-center text-forest/45">لا توجد مهام قادمة مسجلة.</td></tr>
+                <tr><td colSpan={4} className="px-4 py-8 text-center text-forest/45">{copy.noUpcoming}</td></tr>
               ) : upcomingTasks.map((task) => (
                 <tr key={task.id} className="border-b border-forest/5 last:border-0">
-                  <td className="px-4 py-3">{task.task_type || task.task_id || 'مهمة تشغيلية'}</td>
+                  <td className="px-4 py-3">{task.task_type || task.task_id || copy.operationalTask}</td>
                   <td className="px-4 py-3">{groups.find((group) => group.id === task.group_id)?.group_id || '—'}</td>
                   <td className="px-4 py-3">{task.date || '—'} {task.start_time || ''}</td>
-                  <td className="px-4 py-3">{task.status || 'غير محددة'}</td>
+                  <td className="px-4 py-3">{task.status || copy.unspecified}</td>
                 </tr>
               ))}
             </tbody>
