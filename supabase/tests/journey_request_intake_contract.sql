@@ -22,6 +22,10 @@ DECLARE
   v_ramadan_replay record;
   v_consent_rejected boolean := false;
   v_ramadan_ten_rejected boolean := false;
+  v_private_booking_uuid uuid;
+  v_private_test_group_id uuid;
+  v_group_manager_id uuid;
+  v_private_assignment_rejected boolean := false;
 BEGIN
   SELECT p.slug, d.id INTO v_package_slug, v_departure_id
   FROM public.packages p
@@ -66,6 +70,49 @@ BEGIN
     OR v_replay.reference <> v_first.reference
     OR v_replay.booking_id <> v_first.booking_id THEN
     RAISE EXCEPTION 'QA failed: idempotency replay did not return the original request.';
+  END IF;
+
+  -- A small party is stored as a private journey and must not be assignable
+  -- to a shared group, even if a manager calls the database RPC directly.
+  SELECT id INTO v_private_booking_uuid
+  FROM public.bookings
+  WHERE booking_id = v_first.booking_id;
+
+  SELECT id INTO v_group_manager_id
+  FROM public.profiles
+  WHERE role IN ('SUPER_ADMIN'::app_role, 'OPERATIONS_MANAGER'::app_role)
+  LIMIT 1;
+
+  IF v_private_booking_uuid IS NOT NULL AND v_group_manager_id IS NOT NULL THEN
+    UPDATE public.bookings
+    SET status = 'CONFIRMED', payment_status = 'RECEIVED'
+    WHERE id = v_private_booking_uuid;
+
+    INSERT INTO public.groups (
+      group_id, package_id, departure_period_start, departure_period_end, capacity, status
+    )
+    SELECT
+      'QA-' || substr(md5(gen_random_uuid()::text), 1, 12),
+      p.id, current_date + 30, current_date + 39, 8, 'PLANNING'
+    FROM public.packages p
+    WHERE p.slug = v_package_slug
+    RETURNING id INTO v_private_test_group_id;
+
+    BEGIN
+      PERFORM public.assign_booking_to_group_atomic(
+        v_private_test_group_id, v_private_booking_uuid, v_group_manager_id
+      );
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+      IF v_message NOT LIKE '%Private journeys cannot be assigned to shared groups%' THEN
+        RAISE;
+      END IF;
+      v_private_assignment_rejected := true;
+    END;
+
+    IF NOT v_private_assignment_rejected THEN
+      RAISE EXCEPTION 'QA failed: a private booking was assigned to a shared group.';
+    END IF;
   END IF;
 
   -- 9 guests is accepted for any active public package.
