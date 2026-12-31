@@ -85,7 +85,7 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
   return <section className="pb-12">
     <div className="eyebrow">{locale==='ar'?'إدارة العمليات':'Operations manager'}</div>
     <h1 className="serif mt-2 text-4xl text-forest">{t.page.groups}</h1>
-    <p className="mt-2 text-sm text-forest/55">{locale==='ar'?'تنشئ الإدارة كل مجموعة يدويًا وتُسند إليها الحجوزات المؤكدة والمدفوعة. سعة مجموعة رمضان من 6 إلى 9 ضيوف، ويمكن إنشاء مجموعات متعددة للموعد نفسه.':'Your team creates every group manually and assigns confirmed, fully paid bookings. Ramadan groups hold 6–9 guests, and multiple groups can be created for the same departure.'}</p>
+    <p className="mt-2 text-sm text-forest/55">{locale==='ar'?'تنشئ الإدارة كل مجموعة يدويًا وتُسند إليها الحجوزات المؤكدة والمدفوعة. المجموعات العادية من 5 إلى 8 ضيوف، ومجموعات رمضان من 6 إلى 9 ضيوف. ويمكن إنشاء مجموعات متعددة للموعد نفسه.':'Your team creates every group manually and assigns confirmed, fully paid bookings. Standard groups hold 5–8 guests; Ramadan groups hold 6–9 guests. Multiple groups can be created for the same departure.'}</p>
 
     {pending.length>0&&<div className="mt-6 rounded-2xl border border-gold/40 bg-[#fffaf0] p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
