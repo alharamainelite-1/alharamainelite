@@ -79,6 +79,9 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
   const pendingPageCount=Math.max(1,Math.ceil(Number(bookingCount||0)/pendingPageSize));
   const ramadanPackageIds=new Set(packages.filter((p:any)=>p.slug==='ramadan-umrah').map((p:any)=>p.id));
   const suggestions=suggest(pending,ramadanPackageIds);
+  // Nine-guest non-Ramadan requests need a special arrangement and must not
+  // appear in the shared-group assignment picker.
+  const assignableBookings=bookings.filter((booking:any)=>Number(booking.guest_count)<= (ramadanPackageIds.has(booking.package_id)?9:8));
   const packageName=(id:string)=>packages.find((p:any)=>p.id===id)?.name||'—';
   const period=(x:any)=>x.expected_travel_date||x.expected_period_start||x.expected_period_end||'—';
 
@@ -125,7 +128,7 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
       </nav>}
     </div>}
 
-    {canManage&&<GroupForm packages={packages} hosts={hosts} hotels={hotels}/>}{canAssignMembers&&<GroupMemberForm groups={groups.map((r:any)=>({id:r.id,group_id:r.group_id}))} bookings={bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED')}/>}
+    {canManage&&<GroupForm packages={packages} hosts={hosts} hotels={hotels}/>}{canAssignMembers&&<GroupMemberForm groups={groups.map((r:any)=>({id:r.id,group_id:r.group_id}))} bookings={assignableBookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED')}/>}
     {error&&<div className="mt-6 border border-red-200 bg-red-50 p-4">{error}</div>}
 
     <div className="card mt-6 overflow-x-auto"><table className="w-full min-w-[1100px] text-left text-sm"><thead><tr>{(locale==='ar'?['المجموعة','موعد الانطلاق','الباقة','الفترة','السعة','المنسق المسؤول','المضيف','الفنادق','الحالة']:['Group','Departure','Package','Period','Capacity','Coordinator','Host','Hotels','Status']).map(h=><th key={h} className="px-4 py-4">{h}</th>)}</tr></thead><tbody>
