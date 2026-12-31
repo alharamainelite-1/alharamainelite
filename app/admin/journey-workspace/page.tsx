@@ -38,30 +38,35 @@ export default async function JourneyCoordinatorWorkspace() {
   let memberRows: Array<{ group_id: string; guest_count: number | null }> = [];
   let loadError = false;
 
-  const [groupResult, taskResult] = await Promise.all([
-    (() => {
-      let query = supabase
-        .from('groups')
-        .select('id,group_id,status,capacity,departure_period_start,departure_period_end,operations_coordinator_id')
-        .order('departure_period_start', { ascending: true })
-        .limit(200);
-      if (isCoordinator) query = query.eq('operations_coordinator_id', staff.profile.id);
-      return query;
-    })(),
-    supabase
-      .from('operations_tasks')
-      .select('id,task_id,group_id,status,date,start_time,end_time,task_type,assigned_staff_id')
-      .order('date', { ascending: true })
-      .order('start_time', { ascending: true })
-      .limit(500),
-  ]);
+  let groupQuery = supabase
+    .from('groups')
+    .select('id,group_id,status,capacity,departure_period_start,departure_period_end,operations_coordinator_id')
+    .order('departure_period_start', { ascending: true })
+    .limit(200);
+  if (isCoordinator) groupQuery = groupQuery.eq('operations_coordinator_id', staff.profile.id);
 
-  if (groupResult.error || taskResult.error) {
+  const groupResult = await groupQuery;
+  if (groupResult.error) {
     loadError = true;
   } else {
     groups = groupResult.data || [];
-    tasks = taskResult.data || [];
     const groupIds = groups.map((group) => group.id);
+
+    // Keep the service-role query scoped to the coordinator's assigned groups.
+    // The service client bypasses RLS, so filtering only after fetching is insufficient.
+    if (!isCoordinator || groupIds.length > 0) {
+      let taskQuery = supabase
+        .from('operations_tasks')
+        .select('id,task_id,group_id,status,date,start_time,end_time,task_type,assigned_staff_id')
+        .order('date', { ascending: true })
+        .order('start_time', { ascending: true })
+        .limit(500);
+      if (isCoordinator) taskQuery = taskQuery.in('group_id', groupIds);
+      const taskResult = await taskQuery;
+      if (taskResult.error) loadError = true;
+      else tasks = taskResult.data || [];
+    }
+
     if (groupIds.length) {
       const membersResult = await supabase
         .from('group_members')
@@ -77,7 +82,12 @@ export default async function JourneyCoordinatorWorkspace() {
   const visibleTasks = isCoordinator ? tasks.filter((task) => !!task.group_id && groupIds.has(task.group_id)) : tasks;
   const openTasks = visibleTasks.filter((task) => !CLOSED_TASK_STATUSES.includes(task.status || ''));
   const completedTasks = visibleTasks.filter((task) => ['COMPLETED', 'VERIFIED', 'CLOSED'].includes(task.status || ''));
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Riyadh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
   const upcomingTasks = openTasks.filter((task) => !!task.date && task.date >= today).slice(0, 8);
 
   const guestsForGroup = (groupId: string) =>
