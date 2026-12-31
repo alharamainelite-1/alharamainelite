@@ -54,7 +54,7 @@ BEGIN
     'QA One Guest', v_phone, NULL, 'QA', 'Test City', 'en',
     v_package_slug, 1, current_date + 30, current_date + 30,
     current_date + 39, 'QA test period', 'Automated rollback QA',
-    'PUBLIC', NULL, NULL, v_key
+    'PUBLIC', NULL, NULL, v_key, 'PRIVATE'
   );
 
   SELECT * INTO v_replay
@@ -82,6 +82,10 @@ BEGIN
   FROM public.profiles
   WHERE role IN ('SUPER_ADMIN'::app_role, 'OPERATIONS_MANAGER'::app_role)
   LIMIT 1;
+
+  IF v_private_booking_uuid IS NULL OR v_group_manager_id IS NULL THEN
+    RAISE EXCEPTION 'QA precondition failed: a test booking and an authorized group manager are required for private isolation coverage.';
+  END IF;
 
   IF v_private_booking_uuid IS NOT NULL AND v_group_manager_id IS NOT NULL THEN
     UPDATE public.bookings
