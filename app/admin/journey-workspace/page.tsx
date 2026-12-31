@@ -2,10 +2,34 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentStaff } from '@/lib/supabase/auth';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
+import { getAdminLocale } from '@/lib/admin-locale';
 
 const CLOSED_TASK_STATUSES = ['COMPLETED', 'CLOSED', 'CANCELLED', 'VERIFIED'];
 
 export default async function JourneyCoordinatorWorkspace() {
+  const locale = await getAdminLocale();
+  const isArabic = locale === 'ar';
+  const copy = isArabic ? {
+    title: 'مساحة منسق الرحلات', description: 'مركز متابعة للمجموعات المسندة، وعدد الضيوف، والمهام التنفيذية المرتبطة بكل رحلة. تبقى صلاحيات تغيير المجموعة أو اعتماد الحجز وفق أدوار الإدارة الحالية.',
+    loadError: '{copy.loadError}',
+    assignedGroups: 'المجموعات المسندة', openTasks: 'المهام المفتوحة', completedTasks: 'المهام المكتملة',
+    groupsTitle: 'المجموعات والرحلات', groupsDescription: 'متابعة الإشغال والمهام دون اعتبار سعة المجموعة حدًا لقبول طلبات العملاء.', manageGroups: 'إدارة المجموعات',
+    groupFile: 'ملف المجموعة والرحلة', unspecifiedDate: 'موعد غير محدد', assignedGuests: 'الضيوف المسندون', totalTasks: 'إجمالي المهام', needsFollowUp: 'مهام تحتاج متابعة',
+    task: 'المهمة', dateTime: 'التاريخ والوقت', status: 'الحالة', operationalTask: copy.operationalTask, unspecified: copy.unspecified,
+    groupDetails: 'تفاصيل المجموعة وإسناد الحجوزات', operationsSchedule: 'المهام والجدول التشغيلي', supplierRequests: 'طلبات الموردين',
+    noGroups: '{copy.noGroups}',
+    upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: '{copy.noUpcoming}',
+  } : {
+    title: 'Journey Coordinator Workspace', description: 'A focused workspace for assigned groups, guest counts and execution tasks linked to each journey. Group changes and booking approvals remain governed by existing admin roles.',
+    loadError: 'Some journey or task data could not be loaded. Review database permissions and error logs before taking operational action.',
+    assignedGroups: 'Assigned groups', openTasks: 'Open tasks', completedTasks: 'Completed tasks',
+    groupsTitle: 'Groups & journeys', groupsDescription: 'Monitor occupancy and execution without treating group capacity as a limit on customer request intake.', manageGroups: 'Manage groups',
+    groupFile: 'Group & journey file', unspecifiedDate: 'Date not specified', assignedGuests: 'Assigned guests', totalTasks: 'Total tasks', needsFollowUp: 'Tasks needing follow-up',
+    task: 'Task', dateTime: 'Date & time', status: 'Status', operationalTask: 'Operations task', unspecified: 'Not specified',
+    groupDetails: 'Group details & booking assignment', operationsSchedule: 'Operations tasks & schedule', supplierRequests: 'Supplier requests',
+    noGroups: 'No groups are assigned to your account yet. Ask the Operations Manager to assign a group.',
+    upcomingTitle: 'Upcoming tasks', group: 'Group', date: 'Date', noUpcoming: 'No upcoming tasks are recorded.',
+  };
   const staff = await getCurrentStaff();
   if (!staff) redirect('/admin/login');
 
@@ -97,13 +121,13 @@ export default async function JourneyCoordinatorWorkspace() {
     if (group.departure_period_start && group.departure_period_end) {
       return group.departure_period_start + ' — ' + group.departure_period_end;
     }
-    return group.departure_period_start || 'موعد غير محدد';
+    return group.departure_period_start || copy.unspecifiedDate;
   };
 
   return (
     <section className="pb-12">
       <div className="eyebrow">JOURNEY EXECUTION</div>
-      <h1 className="serif mt-2 text-4xl text-forest">مساحة منسق الرحلات</h1>
+      <h1 className="serif mt-2 text-4xl text-forest">{copy.title}</h1>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/60">
         مركز متابعة للمجموعات المسندة، وعدد الضيوف، والمهام التنفيذية المرتبطة بكل رحلة. تبقى صلاحيات تغيير المجموعة أو اعتماد الحجز وفق أدوار الإدارة الحالية.
       </p>
@@ -116,9 +140,9 @@ export default async function JourneyCoordinatorWorkspace() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {[
-          { label: 'المجموعات المسندة', value: groups.length },
-          { label: 'المهام المفتوحة', value: openTasks.length },
-          { label: 'المهام المكتملة', value: completedTasks.length },
+          { label: copy.assignedGroups, value: groups.length },
+          { label: copy.openTasks, value: openTasks.length },
+          { label: copy.completedTasks, value: completedTasks.length },
         ].map((item) => (
           <div key={item.label} className="card p-5">
             <div className="text-sm text-forest/60">{item.label}</div>
@@ -129,10 +153,10 @@ export default async function JourneyCoordinatorWorkspace() {
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="serif text-2xl text-forest">المجموعات والرحلات</h2>
-          <p className="mt-1 text-sm text-forest/55">متابعة الإشغال والمهام دون اعتبار سعة المجموعة حدًا لقبول طلبات العملاء.</p>
+          <h2 className="serif text-2xl text-forest">{copy.groupsTitle}</h2>
+          <p className="mt-1 text-sm text-forest/55">{copy.groupsDescription}</p>
         </div>
-        <Link className="btn btn-outline" href="/admin/groups">إدارة المجموعات</Link>
+        <Link className="btn btn-outline" href="/admin/groups">{copy.manageGroups}</Link>
       </div>
 
       <div className="mt-4 grid gap-4">
@@ -145,22 +169,22 @@ export default async function JourneyCoordinatorWorkspace() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="eyebrow">{group.group_id || group.id.slice(0, 8)}</div>
-                  <h3 className="mt-1 text-xl font-semibold text-forest">ملف المجموعة والرحلة</h3>
+                  <h3 className="mt-1 text-xl font-semibold text-forest">{copy.groupFile}</h3>
                   <p className="mt-1 text-sm text-forest/60">{dateRange(group)}</p>
                 </div>
                 <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs">{group.status || 'غير محددة'}</span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl bg-[#f7f3ea] p-3">
-                  <div className="text-xs text-forest/55">الضيوف المسندون</div>
+                  <div className="text-xs text-forest/55">{copy.assignedGuests}</div>
                   <div className="mt-1 text-lg font-semibold text-forest">{assignedGuests} / {group.capacity ?? '—'}</div>
                 </div>
                 <div className="rounded-xl bg-[#f7f3ea] p-3">
-                  <div className="text-xs text-forest/55">إجمالي المهام</div>
+                  <div className="text-xs text-forest/55">{copy.totalTasks}</div>
                   <div className="mt-1 text-lg font-semibold text-forest">{groupTasks.length}</div>
                 </div>
                 <div className="rounded-xl bg-[#f7f3ea] p-3">
-                  <div className="text-xs text-forest/55">مهام تحتاج متابعة</div>
+                  <div className="text-xs text-forest/55">{copy.needsFollowUp}</div>
                   <div className="mt-1 text-lg font-semibold text-forest">{openGroupTasks.length}</div>
                 </div>
               </div>
@@ -168,7 +192,7 @@ export default async function JourneyCoordinatorWorkspace() {
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full min-w-[560px] text-sm">
                     <thead className="border-b border-forest/10 text-right text-xs text-forest/50">
-                      <tr><th className="py-2">المهمة</th><th className="py-2">التاريخ والوقت</th><th className="py-2">الحالة</th></tr>
+                      <tr><th className="py-2">{copy.task}</th><th className="py-2">{copy.dateTime}</th><th className="py-2">{copy.status}</th></tr>
                     </thead>
                     <tbody>
                       {groupTasks.slice(0, 5).map((task) => (
@@ -183,9 +207,9 @@ export default async function JourneyCoordinatorWorkspace() {
                 </div>
               )}
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link className="btn btn-outline" href="/admin/groups">تفاصيل المجموعة وإسناد الحجوزات</Link>
-                <Link className="btn btn-outline" href="/admin/operations">المهام والجدول التشغيلي</Link>
-                <Link className="btn btn-outline" href="/admin/operations-booking-requests">طلبات الموردين</Link>
+                <Link className="btn btn-outline" href="/admin/groups">{copy.groupDetails}</Link>
+                <Link className="btn btn-outline" href="/admin/operations">{copy.operationsSchedule}</Link>
+                <Link className="btn btn-outline" href="/admin/operations-booking-requests">{copy.supplierRequests}</Link>
               </div>
             </article>
           );
@@ -198,11 +222,11 @@ export default async function JourneyCoordinatorWorkspace() {
       </div>
 
       <div className="mt-8">
-        <h2 className="serif text-2xl text-forest">المهام القادمة</h2>
+        <h2 className="serif text-2xl text-forest">{copy.upcomingTitle}</h2>
         <div className="card mt-4 overflow-x-auto">
           <table className="w-full min-w-[620px] text-sm">
             <thead className="border-b border-forest/10 bg-[#faf8f2] text-right">
-              <tr><th className="px-4 py-3">المهمة</th><th className="px-4 py-3">المجموعة</th><th className="px-4 py-3">التاريخ</th><th className="px-4 py-3">الحالة</th></tr>
+              <tr><th className="px-4 py-3">{copy.task}</th><th className="px-4 py-3">{copy.group}</th><th className="px-4 py-3">{copy.date}</th><th className="px-4 py-3">{copy.status}</th></tr>
             </thead>
             <tbody>
               {upcomingTasks.length === 0 ? (
