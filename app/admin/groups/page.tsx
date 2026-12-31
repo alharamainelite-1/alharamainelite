@@ -79,13 +79,16 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
   const pendingPageCount=Math.max(1,Math.ceil(Number(bookingCount||0)/pendingPageSize));
   const ramadanPackageIds=new Set(packages.filter((p:any)=>p.slug==='ramadan-umrah').map((p:any)=>p.id));
   const suggestions=suggest(pending,ramadanPackageIds);
+  // Nine-guest non-Ramadan requests need a special arrangement and must not
+  // appear in the shared-group assignment picker.
+  const assignableBookings=bookings.filter((booking:any)=>Number(booking.guest_count)<= (ramadanPackageIds.has(booking.package_id)?9:8));
   const packageName=(id:string)=>packages.find((p:any)=>p.id===id)?.name||'—';
   const period=(x:any)=>x.expected_travel_date||x.expected_period_start||x.expected_period_end||'—';
 
   return <section className="pb-12">
     <div className="eyebrow">{locale==='ar'?'إدارة العمليات':'Operations manager'}</div>
     <h1 className="serif mt-2 text-4xl text-forest">{t.page.groups}</h1>
-    <p className="mt-2 text-sm text-forest/55">{locale==='ar'?'تنشئ الإدارة كل مجموعة يدويًا وتُسند إليها الحجوزات المؤكدة والمدفوعة. سعة مجموعة رمضان من 6 إلى 9 ضيوف، ويمكن إنشاء مجموعات متعددة للموعد نفسه.':'Your team creates every group manually and assigns confirmed, fully paid bookings. Ramadan groups hold 6–9 guests, and multiple groups can be created for the same departure.'}</p>
+    <p className="mt-2 text-sm text-forest/55">{locale==='ar'?'تنشئ الإدارة كل مجموعة يدويًا وتُسند إليها الحجوزات المؤكدة والمدفوعة. المجموعات العادية من 5 إلى 8 ضيوف، ومجموعات رمضان من 6 إلى 9 ضيوف. ويمكن إنشاء مجموعات متعددة للموعد نفسه.':'Your team creates every group manually and assigns confirmed, fully paid bookings. Standard groups hold 5–8 guests; Ramadan groups hold 6–9 guests. Multiple groups can be created for the same departure.'}</p>
 
     {pending.length>0&&<div className="mt-6 rounded-2xl border border-gold/40 bg-[#fffaf0] p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -106,14 +109,14 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
                   <b className="text-forest">{b.booking_id}</b>
                   <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{b.guest_count} ضيف</span>
                   <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{packageName(b.package_id)}</span>
-                  <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{b.group_matching_status||'NEEDS_MATCHING'}</span>
+                  <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{b.group_matching_status||'NEEDS_MATCHING'}</span>{Number(b.guest_count)>8&&!ramadanPackageIds.has(b.package_id)&&<span className="rounded-full bg-[#fff4d6] px-3 py-1 text-xs font-semibold text-forest">{locale==='ar'?'ترتيب خاص مطلوب':'Special arrangement required'}</span>}
                 </div>
                 <div className="mt-2 text-xs text-forest/50">{period(b)} · {b.lead_source==='WOMENS_UMRAH'?'عمرة النساء':'عمرة عامة'}</div>
               </div>
               <Link href={'/admin/journeys/'+b.id} className="btn btn-outline">فتح الرحلة</Link>
             </div>
             <div className="mt-4 rounded-xl bg-[#f7f3ea] p-4">
-              {s?<><div className="text-xs font-semibold text-forest/45">اقتراح مطابقة</div><div className="mt-2 flex flex-wrap gap-2">{[s.anchor,...s.members].map((x:any)=><span key={x.id} className="rounded-full bg-white px-3 py-2 text-xs font-bold text-forest">{x.booking_id} · {x.guest_count}</span>)}<span className="px-2 py-2 text-xs font-bold text-gold">= {s.total} ضيوف</span></div></>:<div className="text-sm text-forest/60">لا توجد مطابقة متوافقة حاليًا. سيبقى الطلب في قائمة المتابعة.</div>}
+              {s?<><div className="text-xs font-semibold text-forest/45">اقتراح مطابقة</div><div className="mt-2 flex flex-wrap gap-2">{[s.anchor,...s.members].map((x:any)=><span key={x.id} className="rounded-full bg-white px-3 py-2 text-xs font-bold text-forest">{x.booking_id} · {x.guest_count}</span>)}<span className="px-2 py-2 text-xs font-bold text-gold">= {s.total} ضيوف</span></div></>:<div className="text-sm text-forest/60">{Number(b.guest_count)>8&&!ramadanPackageIds.has(b.package_id)?(locale==='ar'?'هذا الطلب يتجاوز سعة المجموعة المشتركة المعتادة لهذه الباقة. نسّق الترتيب المناسب يدويًا؛ لا ترفض الطلب بسبب السعة.':'This request exceeds the standard shared-group size for this package. Coordinate a suitable arrangement manually; do not reject it because of capacity.'):(locale==='ar'?'لا توجد مطابقة متوافقة حاليًا. سيبقى الطلب في قائمة المتابعة.':'No compatible match is available yet. The request remains in the follow-up queue.')}</div>}
             </div>
           </div>;
         })}
@@ -125,7 +128,7 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
       </nav>}
     </div>}
 
-    {canManage&&<GroupForm packages={packages} hosts={hosts} hotels={hotels}/>}{canAssignMembers&&<GroupMemberForm groups={groups.map((r:any)=>({id:r.id,group_id:r.group_id}))} bookings={bookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED')}/>}
+    {canManage&&<GroupForm packages={packages} hosts={hosts} hotels={hotels}/>}{canAssignMembers&&<GroupMemberForm groups={groups.map((r:any)=>({id:r.id,group_id:r.group_id}))} bookings={assignableBookings.filter((x:any)=>x.status==='CONFIRMED'&&x.payment_status==='RECEIVED')}/>}
     {error&&<div className="mt-6 border border-red-200 bg-red-50 p-4">{error}</div>}
 
     <div className="card mt-6 overflow-x-auto"><table className="w-full min-w-[1100px] text-left text-sm"><thead><tr>{(locale==='ar'?['المجموعة','موعد الانطلاق','الباقة','الفترة','السعة','المنسق المسؤول','المضيف','الفنادق','الحالة']:['Group','Departure','Package','Period','Capacity','Coordinator','Host','Hotels','Status']).map(h=><th key={h} className="px-4 py-4">{h}</th>)}</tr></thead><tbody>

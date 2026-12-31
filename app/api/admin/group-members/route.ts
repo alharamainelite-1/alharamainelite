@@ -51,6 +51,7 @@ export async function POST(req: Request) {
       'Booking is already assigned to a group',
       'Group capacity exceeded',
       'Group assignment access required',
+      'Private journeys cannot be assigned to shared groups',
     ].find((candidate) => message.includes(candidate)) || 'Could not assign booking to group. Please try again.';
     return NextResponse.json({ error: safeMessage }, { status });
   }

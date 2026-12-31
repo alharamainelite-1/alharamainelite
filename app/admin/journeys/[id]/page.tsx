@@ -24,11 +24,21 @@ export default async function JourneyFile({params}:{params:Promise<{id:string}>}
   const stage=['NEW_REQUEST','CONTACTED','DETAILS_PENDING','PAYMENT_PENDING','PAYMENT_RECEIVED','CONFIRMED','PREPARING','ACTIVE','COMPLETED'].indexOf(row.status);
   const stages=locale==='ar'?['طلب','المبيعات','التفاصيل','الدفع','تم التحقق','مؤكد','التجهيز','نشطة','مكتملة']:['Request','Sales','Details','Payment','Verified','Confirmed','Preparing','Active','Completed'];
   const needsMatching=Number(row.guest_count)<5 && row.group_matching_status!=='GROUPED' && row.group_matching_status!=='PRIVATE_JOURNEY' && row.journey_preference!=='PRIVATE';
+  const requiresSpecialArrangement=Number(row.guest_count)>8 && pkg?.slug!=='ramadan-umrah' && row.journey_preference!=='PRIVATE' && row.group_matching_status!=='PRIVATE_JOURNEY';
   return <section className="pb-12">
     <div className="flex flex-wrap items-start justify-between gap-5">
       <div><Link href="/admin/journeys" className="text-sm font-semibold text-gold">← جميع الرحلات</Link><div className="eyebrow mt-5">{row.booking_id}</div><h1 className="serif mt-2 text-5xl text-forest">{customer?.full_name||'عميل بدون اسم'}</h1><p className="mt-2 text-forest/55">{pkg?.name||'—'} · {row.guest_count} {locale==='ar'?'ضيوف':'guests'} · {period}</p></div>
       {canUpdateStatus&&<BookingStatusForm bookingId={row.id} currentStatus={row.status} paymentStatus={row.payment_status}/>}
     </div>
+    {requiresSpecialArrangement&&<div className="mt-6 rounded-2xl border border-gold/40 bg-[#fffaf0] p-5">
+      <div className="eyebrow text-gold">{locale==='ar'?'ترتيب تشغيلي خاص':'SPECIAL OPERATIONS ARRANGEMENT'}</div>
+      <h2 className="mt-2 text-xl font-semibold text-forest">{locale==='ar'?'يتطلب الطلب ترتيبًا خاصًا':'Special arrangement required'}</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-forest/65">{locale==='ar'?'يضم هذا الطلب 9 ضيوف، بينما الحد الأعلى للمجموعة المشتركة لهذه الباقة 8 ضيوف. أبقِ الحجز دون إسناد إلى مجموعة إلى أن يؤكد مدير العمليات الترتيب المناسب. لا يُرفض الطلب بسبب سعة المجموعة.':'This request contains 9 guests, while the standard shared-group limit for this package is 8. Keep the booking unassigned until the Operations Manager confirms a suitable arrangement. Do not reject the request because of group capacity.'}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link href="/admin/groups" className="btn btn-primary">{locale==='ar'?'مراجعة التجميع':'Review group matching'}</Link>
+        <Link href="/admin/operations" className="btn btn-outline">{locale==='ar'?'فتح العمليات':'Open operations'}</Link>
+      </div>
+    </div>}
     {needsMatching&&<div className="mt-6 rounded-2xl border border-gold/40 bg-[#fffaf0] p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>

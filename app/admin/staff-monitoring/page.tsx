@@ -19,7 +19,7 @@ export default async function StaffMonitoringPage({searchParams}:{searchParams:P
  const staff=await getCurrentStaff();
  if(!staff||staff.profile.role!=='SUPER_ADMIN')return <section className="pb-12"><div className="card p-8"><h1 className="serif text-3xl text-forest">Access restricted</h1></div></section>;
  const locale=await getAdminLocale(); const ar=locale==='ar'; const selected=(await searchParams).staff||'';
- const s=getSupabaseAdmin(); const now=Date.now(); const today=new Date().toISOString().slice(0,10); const since=new Date(Date.now()-30*MS_DAY).toISOString();
+ const s=getSupabaseAdmin(); const now=Date.now(); const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); const since=new Date(Date.now()-30*MS_DAY).toISOString();
  let profiles:any[]=[],activity:any[]=[],audit:any[]=[],tasks:any[]=[];let error='';
  try{
   const [p,a,l,t,partners]=await Promise.all([
@@ -37,14 +37,14 @@ export default async function StaffMonitoringPage({searchParams}:{searchParams:P
  for(const x of activity){const p=byId.get(x.staff_id);if(!p)continue;if(x.event_type==='LOGIN'){p.logins++;if(!p.lastLogin)p.lastLogin=x.created_at;}if(!p.lastActivity||new Date(x.created_at)>new Date(p.lastActivity))p.lastActivity=x.created_at;}
  for(const x of audit){const p=byId.get(x.actor_id);if(!p)continue;p.actions++;if(!p.lastActivity||new Date(x.created_at)>new Date(p.lastActivity))p.lastActivity=x.created_at;}
  for(const x of tasks){const p=byId.get(x.assigned_staff_id);if(p)p.tasks.push(x);}
- const allOpen=tasks.filter(x=>!['COMPLETED','CANCELLED'].includes(x.status));
+ const allOpen=tasks.filter(x=>!['COMPLETED','VERIFIED','CLOSED','CANCELLED'].includes(x.status));
  const overdue=allOpen.filter(x=>slaState(x,now)==='OVERDUE');
  const dueSoon=allOpen.filter(x=>slaState(x,now)==='DUE SOON');
  const completed=tasks.filter(x=>['COMPLETED','VERIFIED','CLOSED'].includes(x.status));
  const onTime=completed.filter(x=>x.completed_at&&x.sla_due_at&&new Date(x.completed_at).getTime()<=new Date(x.sla_due_at).getTime()).length;
  const slaRate=completed.filter(x=>x.completed_at&&x.sla_due_at).length?Math.round(onTime/completed.filter(x=>x.completed_at&&x.sla_due_at).length*100):0;
  const selectedProfile=profiles.find(p=>p.id===selected)||null; const selectedData=selectedProfile?byId.get(selectedProfile.id):null;
- const summary=(p:any)=>{const ts=p?.tasks||[];const open=ts.filter((x:any)=>!['COMPLETED','CANCELLED'].includes(x.status));const todayTasks=ts.filter((x:any)=>x.date===today);const unstarted=ts.filter((x:any)=>['PENDING','ASSIGNED'].includes(x.status));const over=open.filter((x:any)=>slaState(x,now)==='OVERDUE');const soon=open.filter((x:any)=>slaState(x,now)==='DUE SOON');return{open,todayTasks,unstarted,over,soon};};
+ const summary=(p:any)=>{const ts=p?.tasks||[];const open=ts.filter((x:any)=>!['COMPLETED','VERIFIED','CLOSED','CANCELLED'].includes(x.status));const todayTasks=ts.filter((x:any)=>x.date===today);const unstarted=ts.filter((x:any)=>['PENDING','ASSIGNED'].includes(x.status));const over=open.filter((x:any)=>slaState(x,now)==='OVERDUE');const soon=open.filter((x:any)=>slaState(x,now)==='DUE SOON');return{open,todayTasks,unstarted,over,soon};};
  const selectedSummary=selectedData?summary(selectedData):null;
  return <section className="pb-12">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><div className="eyebrow">{locale==='ar'?'رقابة الأداء':'Staff oversight'}</div><h1 className="serif mt-2 text-4xl text-forest">{locale==='ar'?'متابعة الموظفين':'Staff Monitoring'}</h1><p className="mt-2 text-sm text-forest/55">{locale==='ar'?'متابعة تشغيلية للمهام والمواعيد والإجراءات.':'Operational monitoring of tasks, SLA deadlines and recorded actions.'}</p></div><div className="rounded-xl bg-[#f7f3ea] px-4 py-3 text-xs text-forest/60">{ar?'آخر 30 يومًا':'Last 30 days'}</div></div>

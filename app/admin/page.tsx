@@ -19,6 +19,23 @@ const roleConfig:any={
  SUPER_ADMIN:{en:{eyebrow:"EXECUTIVE CONTROL",title:"General Manager",intro:"Review operational results, pending decisions, team permissions, security and business performance.",primary:"Open Results & Decisions",href:"/admin/general-management"},ar:{eyebrow:"الإدارة العامة",title:"المدير العام",intro:"مراجعة نتائج التشغيل والقرارات المعلقة وصلاحيات الفريق والأمان وأداء الأعمال.",primary:"فتح النتائج والقرارات",href:"/admin/general-management"}}
 };
 
+function riyadhToday() {
+ return new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Riyadh',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+ }).format(new Date());
+}
+
+function riyadhDayBounds(today = riyadhToday()) {
+ const start = new Date(`${today}T00:00:00+03:00`);
+ return {
+  start: start.toISOString(),
+  end: new Date(start.getTime() + 24 * 60 * 60 * 1000).toISOString(),
+ };
+}
+
 function Stat({label,value,href}:{label:string;value:number|string;href?:string}) {
  const body=<div className="card p-6"><div className="eyebrow">{label}</div><div className="serif mt-2 text-4xl text-forest">{value}</div></div>;
  return href?<Link href={href} className="block hover:border-gold/50">{body}</Link>:body;
@@ -49,7 +66,7 @@ async function FinanceDashboard({locale}:{locale:'en'|'ar'}){
 }
 
 async function OperationsManagerDashboard({locale}:{locale:'en'|'ar'}){
- const s=getSupabaseAdmin(); const today=new Date().toISOString().slice(0,10);
+ const s=getSupabaseAdmin(); const today=riyadhToday();
  const [tasks,groups,hosts,vehicles,overdue]=await Promise.all([
   s.from("operations_tasks").select("id",{count:"exact",head:true}).not("status","in","(COMPLETED,VERIFIED,CLOSED,CANCELLED)"),
   s.from("groups").select("id",{count:"exact",head:true}),
@@ -61,7 +78,7 @@ async function OperationsManagerDashboard({locale}:{locale:'en'|'ar'}){
 }
 
 async function OperationsDashboard({locale,staffId}:{locale:'en'|'ar';staffId:string}){
- const s=getSupabaseAdmin(); const today=new Date().toISOString().slice(0,10);
+ const s=getSupabaseAdmin(); const today=riyadhToday();
  const [open,accepted,todayTasks,overdue]=await Promise.all([
   s.from("operations_tasks").select("id",{count:"exact",head:true}).eq("assigned_staff_id",staffId).not("status","in","(COMPLETED,VERIFIED,CLOSED,CANCELLED)"),
   s.from("operations_tasks").select("id",{count:"exact",head:true}).eq("assigned_staff_id",staffId).eq("status","ACCEPTED"),
@@ -72,7 +89,7 @@ async function OperationsDashboard({locale,staffId}:{locale:'en'|'ar';staffId:st
 }
 
 async function OperationsSupervisorDashboard({locale}:{locale:'en'|'ar'}){
- const s=getSupabaseAdmin(); const today=new Date().toISOString().slice(0,10);
+ const s=getSupabaseAdmin(); const today=riyadhToday();
  const [open,overdue,todayTasks,unassigned]=await Promise.all([
   s.from("operations_tasks").select("id",{count:"exact",head:true}).not("status","in","(COMPLETED,VERIFIED,CLOSED,CANCELLED)"),
   s.from("operations_tasks").select("id",{count:"exact",head:true}).lt("date",today).not("status","in","(COMPLETED,VERIFIED,CLOSED,CANCELLED)"),
@@ -83,7 +100,7 @@ async function OperationsSupervisorDashboard({locale}:{locale:'en'|'ar'}){
 }
 
 async function JourneyCoordinatorDashboard({locale,staffId}:{locale:'en'|'ar';staffId:string}){
- const s=getSupabaseAdmin(); const today=new Date().toISOString().slice(0,10);
+ const s=getSupabaseAdmin(); const today=riyadhToday();
  const {data:groups,error}=await s.from("groups").select("id").eq("operations_coordinator_id",staffId).limit(500);
  const ids=(groups||[]).map((g:any)=>g.id);
  let open=0,overdue=0,todayTasks=0;
@@ -98,10 +115,10 @@ async function JourneyCoordinatorDashboard({locale,staffId}:{locale:'en'|'ar';st
 }
 
 async function StaffWorkloadDashboard({locale,staffId,role}:{locale:'en'|'ar';staffId:string;role:'BOOKINGS'|'MARKETING'|'CUSTOMER_SERVICE'}){
- const s=getSupabaseAdmin(); const today=new Date().toISOString().slice(0,10);
+ const s=getSupabaseAdmin(); const today=riyadhToday(); const dayBounds=riyadhDayBounds(today);
  const [open,todayTasks,overdue,completed]=await Promise.all([
   s.from("staff_tasks").select("id",{count:"exact",head:true}).eq("assigned_staff_id",staffId).in("status",["ASSIGNED","ACCEPTED","IN_PROGRESS"]),
-  s.from("staff_tasks").select("id",{count:"exact",head:true}).eq("assigned_staff_id",staffId).gte("due_at",today+"T00:00:00.000Z").lt("due_at",today+"T23:59:59.999Z").in("status",["ASSIGNED","ACCEPTED","IN_PROGRESS"]),
+  s.from("staff_tasks").select("id",{count:"exact",head:true}).eq("assigned_staff_id",staffId).gte("due_at",dayBounds.start).lt("due_at",dayBounds.end).in("status",["ASSIGNED","ACCEPTED","IN_PROGRESS"]),
   s.from("staff_tasks").select("id",{count:"exact",head:true}).eq("assigned_staff_id",staffId).lt("due_at",new Date().toISOString()).in("status",["ASSIGNED","ACCEPTED","IN_PROGRESS"]),
   s.from("staff_tasks").select("id",{count:"exact",head:true}).eq("assigned_staff_id",staffId).eq("status","COMPLETED")
  ]);
@@ -135,7 +152,7 @@ export default async function AdminHome(){
    s.from('operations_tasks').select('id,task_id,date,start_time,end_time,location,task_type,status,cancellation_reason,cancelled_at').eq('assigned_host',host.id).order('date',{ascending:true}).order('start_time',{ascending:true}).limit(50)
   ]):[{data:[]},{data:[]}];
   const tasks=[...(legacyTasks||[]),...(operationsTasks||[])].sort((a:any,b:any)=>String(a.date).localeCompare(String(b.date))||String(a.start_time||'').localeCompare(String(b.start_time||'')));
-  return <section className="pb-12"><div className="flex flex-wrap items-end justify-between gap-5"><div><div className="eyebrow">{locale==='ar'?'مساحة المضيف':'HOST WORKSPACE'}</div><h1 className="serif mt-2 text-4xl text-forest">{host?.name||'Host'}</h1><p className="mt-3 max-w-2xl text-sm text-forest/55">{locale==='ar'?'هذه مساحتك التشغيلية. تظهر هنا المهام المسندة إليك فقط.':'Only tasks assigned to you are shown here.'}</p></div><Link href="/admin/host-tasks" className="btn btn-primary">{locale==='ar'?'فتح مهامي':'Open my tasks'}</Link></div><div className="mt-8 grid gap-4 sm:grid-cols-2"><Stat label={locale==='ar'?'المهام النشطة':'ACTIVE TASKS'} value={(tasks||[]).filter((x:any)=>!['COMPLETED','CANCELLED'].includes(x.status)).length} href="/admin/host-tasks"/><Stat label={locale==='ar'?'مهام اليوم':'TODAY'} value={(tasks||[]).filter((x:any)=>x.date===new Date().toISOString().slice(0,10)).length} href="/admin/host-tasks"/></div><div className="mt-7 card p-6"><div className="eyebrow">{locale==='ar'?'المهام المسندة إليك':'المهام المسندة إليك'}</div><div className="mt-5 grid gap-3">{(!tasks||tasks.length===0)?<div className="rounded-xl bg-[#f7f3ea] p-5 text-sm text-forest/50">{locale==='ar'?'لا توجد مهام مسندة.':'No assigned tasks.'}</div>:tasks.map((x:any)=><Link key={x.id} href="/admin/host-tasks" className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-forest/10 p-4"><div><div className="text-xs font-semibold text-gold">{x.task_id}</div><div className="mt-1 font-semibold text-forest">{String(x.task_type||'Task').replaceAll('_',' ')}</div><div className="mt-1 text-xs text-forest/45">{x.date||'—'} · {x.start_time||'—'} · {x.location||'—'}</div>{x.status==='CANCELLED'&&<div className="mt-2 text-xs text-red-700">{locale==='ar'?'سبب الإلغاء: ':'Cancellation reason: '}{x.cancellation_reason|| (locale==='ar'?'غير مسجل':'Not recorded')}{x.cancelled_at?' · '+new Date(x.cancelled_at).toLocaleString(locale==='ar'?'ar-SA':'en-GB'):''}</div>}</div><span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-[11px] font-semibold text-forest">{String(x.status||'PENDING').replaceAll('_',' ')}</span></Link>)}</div></div></section>;
+  return <section className="pb-12"><div className="flex flex-wrap items-end justify-between gap-5"><div><div className="eyebrow">{locale==='ar'?'مساحة المضيف':'HOST WORKSPACE'}</div><h1 className="serif mt-2 text-4xl text-forest">{host?.name||'Host'}</h1><p className="mt-3 max-w-2xl text-sm text-forest/55">{locale==='ar'?'هذه مساحتك التشغيلية. تظهر هنا المهام المسندة إليك فقط.':'Only tasks assigned to you are shown here.'}</p></div><Link href="/admin/host-tasks" className="btn btn-primary">{locale==='ar'?'فتح مهامي':'Open my tasks'}</Link></div><div className="mt-8 grid gap-4 sm:grid-cols-2"><Stat label={locale==='ar'?'المهام النشطة':'ACTIVE TASKS'} value={(tasks||[]).filter((x:any)=>!['COMPLETED','CANCELLED'].includes(x.status)).length} href="/admin/host-tasks"/><Stat label={locale==='ar'?'مهام اليوم':'TODAY'} value={(tasks||[]).filter((x:any)=>x.date===riyadhToday()).length} href="/admin/host-tasks"/></div><div className="mt-7 card p-6"><div className="eyebrow">{locale==='ar'?'المهام المسندة إليك':'المهام المسندة إليك'}</div><div className="mt-5 grid gap-3">{(!tasks||tasks.length===0)?<div className="rounded-xl bg-[#f7f3ea] p-5 text-sm text-forest/50">{locale==='ar'?'لا توجد مهام مسندة.':'No assigned tasks.'}</div>:tasks.map((x:any)=><Link key={x.id} href="/admin/host-tasks" className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-forest/10 p-4"><div><div className="text-xs font-semibold text-gold">{x.task_id}</div><div className="mt-1 font-semibold text-forest">{String(x.task_type||'Task').replaceAll('_',' ')}</div><div className="mt-1 text-xs text-forest/45">{x.date||'—'} · {x.start_time||'—'} · {x.location||'—'}</div>{x.status==='CANCELLED'&&<div className="mt-2 text-xs text-red-700">{locale==='ar'?'سبب الإلغاء: ':'Cancellation reason: '}{x.cancellation_reason|| (locale==='ar'?'غير مسجل':'Not recorded')}{x.cancelled_at?' · '+new Date(x.cancelled_at).toLocaleString(locale==='ar'?'ar-SA':'en-GB'):''}</div>}</div><span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-[11px] font-semibold text-forest">{String(x.status||'PENDING').replaceAll('_',' ')}</span></Link>)}</div></div></section>;
  }
  if(role==='SALES') return <SalesDashboard locale={locale}/>;
  if(role==='BOOKINGS') return <StaffWorkloadDashboard locale={locale} staffId={staff.profile.id} role="BOOKINGS"/>;

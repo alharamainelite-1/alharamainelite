@@ -29,7 +29,11 @@ export default async function OperationsPage(){
   const e=tasks.error||hs.error||vs.error||ts.error;if(e)throw e;
   rows=tasks.data||[];hosts=hs.data||[];vehicles=vs.data||[];team=(ts.data||[]).map((x:any)=>({id:x.id,name:x.full_name||x.role}));
   let groupQuery=s.from('groups').select('id,group_id,operations_coordinator_id').order('departure_period_start',{ascending:true}).limit(200);
-  if(isWorker||isCoordinator)groupQuery=groupQuery.eq('operations_coordinator_id',staff.profile.id);
+  if(isCoordinator)groupQuery=groupQuery.eq('operations_coordinator_id',staff.profile.id);
+  if(isWorker){
+   const workerGroupIds=[...new Set(rows.map((task:any)=>task.group_id).filter((id:any):id is string=>typeof id==='string'&&id.length>0))];
+   groupQuery=workerGroupIds.length?groupQuery.in('id',workerGroupIds):groupQuery.eq('id','00000000-0000-0000-0000-000000000000');
+  }
   const groupResult=await groupQuery;
   if(groupResult.error)throw groupResult.error;
   assignedGroups=groupResult.data||[];
