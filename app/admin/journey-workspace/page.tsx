@@ -18,7 +18,7 @@ export default async function JourneyCoordinatorWorkspace() {
     task: 'المهمة', dateTime: 'التاريخ والوقت', status: 'الحالة', operationalTask: 'مهمة تشغيلية', unspecified: 'غير محددة',
     groupDetails: 'تفاصيل المجموعة وإسناد الحجوزات', operationsSchedule: 'المهام والجدول التشغيلي', supplierRequests: 'طلبات الموردين',
     noGroups: '{copy.noGroups}',
-    upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: '{copy.noUpcoming}',
+    upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: 'لا توجد مهام قادمة مسجلة.',
   } : {
     title: 'Journey Coordinator Workspace', description: 'A focused workspace for assigned groups, guest counts and execution tasks linked to each journey. Group changes and booking approvals remain governed by existing admin roles.',
     loadError: 'Some journey or task data could not be loaded. Review database permissions and error logs before taking operational action.',
@@ -129,12 +129,12 @@ export default async function JourneyCoordinatorWorkspace() {
       <div className="eyebrow">JOURNEY EXECUTION</div>
       <h1 className="serif mt-2 text-4xl text-forest">{copy.title}</h1>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-forest/60">
-        مركز متابعة للمجموعات المسندة، وعدد الضيوف، والمهام التنفيذية المرتبطة بكل رحلة. تبقى صلاحيات تغيير المجموعة أو اعتماد الحجز وفق أدوار الإدارة الحالية.
+        {copy.description}
       </p>
 
       {loadError && (
         <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-          تعذر تحميل بعض بيانات الرحلات أو المهام. راجع صلاحيات قاعدة البيانات وسجل الأخطاء قبل اتخاذ إجراء تشغيلي.
+          {copy.loadError}
         </p>
       )}
 
@@ -172,7 +172,7 @@ export default async function JourneyCoordinatorWorkspace() {
                   <h3 className="mt-1 text-xl font-semibold text-forest">{copy.groupFile}</h3>
                   <p className="mt-1 text-sm text-forest/60">{dateRange(group)}</p>
                 </div>
-                <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs">{group.status || 'غير محددة'}</span>
+                <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs">{group.status || copy.unspecified}</span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl bg-[#f7f3ea] p-3">
