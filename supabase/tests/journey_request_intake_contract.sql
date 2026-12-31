@@ -21,6 +21,7 @@ DECLARE
   v_ramadan_first record;
   v_ramadan_replay record;
   v_consent_rejected boolean := false;
+  v_ramadan_ten_rejected boolean := false;
 BEGIN
   SELECT p.slug, d.id INTO v_package_slug, v_departure_id
   FROM public.packages p
@@ -141,7 +142,7 @@ BEGIN
     SELECT * INTO v_ramadan_first
     FROM public.create_ramadan_journey_request(
       'QA Ramadan Guest', v_phone, NULL, 'QA', 'Test City', 'en',
-      2, NULL, NULL, NULL, NULL, 'Ramadan consent QA', NULL,
+      9, NULL, NULL, NULL, NULL, 'Ramadan consent QA', NULL,
       v_ramadan_departure_id, v_ramadan_key, 'SHARED', 'WHATSAPP', true
     );
 
@@ -157,6 +158,27 @@ BEGIN
       OR v_ramadan_replay.reference <> v_ramadan_first.reference
       OR v_ramadan_replay.booking_id <> v_ramadan_first.booking_id THEN
       RAISE EXCEPTION 'QA failed: Ramadan idempotency replay did not return the original request.';
+    END IF;
+
+    v_phone := '+1999' || substr(md5(gen_random_uuid()::text), 1, 10);
+    BEGIN
+      PERFORM *
+      FROM public.create_ramadan_journey_request(
+        'QA Ramadan Ten Guests', v_phone, NULL, 'QA', 'Test City', 'en',
+        10, NULL, NULL, NULL, NULL, 'Ramadan guest limit QA', NULL,
+        v_ramadan_departure_id, gen_random_uuid(), 'SHARED', 'WHATSAPP', true
+      );
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+      IF v_message NOT LIKE '%between 1 and 9%'
+        AND v_message NOT LIKE '%Guest count exceeds%' THEN
+        RAISE;
+      END IF;
+      v_ramadan_ten_rejected := true;
+    END;
+
+    IF NOT v_ramadan_ten_rejected THEN
+      RAISE EXCEPTION 'QA failed: a 10-guest Ramadan request was accepted.';
     END IF;
 
     v_phone := '+1999' || substr(md5(gen_random_uuid()::text), 1, 10);
