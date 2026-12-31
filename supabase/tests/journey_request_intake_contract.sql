@@ -17,14 +17,18 @@ DECLARE
   v_message text;
   v_departure_request record;
 BEGIN
-  SELECT slug INTO v_package_slug
-  FROM public.packages
-  WHERE active = true
-  ORDER BY slug
+  SELECT p.slug, d.id INTO v_package_slug, v_departure_id
+  FROM public.packages p
+  JOIN public.departures d ON d.package_id = p.id
+  WHERE p.active = true
+    AND d.status = 'OPEN'
+    AND d.request_enabled = true
+    AND d.departure_date >= (now() AT TIME ZONE 'Asia/Riyadh')::date
+  ORDER BY d.departure_date, p.slug
   LIMIT 1;
 
-  IF v_package_slug IS NULL THEN
-    RAISE EXCEPTION 'QA precondition failed: no active package exists.';
+  IF v_package_slug IS NULL OR v_departure_id IS NULL THEN
+    RAISE EXCEPTION 'QA precondition failed: no active package with a future open/request-enabled departure exists.';
   END IF;
 
   -- 1 guest is accepted, and idempotency replay returns the original request.
@@ -87,21 +91,6 @@ BEGIN
 
   -- Multiple independent 9-guest requests may use the same published departure,
   -- even when its operational capacity is lower. Grouping remains a later workflow.
-  SELECT d.id INTO v_departure_id
-  FROM public.departures d
-  JOIN public.packages p ON p.id = d.package_id
-  WHERE p.slug = v_package_slug
-    AND p.active = true
-    AND d.status = 'OPEN'
-    AND d.request_enabled = true
-    AND d.departure_date >= (now() AT TIME ZONE 'Asia/Riyadh')::date
-  ORDER BY d.departure_date
-  LIMIT 1;
-
-  IF v_departure_id IS NULL THEN
-    RAISE EXCEPTION 'QA precondition failed: no future open/request-enabled departure for the selected active package.';
-  END IF;
-
   v_phone := '+1999' || substr(md5(gen_random_uuid()::text), 1, 10);
   SELECT * INTO v_departure_request
   FROM public.create_journey_request(
