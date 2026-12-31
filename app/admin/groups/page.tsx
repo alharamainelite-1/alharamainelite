@@ -106,14 +106,14 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{p
                   <b className="text-forest">{b.booking_id}</b>
                   <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{b.guest_count} ضيف</span>
                   <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{packageName(b.package_id)}</span>
-                  <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{b.group_matching_status||'NEEDS_MATCHING'}</span>
+                  <span className="rounded-full bg-[#f7f3ea] px-3 py-1 text-xs font-semibold text-forest">{b.group_matching_status||'NEEDS_MATCHING'}</span>{Number(b.guest_count)>8&&!ramadanPackageIds.has(b.package_id)&&<span className="rounded-full bg-[#fff4d6] px-3 py-1 text-xs font-semibold text-forest">{locale==='ar'?'ترتيب خاص مطلوب':'Special arrangement required'}</span>}
                 </div>
                 <div className="mt-2 text-xs text-forest/50">{period(b)} · {b.lead_source==='WOMENS_UMRAH'?'عمرة النساء':'عمرة عامة'}</div>
               </div>
               <Link href={'/admin/journeys/'+b.id} className="btn btn-outline">فتح الرحلة</Link>
             </div>
             <div className="mt-4 rounded-xl bg-[#f7f3ea] p-4">
-              {s?<><div className="text-xs font-semibold text-forest/45">اقتراح مطابقة</div><div className="mt-2 flex flex-wrap gap-2">{[s.anchor,...s.members].map((x:any)=><span key={x.id} className="rounded-full bg-white px-3 py-2 text-xs font-bold text-forest">{x.booking_id} · {x.guest_count}</span>)}<span className="px-2 py-2 text-xs font-bold text-gold">= {s.total} ضيوف</span></div></>:<div className="text-sm text-forest/60">لا توجد مطابقة متوافقة حاليًا. سيبقى الطلب في قائمة المتابعة.</div>}
+              {s?<><div className="text-xs font-semibold text-forest/45">اقتراح مطابقة</div><div className="mt-2 flex flex-wrap gap-2">{[s.anchor,...s.members].map((x:any)=><span key={x.id} className="rounded-full bg-white px-3 py-2 text-xs font-bold text-forest">{x.booking_id} · {x.guest_count}</span>)}<span className="px-2 py-2 text-xs font-bold text-gold">= {s.total} ضيوف</span></div></>:<div className="text-sm text-forest/60">{Number(b.guest_count)>8&&!ramadanPackageIds.has(b.package_id)?(locale==='ar'?'هذا الطلب يتجاوز سعة المجموعة المشتركة المعتادة لهذه الباقة. نسّق الترتيب المناسب يدويًا؛ لا ترفض الطلب بسبب السعة.':'This request exceeds the standard shared-group size for this package. Coordinate a suitable arrangement manually; do not reject it because of capacity.'):(locale==='ar'?'لا توجد مطابقة متوافقة حاليًا. سيبقى الطلب في قائمة المتابعة.':'No compatible match is available yet. The request remains in the follow-up queue.')}</div>}
             </div>
           </div>;
         })}
