@@ -53,8 +53,22 @@ export async function POST(req: Request) {
       .maybeSingle();
     if (error) return NextResponse.json({ error: "Could not verify journey assignment." }, { status: 500 });
     if (!group) return NextResponse.json({ error: "Journey not found." }, { status: 404 });
-    if (["OPERATIONS", "JOURNEY_COORDINATOR"].includes(staff.profile.role) && group.operations_coordinator_id !== staff.profile.id) {
+    if (staff.profile.role === "JOURNEY_COORDINATOR" && group.operations_coordinator_id !== staff.profile.id) {
       return NextResponse.json({ error: "You can only record expenses for journeys assigned to you." }, { status: 403 });
+    }
+    if (staff.profile.role === "OPERATIONS") {
+      const { data: assignedTask, error: taskError } = await supabase
+        .from("operations_tasks")
+        .select("id")
+        .eq("group_id", groupId)
+        .eq("assigned_staff_id", staff.profile.id)
+        .neq("status", "CANCELLED")
+        .limit(1)
+        .maybeSingle();
+      if (taskError) return NextResponse.json({ error: "Could not verify your task assignment." }, { status: 500 });
+      if (!assignedTask) {
+        return NextResponse.json({ error: "You can only record expenses for a journey with an active task assigned to you." }, { status: 403 });
+      }
     }
   } else if (groupId) {
     const { data: group, error } = await supabase.from("groups").select("id").eq("id", groupId).maybeSingle();
