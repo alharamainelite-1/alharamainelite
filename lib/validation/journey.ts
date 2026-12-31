@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const optionalDate = z.string().trim().refine(v => !v || /^\\d{4}-\\d{2}-\\d{2}$/.test(v), 'Use a valid date.').optional().or(z.literal(''));
+const optionalDate = z.string().trim().refine(v => !v || /^\d{4}-\d{2}-\d{2}$/.test(v), 'Use a valid date.').optional().or(z.literal(''));
 
 export const journeyRequestSchema = z.object({
   idempotencyKey: z.string().uuid(),
