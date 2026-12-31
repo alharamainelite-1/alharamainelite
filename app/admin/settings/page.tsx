@@ -1,9 +1,14 @@
+import { redirect } from 'next/navigation';
+import { getCurrentStaff } from '@/lib/supabase/auth';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import { SettingEditor } from '@/components/admin/SettingEditor';
 import { TaskSlaEditor } from '@/components/admin/TaskSlaEditor';
 import {getAdminLocale} from '@/lib/admin-locale'; import {adminText} from '@/lib/admin-text';
 
 export default async function Page(){
+ const staff=await getCurrentStaff();
+ if(!staff)redirect('/admin/login');
+ if(staff.profile.role!=='SUPER_ADMIN')redirect('/admin');
  const locale=await getAdminLocale();const t=adminText[locale];let rows:any[]=[],slas:any[]=[];let error='';
  try{const s=getSupabaseAdmin();const[a,b]=await Promise.all([
   s.from('site_settings').select('key,value,updated_at').in('key',['group_capacity','languages','tagline','whatsapp']).order('key').limit(100),
