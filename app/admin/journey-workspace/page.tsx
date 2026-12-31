@@ -11,14 +11,14 @@ export default async function JourneyCoordinatorWorkspace() {
   const isArabic = locale === 'ar';
   const copy = isArabic ? {
     title: 'مساحة منسق الرحلات', description: 'مركز متابعة للمجموعات المسندة، وعدد الضيوف، والمهام التنفيذية المرتبطة بكل رحلة. تبقى صلاحيات تغيير المجموعة أو اعتماد الحجز وفق أدوار الإدارة الحالية.',
-    loadError: '{copy.loadError}',
+    loadError: 'تعذر تحميل بعض بيانات الرحلات أو المهام. راجع صلاحيات قاعدة البيانات وسجل الأخطاء قبل اتخاذ إجراء تشغيلي.',
     assignedGroups: 'المجموعات المسندة', openTasks: 'المهام المفتوحة', completedTasks: 'المهام المكتملة',
     groupsTitle: 'المجموعات والرحلات', groupsDescription: 'متابعة الإشغال والمهام دون اعتبار سعة المجموعة حدًا لقبول طلبات العملاء.', manageGroups: 'إدارة المجموعات',
     groupFile: 'ملف المجموعة والرحلة', unspecifiedDate: 'موعد غير محدد', assignedGuests: 'الضيوف المسندون', totalTasks: 'إجمالي المهام', needsFollowUp: 'مهام تحتاج متابعة',
-    task: 'المهمة', dateTime: 'التاريخ والوقت', status: 'الحالة', operationalTask: copy.operationalTask, unspecified: copy.unspecified,
+    task: 'المهمة', dateTime: 'التاريخ والوقت', status: 'الحالة', operationalTask: 'مهمة تشغيلية', unspecified: 'غير محددة',
     groupDetails: 'تفاصيل المجموعة وإسناد الحجوزات', operationsSchedule: 'المهام والجدول التشغيلي', supplierRequests: 'طلبات الموردين',
-    noGroups: '{copy.noGroups}',
-    upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: '{copy.noUpcoming}',
+    noGroups: 'لا توجد مجموعات مسندة إلى حسابك بعد. اطلب من مدير العمليات إسناد مجموعة لك.',
+    upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: 'لا توجد مهام قادمة مسجلة.',
   } : {
     title: 'Journey Coordinator Workspace', description: 'A focused workspace for assigned groups, guest counts and execution tasks linked to each journey. Group changes and booking approvals remain governed by existing admin roles.',
     loadError: 'Some journey or task data could not be loaded. Review database permissions and error logs before taking operational action.',
