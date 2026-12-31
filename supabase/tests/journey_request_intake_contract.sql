@@ -24,6 +24,11 @@ BEGIN
     AND d.status = 'OPEN'
     AND d.request_enabled = true
     AND d.departure_date >= (now() AT TIME ZONE 'Asia/Riyadh')::date
+    -- Require a departure whose operational capacity is below the 18 guests
+    -- represented by two independent 9-guest requests, so the test proves
+    -- request intake is not blocked by group/resource capacity.
+    AND d.capacity_guests IS NOT NULL
+    AND d.capacity_guests < 18
   ORDER BY d.departure_date, p.slug
   LIMIT 1;
 
