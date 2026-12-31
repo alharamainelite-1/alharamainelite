@@ -258,3 +258,121 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.validate_package_guest_count() FROM public, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.validate_package_guest_count() TO service_role;
+
+
+-- Prevent a private booking from being attached to a shared group through a
+-- direct API/RPC call. The UI already omits private bookings; enforce the rule
+-- at the database boundary as well.
+CREATE OR REPLACE FUNCTION public.assign_booking_to_group_atomic(
+  p_group_id uuid,
+  p_booking_id uuid,
+  p_staff_id uuid
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_group public.groups%rowtype;
+  v_booking public.bookings%rowtype;
+  v_existing uuid;
+  v_used integer;
+  v_member public.group_members%rowtype;
+  v_package_slug text;
+  v_group_limit integer;
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.profiles
+    WHERE id = p_staff_id
+      AND role IN ('SUPER_ADMIN'::app_role, 'OPERATIONS_MANAGER'::app_role)
+  ) THEN
+    RAISE EXCEPTION USING errcode = '42501', message = 'Group assignment access required';
+  END IF;
+
+  SELECT * INTO v_group FROM public.groups WHERE id = p_group_id FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION USING errcode = 'P0002', message = 'Group not found';
+  END IF;
+  IF v_group.status NOT IN ('PLANNING', 'READY') THEN
+    RAISE EXCEPTION USING errcode = '23514', message = 'Group is not open for assignments';
+  END IF;
+
+  SELECT * INTO v_booking
+  FROM public.bookings
+  WHERE id = p_booking_id AND archived_at IS NULL
+  FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION USING errcode = 'P0002', message = 'Booking not found';
+  END IF;
+  IF v_booking.status <> 'CONFIRMED' THEN
+    RAISE EXCEPTION USING errcode = '23514', message = 'Only confirmed bookings can be assigned to a group';
+  END IF;
+  IF v_booking.payment_status <> 'RECEIVED' THEN
+    RAISE EXCEPTION USING errcode = '23514', message = 'Booking payment must be fully received before group assignment';
+  END IF;
+  IF coalesce(v_booking.journey_preference, 'SHARED') = 'PRIVATE'
+    OR v_booking.group_matching_status = 'PRIVATE_JOURNEY' THEN
+    RAISE EXCEPTION USING errcode = '23514', message = 'Private journeys cannot be assigned to shared groups';
+  END IF;
+  IF v_booking.package_id <> v_group.package_id THEN
+    RAISE EXCEPTION USING errcode = '23514', message = 'Booking and group packages do not match';
+  END IF;
+
+  SELECT slug INTO v_package_slug FROM public.packages WHERE id = v_group.package_id;
+  v_group_limit := least(v_group.capacity, CASE WHEN v_package_slug = 'ramadan-umrah' THEN 9 ELSE 8 END);
+
+  IF v_group.departure_id IS NOT NULL THEN
+    IF v_booking.departure_id IS NOT NULL AND v_booking.departure_id <> v_group.departure_id THEN
+      RAISE EXCEPTION USING errcode = '23514', message = 'Booking and group departure dates do not match';
+    END IF;
+    IF v_booking.departure_id IS NULL AND v_booking.expected_travel_date IS NOT NULL THEN
+      IF v_booking.expected_travel_date <> (SELECT departure_date FROM public.departures WHERE id = v_group.departure_id) THEN
+        RAISE EXCEPTION USING errcode = '23514', message = 'Booking expected date does not match group departure';
+      END IF;
+    ELSIF v_booking.departure_id IS NULL AND v_booking.expected_period_start IS NOT NULL THEN
+      IF (SELECT departure_date FROM public.departures WHERE id = v_group.departure_id) < v_booking.expected_period_start
+        OR (v_booking.expected_period_end IS NOT NULL AND (SELECT departure_date FROM public.departures WHERE id = v_group.departure_id) > v_booking.expected_period_end) THEN
+        RAISE EXCEPTION USING errcode = '23514', message = 'Booking travel period does not match group departure';
+      END IF;
+    ELSIF v_booking.departure_id IS NULL THEN
+      RAISE EXCEPTION USING errcode = '23514', message = 'Booking needs a travel date or period before group assignment';
+    END IF;
+  ELSE
+    IF v_booking.expected_travel_date IS NULL AND v_booking.expected_period_start IS NULL THEN
+      RAISE EXCEPTION USING errcode = '23514', message = 'Booking needs a travel period before group assignment';
+    END IF;
+    IF v_group.departure_period_start IS NOT NULL
+      AND coalesce(v_booking.expected_period_end, v_booking.expected_travel_date, v_booking.expected_period_start) < v_group.departure_period_start THEN
+      RAISE EXCEPTION USING errcode = '23514', message = 'Booking travel period does not match group';
+    END IF;
+    IF v_group.departure_period_end IS NOT NULL
+      AND coalesce(v_booking.expected_period_start, v_booking.expected_travel_date) > v_group.departure_period_end THEN
+      RAISE EXCEPTION USING errcode = '23514', message = 'Booking travel period does not match group';
+    END IF;
+  END IF;
+
+  SELECT id INTO v_existing FROM public.group_members WHERE booking_id = p_booking_id LIMIT 1;
+  IF v_existing IS NOT NULL THEN
+    RAISE EXCEPTION USING errcode = '23505', message = 'Booking is already assigned to a group';
+  END IF;
+
+  SELECT coalesce(sum(guest_count), 0)::integer INTO v_used
+  FROM public.group_members WHERE group_id = p_group_id;
+  IF v_used + v_booking.guest_count > v_group_limit THEN
+    RAISE EXCEPTION USING errcode = '23514', message = 'Group capacity exceeded';
+  END IF;
+
+  INSERT INTO public.group_members(group_id, booking_id, guest_count, approved_by, approved_at)
+  VALUES (p_group_id, p_booking_id, v_booking.guest_count, p_staff_id, now())
+  RETURNING * INTO v_member;
+
+  INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, after_data)
+  VALUES (p_staff_id, 'BOOKING_ADDED_TO_GROUP', 'group_member', v_member.id, to_jsonb(v_member));
+
+  RETURN jsonb_build_object('member', to_jsonb(v_member));
+END;
+$function$;
+
+COMMENT ON FUNCTION public.assign_booking_to_group_atomic(uuid, uuid, uuid)
+IS 'Atomically assigns confirmed paid shared bookings to a compatible group; private journeys are rejected at the database boundary.';
