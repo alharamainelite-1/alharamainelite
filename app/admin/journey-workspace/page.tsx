@@ -17,7 +17,7 @@ export default async function JourneyCoordinatorWorkspace() {
     groupFile: 'ملف المجموعة والرحلة', unspecifiedDate: 'موعد غير محدد', assignedGuests: 'الضيوف المسندون', totalTasks: 'إجمالي المهام', needsFollowUp: 'مهام تحتاج متابعة',
     task: 'المهمة', dateTime: 'التاريخ والوقت', status: 'الحالة', operationalTask: 'مهمة تشغيلية', unspecified: 'غير محددة',
     groupDetails: 'تفاصيل المجموعة وإسناد الحجوزات', operationsSchedule: 'المهام والجدول التشغيلي', supplierRequests: 'طلبات الموردين',
-    noGroups: '{copy.noGroups}',
+    noGroups: 'لا توجد مجموعات مسندة إلى حسابك بعد. اطلب من مدير العمليات إسناد مجموعة لك.',
     upcomingTitle: 'المهام القادمة', group: 'المجموعة', date: 'التاريخ', noUpcoming: 'لا توجد مهام قادمة مسجلة.',
   } : {
     title: 'Journey Coordinator Workspace', description: 'A focused workspace for assigned groups, guest counts and execution tasks linked to each journey. Group changes and booking approvals remain governed by existing admin roles.',
