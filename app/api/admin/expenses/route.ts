@@ -62,7 +62,7 @@ export async function POST(req: Request) {
         .select("id")
         .eq("group_id", groupId)
         .eq("assigned_staff_id", staff.profile.id)
-        .neq("status", "CANCELLED")
+        .in("status", ["PENDING", "ASSIGNED", "ACCEPTED", "IN_PROGRESS"])
         .limit(1)
         .maybeSingle();
       if (taskError) return NextResponse.json({ error: "Could not verify your task assignment." }, { status: 500 });
