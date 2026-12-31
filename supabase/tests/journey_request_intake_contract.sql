@@ -62,7 +62,7 @@ BEGIN
     'QA One Guest', v_phone, NULL, 'QA', 'Test City', 'en',
     v_package_slug, 1, current_date + 30, current_date + 30,
     current_date + 39, 'QA test period', 'Automated rollback QA',
-    'PUBLIC', NULL, NULL, v_key
+    'PUBLIC', NULL, NULL, v_key, 'PRIVATE'
   );
 
   IF v_first.reference IS NULL
