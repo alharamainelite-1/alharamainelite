@@ -16,11 +16,17 @@ DECLARE
   v_rejected boolean := false;
   v_message text;
   v_departure_request record;
+  v_ramadan_departure_id uuid;
+  v_ramadan_key uuid := gen_random_uuid();
+  v_ramadan_first record;
+  v_ramadan_replay record;
+  v_consent_rejected boolean := false;
 BEGIN
   SELECT p.slug, d.id INTO v_package_slug, v_departure_id
   FROM public.packages p
   JOIN public.departures d ON d.package_id = p.id
   WHERE p.active = true
+    AND p.slug <> 'ramadan-umrah'
     AND d.status = 'OPEN'
     AND d.request_enabled = true
     AND d.departure_date >= (now() AT TIME ZONE 'Asia/Riyadh')::date
@@ -114,6 +120,64 @@ BEGIN
 
   IF v_departure_request.reference IS NULL THEN
     RAISE EXCEPTION 'QA failed: the first request for the published departure was not created.';
+  END IF;
+
+  -- Ramadan has its own consent-aware idempotent RPC. Exercise it separately
+  -- when a future published Ramadan departure exists in the test database.
+  SELECT d.id INTO v_ramadan_departure_id
+  FROM public.packages p
+  JOIN public.departures d ON d.package_id = p.id
+  WHERE p.slug = 'ramadan-umrah'
+    AND p.active = true
+    AND d.seasonal_key = 'ramadan-1448'
+    AND d.status = 'OPEN'
+    AND d.request_enabled = true
+    AND d.departure_date >= (now() AT TIME ZONE 'Asia/Riyadh')::date
+  ORDER BY d.departure_date
+  LIMIT 1;
+
+  IF v_ramadan_departure_id IS NOT NULL THEN
+    v_phone := '+1999' || substr(md5(gen_random_uuid()::text), 1, 10);
+    SELECT * INTO v_ramadan_first
+    FROM public.create_ramadan_journey_request(
+      'QA Ramadan Guest', v_phone, NULL, 'QA', 'Test City', 'en',
+      2, NULL, NULL, NULL, NULL, 'Ramadan consent QA', NULL,
+      v_ramadan_departure_id, v_ramadan_key, 'SHARED', 'WHATSAPP', true
+    );
+
+    SELECT * INTO v_ramadan_replay
+    FROM public.create_ramadan_journey_request(
+      'QA Ramadan Guest', v_phone, NULL, 'QA', 'Test City', 'en',
+      2, NULL, NULL, NULL, NULL, 'Ramadan consent QA', NULL,
+      v_ramadan_departure_id, v_ramadan_key, 'SHARED', 'WHATSAPP', true
+    );
+
+    IF v_ramadan_first.reference IS NULL
+      OR v_ramadan_replay.idempotency_replayed IS NOT TRUE
+      OR v_ramadan_replay.reference <> v_ramadan_first.reference
+      OR v_ramadan_replay.booking_id <> v_ramadan_first.booking_id THEN
+      RAISE EXCEPTION 'QA failed: Ramadan idempotency replay did not return the original request.';
+    END IF;
+
+    v_phone := '+1999' || substr(md5(gen_random_uuid()::text), 1, 10);
+    BEGIN
+      PERFORM *
+      FROM public.create_ramadan_journey_request(
+        'QA Ramadan No Consent', v_phone, NULL, 'QA', 'Test City', 'en',
+        1, NULL, NULL, NULL, NULL, 'Ramadan consent QA', NULL,
+        v_ramadan_departure_id, gen_random_uuid(), 'SHARED', 'WHATSAPP', false
+      );
+    EXCEPTION WHEN OTHERS THEN
+      GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+      IF v_message NOT LIKE '%contact consent is required%' THEN
+        RAISE;
+      END IF;
+      v_consent_rejected := true;
+    END;
+
+    IF NOT v_consent_rejected THEN
+      RAISE EXCEPTION 'QA failed: Ramadan request without contact consent was accepted.';
+    END IF;
   END IF;
 END;
 $qa$;
