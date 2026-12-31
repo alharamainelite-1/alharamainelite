@@ -64,6 +64,14 @@ BEGIN
   IF p_guest_count IS NULL OR p_guest_count < 1 OR p_guest_count > 9 THEN
     RAISE EXCEPTION 'Guest count must be between 1 and 9';
   END IF;
+  IF p_expected_period_label IS NOT NULL AND char_length(trim(p_expected_period_label)) > 120 THEN
+    RAISE EXCEPTION 'Expected period is too long';
+  END IF;
+  IF p_expected_period_start IS NOT NULL
+    AND p_expected_period_end IS NOT NULL
+    AND p_expected_period_end < p_expected_period_start THEN
+    RAISE EXCEPTION 'Expected period end must be after start';
+  END IF;
   IF p_preferred_language NOT IN ('en', 'so', 'ar') THEN
     RAISE EXCEPTION 'Invalid language';
   END IF;
