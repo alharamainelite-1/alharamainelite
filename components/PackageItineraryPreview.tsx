@@ -12,25 +12,58 @@ type Props={
 
 const days={
   en:[
-    ['Day 1','Arrival in Makkah'],['Day 2','Umrah'],['Day 3','Makkah Programme'],['Day 4','Makkah Programme'],['Day 5','Makkah Programme'],
-    ['Day 6','Jeddah Experience · return to Makkah evening'],['Day 7','Makkah → Madinah'],['Day 8','Madinah Programme'],['Day 9','Madinah Programme'],['Day 10','Departure · Madinah → Jeddah Airport']
+    ['Day 1','Arrival in Makkah'],
+    ['Day 2','Umrah'],
+    ['Day 3','Makkah programme and Ziyarat'],
+    ['Day 4','Makkah programme and worship'],
+    ['Day 5','Makkah programme and personal time'],
+    ['Day 6','Jeddah experience · Somali Market · return to Makkah'],
+    ['Day 7','Makkah → Madinah'],
+    ['Day 8','Madinah programme and Ziyarat'],
+    ['Day 9','Madinah programme and worship'],
+    ['Day 10','Madinah visits and personal time'],
+    ['Day 11','Madinah at leisure'],
+    ['Day 12','Final full day in Madinah'],
+    ['Day 13','Departure · Madinah → Jeddah Airport']
   ],
   so:[
-    ['Maalinta 1','Imaatinka Makkah'],['Maalinta 2','Cumro'],['Maalinta 3','Barnaamijka Makkah'],['Maalinta 4','Barnaamijka Makkah'],['Maalinta 5','Barnaamijka Makkah'],
-    ['Maalinta 6','Khibradda Jeddah · fiidkii Makkah ku soo laabasho'],['Maalinta 7','Makkah → Madiinah'],['Maalinta 8','Barnaamijka Madiinah'],['Maalinta 9','Barnaamijka Madiinah'],['Maalinta 10','Bixitaanka · Madiinah → Madaarka Jeddah']
+    ['Maalinta 1','Imaatinka Makkah'],
+    ['Maalinta 2','Cumro'],
+    ['Maalinta 3','Barnaamijka Makkah iyo Ziyaaro'],
+    ['Maalinta 4','Barnaamijka Makkah iyo cibaado'],
+    ['Maalinta 5','Barnaamijka Makkah iyo waqti qofeed'],
+    ['Maalinta 6','Khibradda Jeddah · Suuqa Soomaalida · ku soo laabashada Makkah'],
+    ['Maalinta 7','Makkah → Madiinah'],
+    ['Maalinta 8','Barnaamijka Madiinah iyo Ziyaaro'],
+    ['Maalinta 9','Barnaamijka Madiinah iyo cibaado'],
+    ['Maalinta 10','Booqashooyinka Madiinah iyo waqti qofeed'],
+    ['Maalinta 11','Nasasho Madiinah'],
+    ['Maalinta 12','Maalinta buuxda ee ugu dambeysa Madiinah'],
+    ['Maalinta 13','Bixitaanka · Madiinah → Madaarka Jeddah']
   ],
   ar:[
-    ['اليوم 1','الوصول إلى مكة'],['اليوم 2','العمرة'],['اليوم 3','برنامج مكة'],['اليوم 4','برنامج مكة'],['اليوم 5','برنامج مكة'],
-    ['اليوم 6','تجربة جدة · العودة إلى مكة مساءً'],['اليوم 7','مكة → المدينة'],['اليوم 8','برنامج المدينة'],['اليوم 9','برنامج المدينة'],['اليوم 10','المغادرة · المدينة → مطار جدة']
+    ['اليوم 1','الوصول إلى مكة'],
+    ['اليوم 2','العمرة'],
+    ['اليوم 3','برنامج مكة والزيارات'],
+    ['اليوم 4','برنامج مكة والعبادة'],
+    ['اليوم 5','برنامج مكة والوقت الشخصي'],
+    ['اليوم 6','تجربة جدة · السوق الصومالي · العودة إلى مكة'],
+    ['اليوم 7','مكة → المدينة'],
+    ['اليوم 8','برنامج المدينة والزيارات'],
+    ['اليوم 9','برنامج المدينة والعبادة'],
+    ['اليوم 10','زيارات المدينة والوقت الشخصي'],
+    ['اليوم 11','يوم مفتوح في المدينة'],
+    ['اليوم 12','آخر يوم كامل في المدينة'],
+    ['اليوم 13','المغادرة · المدينة → مطار جدة']
   ]
 } as const;
 
 export default function PackageItineraryPreview({locale,slug}:Props){
   const [open,setOpen]=useState(false);
   const t={
-    en:{button:'View 10-day itinerary',close:'Hide itinerary',summary:'5 days Makkah · 1 day Jeddah · 4 days Madinah',transport:'Private transport for included journey movements',elite:'Private Hyundai Staria arranged for the group for included journey movements',details:'See full journey details'},
-    so:{button:'Eeg jadwalka 10-ka maalmood',close:'Qari jadwalka',summary:'5 maalmood Makkah · 1 maalin Jeddah · 4 maalmood Madiinah',transport:'Gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka',elite:'Hyundai Staria gaar ah oo kooxda loogu diyaariyay dhaqdhaqaaqyada safarka',details:'Eeg faahfaahinta safarka'},
-    ar:{button:'عرض برنامج الرحلة لمدة 10 أيام',close:'إخفاء البرنامج',summary:'5 أيام مكة · يوم جدة · 4 أيام المدينة',transport:'تنقلات خاصة للأنشطة المدرجة ضمن الرحلة',elite:'سيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة في البرنامج',details:'عرض تفاصيل الرحلة'}
+    en:{button:'View 13-day itinerary',close:'Hide itinerary',summary:'6 nights Makkah · Jeddah experience · 6 nights Madinah',transport:'Private transport for included journey movements',elite:'Private Hyundai Staria arranged for the group for included journey movements',details:'See full journey details'},
+    so:{button:'Eeg jadwalka 13-ka maalmood',close:'Qari jadwalka',summary:'6 habeen Makkah · Khibradda Jeddah · 6 habeen Madiinah',transport:'Gaadiid gaar ah oo loogu talagalay dhaqdhaqaaqyada ku jira safarka',elite:'Hyundai Staria gaar ah oo kooxda loogu diyaariyay dhaqdhaqaaqyada safarka',details:'Eeg faahfaahinta safarka'},
+    ar:{button:'عرض برنامج الرحلة لمدة 13 يومًا',close:'إخفاء البرنامج',summary:'6 ليالٍ في مكة · تجربة جدة · 6 ليالٍ في المدينة',transport:'تنقلات خاصة للأنشطة المدرجة ضمن الرحلة',elite:'سيارة Hyundai Staria خاصة بالمجموعة للتنقلات المشمولة في البرنامج',details:'عرض تفاصيل الرحلة'}
   }[locale];
 
   return <div className='mt-7 border-t border-forest/10 pt-6'>
@@ -51,7 +84,7 @@ export default function PackageItineraryPreview({locale,slug}:Props){
         </div>)}
       </div>
       <Link href={localizedPath('/packages/'+slug,locale)} className='mt-4 block text-center text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4'>{t.details}</Link>
-      {open&&<button type='button' onClick={()=>setOpen(false)} className='mt-3 block w-full text-center text-xs text-forest/45'>{t.close}</button>}
+      <button type='button' onClick={()=>setOpen(false)} className='mt-3 block w-full text-center text-xs text-forest/45'>{t.close}</button>
     </div>}
   </div>;
 }
