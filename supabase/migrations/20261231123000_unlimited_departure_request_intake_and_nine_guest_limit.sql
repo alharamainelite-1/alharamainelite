@@ -1,0 +1,215 @@
+-- Every customer request accepts 1–9 guests, regardless of package.
+-- A departure's operational/group capacity must never cap customer request intake.
+-- Group formation and resource capacity remain separate, staff-managed workflows.
+
+CREATE OR REPLACE FUNCTION public.create_journey_request_without_idempotency(
+  p_full_name text,
+  p_whatsapp text,
+  p_email text,
+  p_country text,
+  p_city text,
+  p_preferred_language text,
+  p_package_slug text,
+  p_guest_count integer,
+  p_expected_travel_date date,
+  p_expected_period_start date,
+  p_expected_period_end date,
+  p_expected_period_label text,
+  p_additional_notes text,
+  p_lead_source text DEFAULT 'PUBLIC'::text,
+  p_partner_slug text DEFAULT NULL::text,
+  p_departure_id uuid DEFAULT NULL::uuid
+)
+RETURNS TABLE(reference text, booking_id text, estimated_total numeric, currency character, departure_date date)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_package public.packages%rowtype;
+  v_departure public.departures%rowtype;
+  v_customer_id uuid;
+  v_request_id uuid;
+  v_reference text;
+  v_booking_id text;
+  v_total numeric(12,2);
+  v_source text := coalesce(nullif(trim(p_lead_source), ''), 'PUBLIC');
+  v_partner_id uuid;
+  v_existing_partner_id uuid;
+  v_expiry timestamptz;
+  v_partner_status text;
+  v_partner_slug text := nullif(lower(trim(coalesce(p_partner_slug, ''))), '');
+BEGIN
+  IF v_source NOT IN ('PUBLIC', 'WOMENS_UMRAH') THEN
+    RAISE EXCEPTION 'Invalid lead source';
+  END IF;
+  IF p_full_name IS NULL OR char_length(trim(p_full_name)) NOT BETWEEN 2 AND 120 THEN
+    RAISE EXCEPTION 'Invalid full name';
+  END IF;
+  IF p_whatsapp IS NULL OR char_length(trim(p_whatsapp)) NOT BETWEEN 7 AND 30 THEN
+    RAISE EXCEPTION 'Invalid WhatsApp number';
+  END IF;
+  IF p_email IS NOT NULL AND char_length(trim(p_email)) > 160 THEN
+    RAISE EXCEPTION 'Invalid email';
+  END IF;
+  IF p_country IS NULL OR char_length(trim(p_country)) NOT BETWEEN 2 AND 80 THEN
+    RAISE EXCEPTION 'Invalid country';
+  END IF;
+  IF p_city IS NOT NULL AND char_length(trim(p_city)) > 80 THEN
+    RAISE EXCEPTION 'Invalid city';
+  END IF;
+  IF p_additional_notes IS NOT NULL AND char_length(p_additional_notes) > 2000 THEN
+    RAISE EXCEPTION 'Additional notes are too long';
+  END IF;
+  IF p_guest_count IS NULL OR p_guest_count < 1 OR p_guest_count > 9 THEN
+    RAISE EXCEPTION 'Guest count must be between 1 and 9';
+  END IF;
+  IF p_preferred_language NOT IN ('en', 'so', 'ar') THEN
+    RAISE EXCEPTION 'Invalid language';
+  END IF;
+
+  SELECT * INTO v_package
+  FROM public.packages
+  WHERE slug = p_package_slug AND active = true
+  LIMIT 1;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Selected package is unavailable';
+  END IF;
+
+  v_total := v_package.price * p_guest_count;
+
+  IF p_departure_id IS NOT NULL THEN
+    SELECT * INTO v_departure
+    FROM public.departures d
+    WHERE d.id = p_departure_id
+      AND d.status = 'OPEN'
+      AND d.request_enabled = true
+      AND d.package_id = v_package.id
+      AND d.departure_date >= (now() AT TIME ZONE 'Asia/Riyadh')::date
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'Selected departure is no longer available for this package';
+    END IF;
+
+    -- Intentionally do not aggregate existing requests or enforce capacity_guests.
+    -- A published departure may receive any number of independent customer requests.
+    -- Operational capacity is managed later when staff form groups and assign resources.
+    p_expected_travel_date := v_departure.departure_date;
+    p_expected_period_start := v_departure.departure_date;
+    p_expected_period_end := v_departure.departure_date + v_departure.duration_nights;
+    p_expected_period_label := to_char(v_departure.departure_date, 'FMMonth DD, YYYY');
+  ELSIF p_expected_travel_date IS NULL
+    AND nullif(trim(coalesce(p_expected_period_label, '')), '') IS NULL
+    AND p_expected_period_start IS NULL THEN
+    RAISE EXCEPTION 'Expected travel date or period is required';
+  END IF;
+
+  SELECT id, influencer_partner_id, influencer_attribution_expires_at
+  INTO v_customer_id, v_existing_partner_id, v_expiry
+  FROM public.customers
+  WHERE whatsapp = trim(p_whatsapp)
+  ORDER BY created_at DESC
+  LIMIT 1;
+
+  IF v_customer_id IS NULL THEN
+    IF v_partner_slug IS NOT NULL THEN
+      SELECT id INTO v_partner_id
+      FROM public.influencer_partners
+      WHERE slug = v_partner_slug AND status IN ('PENDING', 'ACTIVE')
+      LIMIT 1;
+    END IF;
+
+    INSERT INTO public.customers (
+      full_name, whatsapp, email, country, city, preferred_language,
+      influencer_partner_id, influencer_attribution_expires_at
+    )
+    VALUES (
+      trim(p_full_name), trim(p_whatsapp), nullif(trim(p_email), ''),
+      trim(p_country), nullif(trim(p_city), ''), p_preferred_language,
+      v_partner_id, CASE WHEN v_partner_id IS NOT NULL THEN now() + interval '30 days' ELSE NULL END
+    )
+    RETURNING id INTO v_customer_id;
+  ELSE
+    v_partner_id := v_existing_partner_id;
+
+    IF v_partner_id IS NOT NULL THEN
+      SELECT status INTO v_partner_status
+      FROM public.influencer_partners
+      WHERE id = v_partner_id;
+
+      IF v_expiry IS NOT NULL AND v_expiry <= now() THEN
+        v_partner_id := NULL;
+      ELSIF v_partner_status NOT IN ('PENDING', 'ACTIVE') THEN
+        v_partner_id := NULL;
+      ELSIF v_expiry IS NULL THEN
+        v_expiry := now() + interval '30 days';
+      END IF;
+    END IF;
+
+    IF v_partner_id IS NULL AND v_partner_slug IS NOT NULL THEN
+      SELECT id INTO v_partner_id
+      FROM public.influencer_partners
+      WHERE slug = v_partner_slug AND status IN ('PENDING', 'ACTIVE')
+      LIMIT 1;
+
+      IF v_partner_id IS NOT NULL THEN
+        v_expiry := now() + interval '30 days';
+      ELSE
+        v_expiry := NULL;
+      END IF;
+    ELSIF v_partner_id IS NULL THEN
+      v_expiry := NULL;
+    END IF;
+
+    UPDATE public.customers
+    SET full_name = trim(p_full_name),
+        email = coalesce(nullif(trim(p_email), ''), email),
+        country = trim(p_country),
+        city = nullif(trim(p_city), ''),
+        preferred_language = p_preferred_language,
+        influencer_partner_id = v_partner_id,
+        influencer_attribution_expires_at = v_expiry,
+        updated_at = now()
+    WHERE id = v_customer_id;
+  END IF;
+
+  v_reference := 'HE-' || to_char(current_date, 'YYYY') || '-' || lpad(nextval('public.request_number_seq')::text, 5, '0');
+
+  INSERT INTO public.journey_requests (
+    reference, customer_id, package_id, guest_count, expected_travel_date,
+    expected_period_start, expected_period_end, expected_period_label,
+    estimated_total, currency, additional_notes, lead_source,
+    influencer_partner_id, departure_id
+  )
+  VALUES (
+    v_reference, v_customer_id, v_package.id, p_guest_count, p_expected_travel_date,
+    p_expected_period_start, p_expected_period_end, nullif(trim(p_expected_period_label), ''),
+    v_total, v_package.currency, nullif(trim(p_additional_notes), ''), v_source,
+    (SELECT influencer_partner_id FROM public.customers WHERE id = v_customer_id),
+    p_departure_id
+  )
+  RETURNING id INTO v_request_id;
+
+  v_booking_id := 'HE-' || to_char(current_date, 'YYYY') || '-' || lpad(nextval('public.booking_number_seq')::text, 5, '0');
+
+  INSERT INTO public.bookings (
+    booking_id, request_id, customer_id, package_id, guest_count, total_amount,
+    currency, status, payment_status, expected_travel_date, expected_period_start,
+    expected_period_end, notes, lead_source, influencer_partner_id, departure_id
+  )
+  VALUES (
+    v_booking_id, v_request_id, v_customer_id, v_package.id, p_guest_count, v_total,
+    v_package.currency, 'NEW_REQUEST', 'NOT_REQUESTED', p_expected_travel_date,
+    p_expected_period_start, p_expected_period_end, nullif(trim(p_additional_notes), ''),
+    v_source, (SELECT influencer_partner_id FROM public.customers WHERE id = v_customer_id),
+    p_departure_id
+  );
+
+  RETURN QUERY SELECT v_reference, v_booking_id, v_total, v_package.currency, v_departure.departure_date;
+END;
+$function$;
+
+COMMENT ON FUNCTION public.create_journey_request_without_idempotency(
+  text, text, text, text, text, text, text, integer, date, date, date, text, text, text, text, uuid
+) IS 'Accepts 1–9 guests for every package. Departure request intake is unlimited; operational group and resource capacity is managed separately.';
