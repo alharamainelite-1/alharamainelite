@@ -149,7 +149,7 @@ BEGIN
     SELECT * INTO v_ramadan_replay
     FROM public.create_ramadan_journey_request(
       'QA Ramadan Guest', v_phone, NULL, 'QA', 'Test City', 'en',
-      2, NULL, NULL, NULL, NULL, 'Ramadan consent QA', NULL,
+      9, NULL, NULL, NULL, NULL, 'Ramadan consent QA', NULL,
       v_ramadan_departure_id, v_ramadan_key, 'SHARED', 'WHATSAPP', true
     );
 
